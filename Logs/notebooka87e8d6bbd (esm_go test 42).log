@@ -1,0 +1,1893 @@
+7.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.7s 3 0.00s - to python to disable frozen modules.
+7.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.3s 7 0.00s - to python to disable frozen modules.
+8.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+37.5s 9 ================================================================================
+37.5s 10 Device : cuda
+37.5s 11 ================================================================================
+37.7s 12 ================================================================================
+37.7s 13 Locating Kaggle Abundance Dataset
+37.7s 14 ================================================================================
+38.6s 15 Master Dataset : /kaggle/input/datasets/hitaeshisehgal/master-dataset-for-protein-abundance/abundance_final_combined.csv
+38.6s 16 Data Directory : /kaggle/input/datasets/hitaeshisehgal/master-dataset-for-protein-abundance
+38.6s 17 GO Lookup      : Not found (not required unless used by a later module)
+38.6s 18 
+38.6s 19 Device         : cuda
+38.6s 20 GPU            : Tesla T4
+38.6s 21 GPU Memory     : 14.56 GB
+38.6s 22 
+38.6s 23 ================================================================================
+38.6s 24 Experiment Configuration Loaded
+38.6s 25 ================================================================================
+38.6s 26 
+38.6s 27 experiment_name          : Protein_Abundance_Ablation_Study
+38.6s 28 experiment_type          : esm_go
+38.6s 29 task                     : protein_abundance_regression
+38.6s 30 master_dataset_path      : /kaggle/input/datasets/hitaeshisehgal/master-dataset-for-protein-abundance/abundance_final_combined.csv
+38.6s 31 go_lookup_path           : None
+38.6s 32 metadata_columns         : ['accession', 'uniprot_accession']
+38.6s 33 sequence_column          : sequence
+38.6s 34 label_column             : abundance_log
+38.6s 35 raw_label_column         : abundance_ppm
+38.6s 36 split_column             : split
+38.6s 37 go_column                : go_terms
+38.6s 38 protein_embedding_dim    : 320
+38.6s 39 hierarchy_embedding_dim  : 256
+38.6s 40 structured_embedding_dim : 128
+38.6s 41 fusion_dim               : 256
+38.6s 42 representation_order     : ['protein', 'hierarchy', 'text', 'numeric']
+38.6s 43 fusion_hidden_dim        : 256
+38.6s 44 fusion_output_dim        : 128
+38.6s 45 fusion_dropout           : 0.1
+38.6s 46 projection_dim           : 128
+38.6s 47 projection_dropout       : 0.1
+38.6s 48 bio_numeric_input_dim    : 47
+38.6s 49 bio_numeric_hidden_dim   : 128
+38.6s 50 bio_numeric_dropout      : 0.1
+38.6s 51 bio_embedding_dim        : 128
+38.6s 52 bio_max_tokens           : 32
+38.6s 53 bio_pooling              : mean
+38.6s 54 return_intermediate      : False
+38.6s 55 protein_model            : facebook/esm2_t6_8M_UR50D
+38.6s 56 max_length               : 1024
+38.6s 57 pooling                  : cls
+38.6s 58 batch_size               : 2
+38.6s 59 epochs                   : 20
+38.6s 60 learning_rate            : 2e-05
+38.6s 61 weight_decay             : 0.0001
+38.6s 62 checkpoint_dir           : checkpoints
+38.6s 63 save_every_epoch         : True
+38.6s 64 save_best_model          : True
+38.6s 65 selection_metric         : pearson
+38.6s 66 target_transform         : log1p
+38.6s 67 inverse_transform        : expm1
+38.6s 68 regression_metrics       : ['loss', 'rmse', 'mae', 'mad', 'pearson', 'spearman', 'r2']
+38.6s 69 num_outputs              : 1
+38.6s 70 
+38.6s 71 Selection Metric Verified : Pearson correlation
+38.6s 72 
+38.6s 73 ================================================================================
+38.6s 74 Section B Complete
+38.6s 75 ================================================================================
+38.6s 76 ================================================================================
+38.6s 77 Experiment Configuration
+38.6s 78 ================================================================================
+38.6s 79 Experiment Type        : esm_go
+38.6s 80 Representations        : ['protein', 'hierarchy']
+38.6s 81 Checkpoint Directory   : checkpoints/esm_go
+38.6s 82 ================================================================================
+38.7s 83 ======================================================================
+38.7s 84 Loading Final Master Dataset
+38.7s 85 ======================================================================
+39.3s 86 
+39.3s 87 ✓ Created log-transformed target
+39.3s 88 
+39.3s 89 Dataset Shape : (18846, 66)
+39.3s 90 
+39.3s 91 Columns:
+39.3s 92 ['ensembl_protein_id', 'gene_name', 'abundance_ppm', 'uniprot_accession', 'accession', 'sequence', 'split', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count', 'abundance_log']
+39.3s 93 
+39.3s 94 ======================================================================
+39.3s 95 Dataset Preview
+39.3s 96 ======================================================================
+39.3s 97 
+39.3s 98 ======================================================================
+39.3s 99 Missing Values Summary
+39.3s 100 ======================================================================
+39.3s 101 accession                       17416
+39.3s 102 signal_range_uniprot            15702
+39.3s 103 tm_ranges_uniprot               13988
+39.3s 104 transit_range_uniprot           18311
+39.3s 105 topological_domain_uniprot      15198
+39.3s 106 subcellular_location_uniprot     2700
+39.3s 107 lipidation_types_uniprot        18102
+39.3s 108 domain_names_uniprot            10404
+39.3s 109 go_ids                            652
+39.3s 110 go_terms                          652
+39.3s 111 dtype: int64
+39.3s 112 
+39.3s 113 ======================================================================
+39.3s 114 Regression Target Summary
+39.3s 115 ======================================================================
+39.3s 116 Training Target : abundance_log
+39.3s 117 Original Target : abundance_ppm
+39.3s 118 
+39.3s 119 abundance_ppm  abundance_log
+39.3s 120 count   1.884600e+04   1.884600e+04
+39.3s 121 mean    5.080390e+01   1.129567e+00
+39.3s 122 std     8.169097e+02   1.604760e+00
+39.3s 123 min     3.000000e-07   3.000000e-07
+39.3s 124 25%     4.600000e-02   4.497337e-02
+39.3s 125 50%     3.490000e-01   2.993636e-01
+39.3s 126 75%     4.490000e+00   1.702928e+00
+39.3s 127 max     8.296400e+04   1.132617e+01
+39.3s 128 ================================================================================
+39.3s 129 Created Log-Transformed Target
+39.3s 130 ================================================================================
+39.3s 131 Original Column : abundance_ppm
+39.3s 132 Training Target : abundance_log
+39.4s 133 ================================================================================
+39.4s 134 DATASET QUALITY & SEQUENCE LENGTH ANALYSIS
+39.4s 135 ================================================================================
+39.4s 136 
+39.4s 137 Sequence Length Statistics
+39.4s 138 --------------------------------------------------
+39.4s 139 Number of Proteins      : 18846
+39.4s 140 Minimum Length          : 20
+39.4s 141 Maximum Length          : 14507
+39.4s 142 Mean Length             : 578.92
+39.4s 143 Median Length           : 436.00
+39.4s 144 Standard Deviation      : 549.16
+39.4s 145 95th Percentile         : 1483.75
+39.4s 146 99th Percentile         : 2752.00
+39.4s 147 
+39.4s 148 Tokenizer Truncation Analysis
+39.4s 149 --------------------------------------------------
+39.4s 150 Maximum Token Length    : 1024
+39.4s 151 Proteins > 1024 aa : 2202
+39.4s 152 Percentage Truncated    : 11.68%
+39.4s 153 Proteins <= 1024aa : 16644
+39.4s 154 
+39.4s 155 Log-Abundance Statistics
+39.4s 156 --------------------------------------------------
+39.4s 157 Minimum                : 0.0000
+39.4s 158 Maximum                : 11.3262
+39.4s 159 Mean                   : 1.1296
+39.4s 160 Median                 : 0.2994
+39.4s 161 Std                    : 1.6048
+39.4s 162 Skewness               : 1.8039
+39.4s 163 
+39.4s 164 Split-wise Dataset Statistics
+39.4s 165 --------------------------------------------------
+39.4s 166 
+39.4s 167 Sequence Length Distribution
+39.4s 168 --------------------------------------------------
+39.4s 169 
+39.4s 170 ================================================================================
+39.4s 171 Dataset Quality Analysis Complete
+39.4s 172 ================================================================================
+39.5s 173 ================================================================================
+39.5s 174 Longest Proteins in Dataset
+39.5s 175 ================================================================================
+39.5s 176 
+39.5s 177 Longest Protein : 14507 aa
+39.5s 178 Shortest Protein: 20 aa
+39.5s 179 
+39.5s 180 Proteins Longer Than 1024 aa
+39.6s 181 ================================================================================
+39.6s 182 FINAL REGRESSION CONFIGURATION
+39.6s 183 ================================================================================
+39.6s 184 
+39.6s 185 Task
+39.6s 186 ------------------------------------------------------------
+39.6s 187 Experiment Name      : Protein_Abundance_Ablation_Study
+39.6s 188 Experiment Type      : esm_go
+39.6s 189 Prediction Task      : protein_abundance_regression
+39.6s 190 
+39.6s 191 Regression Target
+39.6s 192 ------------------------------------------------------------
+39.6s 193 Original Target      : abundance_ppm
+39.6s 194 Training Target      : abundance_log
+39.6s 195 Target Transform     : log1p
+39.6s 196 
+39.6s 197 Protein Encoder
+39.6s 198 ------------------------------------------------------------
+39.6s 199 Model               : facebook/esm2_t6_8M_UR50D
+39.6s 200 Pooling             : cls
+39.6s 201 Maximum Length      : 1024
+39.6s 202 
+39.6s 203 Representations
+39.6s 204 ------------------------------------------------------------
+39.6s 205 • protein
+39.6s 206 • hierarchy
+39.6s 207 
+39.6s 208 Training
+39.6s 209 ------------------------------------------------------------
+39.6s 210 Batch Size          : 2
+39.6s 211 Epochs              : 20
+39.6s 212 Learning Rate       : 2e-05
+39.6s 213 Weight Decay        : 0.0001
+39.6s 214 
+39.6s 215 Regression Metrics
+39.6s 216 ------------------------------------------------------------
+39.6s 217 • MSE
+39.6s 218 • RMSE
+39.6s 219 • MAE
+39.6s 220 • MAD
+39.6s 221 • R² Score
+39.6s 222 • Pearson Correlation
+39.6s 223 • Spearman Correlation
+39.6s 224 
+39.6s 225 ================================================================================
+39.6s 226 Configuration Complete
+39.6s 227 ================================================================================
+39.6s 228 ================================================================================
+39.6s 229 Loading Master Dataset
+39.6s 230 ================================================================================
+40.1s 231 
+40.1s 232 Master Dataset Loaded Successfully
+40.1s 233 Dataset Shape : (18846, 65)
+40.1s 234 
+40.1s 235 ✓ Created log-transformed regression target
+40.1s 236 Original Column : abundance_ppm
+40.1s 237 Training Target : abundance_log
+40.1s 238 
+40.1s 239 Validating Dataset...
+40.1s 240 --------------------------------------------------------------------------------
+40.1s 241 Duplicate UniProt Accessions : 0
+40.1s 242 
+40.1s 243 Dataset Validation Passed
+40.1s 244 
+40.1s 245 Available Splits
+40.1s 246 split
+40.1s 247 train    15076
+40.1s 248 valid     1885
+40.1s 249 test      1885
+40.1s 250 Name: count, dtype: int64
+40.1s 251 
+40.1s 252 ================================================================================
+40.1s 253 Dataset Summary
+40.1s 254 ================================================================================
+40.1s 255 
+40.1s 256 Total Proteins : 18846
+40.1s 257 Total Columns  : 66
+40.1s 258 
+40.1s 259 Split Distribution
+40.1s 260 --------------------------------------------------
+40.1s 261 split
+40.1s 262 test      1885
+40.1s 263 train    15076
+40.1s 264 valid     1885
+40.1s 265 Name: count, dtype: int64
+40.1s 266 
+40.1s 267 Sequence Length Statistics
+40.1s 268 --------------------------------------------------
+40.1s 269 Minimum : 20
+40.1s 270 Maximum : 14507
+40.1s 271 Mean    : 578.92
+40.1s 272 Median  : 436.00
+40.1s 273 
+40.1s 274 Regression Target
+40.1s 275 --------------------------------------------------
+40.1s 276 Original Target : abundance_ppm
+40.1s 277 Training Target : abundance_log
+40.1s 278 
+40.1s 279 abundance_ppm  abundance_log
+40.1s 280 count   1.884600e+04   1.884600e+04
+40.1s 281 mean    5.080390e+01   1.129567e+00
+40.1s 282 std     8.169097e+02   1.604760e+00
+40.1s 283 min     3.000000e-07   3.000000e-07
+40.1s 284 25%     4.600000e-02   4.497337e-02
+40.1s 285 50%     3.490000e-01   2.993636e-01
+40.1s 286 75%     4.490000e+00   1.702928e+00
+40.1s 287 max     8.296400e+04   1.132617e+01
+40.1s 288 
+40.1s 289 GO Annotation Summary
+40.1s 290 --------------------------------------------------
+40.1s 291 Proteins with GO    : 18194
+40.1s 292 Proteins without GO : 652
+40.1s 293 
+40.1s 294 ================================================================================
+40.1s 295 Dataset Summary Complete
+40.1s 296 ================================================================================
+40.1s 297 
+40.1s 298 ================================================================================
+40.1s 299 Dataset Splits Created
+40.1s 300 ================================================================================
+40.1s 301 
+40.1s 302 Train      : 15076
+40.1s 303 Validation : 1885
+40.1s 304 Test       : 1885
+40.1s 305 
+40.1s 306 ✓ All proteins assigned to train/validation/test splits.
+40.1s 307 
+40.1s 308 ================================================================================
+40.1s 309 Dataset Manager Ready
+40.1s 310 ================================================================================
+40.1s 311 
+40.1s 312 ================================================================================
+40.1s 313 Dataset Manager Initialization Complete
+40.1s 314 ================================================================================
+40.1s 315 
+40.1s 316 Master Dataset Shape
+40.1s 317 (18846, 66)
+40.1s 318 
+40.1s 319 Split Sizes
+40.1s 320 train     : 15076
+40.1s 321 valid     : 1885
+40.1s 322 test      : 1885
+40.1s 323 
+40.1s 324 Training Target
+40.1s 325 abundance_log
+40.1s 326 
+40.1s 327 ================================================================================
+40.1s 328 Dataset Manager Ready
+40.1s 329 ================================================================================
+40.2s 330 ================================================================================
+40.2s 331 Loading Master Dataset
+40.2s 332 ================================================================================
+40.7s 333 
+40.7s 334 Master Dataset Loaded Successfully
+40.7s 335 Dataset Shape : (18846, 65)
+40.7s 336 
+40.7s 337 ✓ Created log-transformed regression target
+40.7s 338 Original Column : abundance_ppm
+40.7s 339 Training Target : abundance_log
+40.7s 340 
+40.7s 341 Validating Dataset...
+40.7s 342 --------------------------------------------------------------------------------
+40.7s 343 Duplicate UniProt Accessions : 0
+40.7s 344 
+40.7s 345 Dataset Validation Passed
+40.7s 346 
+40.7s 347 Available Splits
+40.7s 348 split
+40.7s 349 train    15076
+40.7s 350 valid     1885
+40.7s 351 test      1885
+40.7s 352 Name: count, dtype: int64
+40.7s 353 
+40.7s 354 ================================================================================
+40.7s 355 Dataset Summary
+40.7s 356 ================================================================================
+40.7s 357 
+40.7s 358 Total Proteins : 18846
+40.7s 359 Total Columns  : 66
+40.7s 360 
+40.7s 361 Split Distribution
+40.7s 362 --------------------------------------------------
+40.7s 363 split
+40.7s 364 test      1885
+40.7s 365 train    15076
+40.7s 366 valid     1885
+40.7s 367 Name: count, dtype: int64
+40.7s 368 
+40.7s 369 Sequence Length Statistics
+40.7s 370 --------------------------------------------------
+40.7s 371 Minimum : 20
+40.7s 372 Maximum : 14507
+40.7s 373 Mean    : 578.92
+40.7s 374 Median  : 436.00
+40.7s 375 
+40.7s 376 Regression Target
+40.7s 377 --------------------------------------------------
+40.7s 378 Original Target : abundance_ppm
+40.7s 379 Training Target : abundance_log
+40.7s 380 
+40.7s 381 abundance_ppm  abundance_log
+40.7s 382 count   1.884600e+04   1.884600e+04
+40.7s 383 mean    5.080390e+01   1.129567e+00
+40.7s 384 std     8.169097e+02   1.604760e+00
+40.7s 385 min     3.000000e-07   3.000000e-07
+40.7s 386 25%     4.600000e-02   4.497337e-02
+40.7s 387 50%     3.490000e-01   2.993636e-01
+40.7s 388 75%     4.490000e+00   1.702928e+00
+40.7s 389 max     8.296400e+04   1.132617e+01
+40.7s 390 
+40.7s 391 GO Annotation Summary
+40.7s 392 --------------------------------------------------
+40.7s 393 Proteins with GO    : 18194
+40.7s 394 Proteins without GO : 652
+40.7s 395 
+40.7s 396 ================================================================================
+40.7s 397 Dataset Summary Complete
+40.7s 398 ================================================================================
+40.7s 399 
+40.7s 400 ================================================================================
+40.7s 401 Dataset Splits Created
+40.7s 402 ================================================================================
+40.7s 403 
+40.7s 404 Train      : 15076
+40.7s 405 Validation : 1885
+40.7s 406 Test       : 1885
+40.7s 407 
+40.7s 408 ✓ All proteins assigned to train/validation/test splits.
+40.7s 409 
+40.7s 410 ================================================================================
+40.7s 411 Dataset Manager Ready
+40.7s 412 ================================================================================
+40.7s 413 Duplicate UniProt Accessions : 0
+40.7s 414 
+40.7s 415 Dataset Validation Passed
+40.7s 416 
+40.7s 417 Available Splits
+40.7s 418 split
+40.7s 419 train    15076
+40.7s 420 valid     1885
+40.7s 421 test      1885
+40.7s 422 Name: count, dtype: int64
+40.7s 423 
+40.7s 424 ================================================================================
+40.7s 425 Dataset Summary
+40.7s 426 ================================================================================
+40.7s 427 
+40.7s 428 Total Proteins : 18846
+40.7s 429 Total Columns  : 66
+40.7s 430 
+40.7s 431 Split Distribution
+40.7s 432 --------------------------------------------------
+40.7s 433 split
+40.7s 434 test      1885
+40.7s 435 train    15076
+40.7s 436 valid     1885
+40.7s 437 Name: count, dtype: int64
+40.7s 438 
+40.7s 439 Sequence Length Statistics
+40.7s 440 --------------------------------------------------
+40.7s 441 Minimum : 20
+40.7s 442 Maximum : 14507
+40.7s 443 Mean    : 578.92
+40.7s 444 Median  : 436.00
+40.7s 445 
+40.7s 446 Regression Target
+40.7s 447 --------------------------------------------------
+40.7s 448 Original Target : abundance_ppm
+40.7s 449 Training Target : abundance_log
+40.7s 450 
+40.7s 451 abundance_ppm  abundance_log
+40.7s 452 count   1.884600e+04   1.884600e+04
+40.7s 453 mean    5.080390e+01   1.129567e+00
+40.7s 454 std     8.169097e+02   1.604760e+00
+40.7s 455 min     3.000000e-07   3.000000e-07
+40.7s 456 25%     4.600000e-02   4.497337e-02
+40.7s 457 50%     3.490000e-01   2.993636e-01
+40.7s 458 75%     4.490000e+00   1.702928e+00
+40.7s 459 max     8.296400e+04   1.132617e+01
+40.7s 460 
+40.7s 461 GO Annotation Summary
+40.7s 462 --------------------------------------------------
+40.7s 463 Proteins with GO    : 18194
+40.7s 464 Proteins without GO : 652
+40.7s 465 
+40.7s 466 ================================================================================
+40.7s 467 Dataset Summary Complete
+40.7s 468 ================================================================================
+40.7s 469 
+40.7s 470 ================================================================================
+40.7s 471 Dataset Splits Created
+40.7s 472 ================================================================================
+40.7s 473 
+40.7s 474 Train      : 15076
+40.7s 475 Validation : 1885
+40.7s 476 Test       : 1885
+40.7s 477 
+40.7s 478 ✓ All proteins assigned to train/validation/test splits.
+40.7s 479 
+40.7s 480 ================================================================================
+40.7s 481 Dataset Manager Ready
+40.7s 482 ================================================================================
+40.7s 483 
+40.7s 484 ================================================================================
+40.7s 485 Dataset Manager Ready
+40.7s 486 ================================================================================
+40.7s 487 
+40.7s 488 Dataset Shape
+40.7s 489 (18846, 66)
+40.7s 490 
+40.7s 491 Split Sizes
+40.7s 492 train     : 15076
+40.7s 493 valid     : 1885
+40.7s 494 test      : 1885
+40.7s 495 
+40.7s 496 Training Target
+40.7s 497 abundance_log
+40.7s 498 
+40.7s 499 Raw Target
+40.7s 500 abundance_ppm
+40.7s 501 
+40.7s 502 Log-Transformed Target Check
+40.7s 503 abundance_ppm  abundance_log
+40.7s 504 0        31361.0      10.353352
+40.7s 505 1        17564.0       9.773664
+40.7s 506 2         6893.0       8.838407
+40.7s 507 3         5411.0       8.596374
+40.7s 508 4         4542.0       8.421343
+40.7s 509 
+40.7s 510 ================================================================================
+40.7s 511 SECTION C TEST PASSED
+40.7s 512 ================================================================================
+40.7s 513 ================================================================================
+40.7s 514 Regression Target Statistics
+40.7s 515 ================================================================================
+40.7s 516 Target Column : abundance_log
+40.7s 517 
+40.7s 518 count    1.884600e+04
+40.7s 519 mean     1.129567e+00
+40.7s 520 std      1.604760e+00
+40.7s 521 min      3.000000e-07
+40.7s 522 25%      4.497337e-02
+40.7s 523 50%      2.993636e-01
+40.7s 524 75%      1.702928e+00
+40.7s 525 max      1.132617e+01
+40.7s 526 Name: abundance_log, dtype: float64
+40.7s 527 
+40.7s 528 Skewness : 1.8039
+40.7s 529 
+40.7s 530 Minimum : 0.0000
+40.7s 531 Maximum : 11.3262
+40.7s 532 Median  : 0.2994
+40.7s 533 
+40.7s 534 ================================================================================
+40.7s 535 Original Abundance Target Statistics
+40.7s 536 ================================================================================
+40.7s 537 Original Target Column : abundance_ppm
+40.7s 538 
+40.7s 539 count    1.884600e+04
+40.7s 540 mean     5.080390e+01
+40.7s 541 std      8.169097e+02
+40.7s 542 min      3.000000e-07
+40.7s 543 25%      4.600000e-02
+40.7s 544 50%      3.490000e-01
+40.7s 545 75%      4.490000e+00
+40.7s 546 max      8.296400e+04
+40.7s 547 Name: abundance_ppm, dtype: float64
+40.7s 548 
+40.7s 549 Original Skewness : 65.6173
+40.7s 550 
+40.7s 551 ================================================================================
+40.7s 552 Target Transformation Check
+40.7s 553 ================================================================================
+40.7s 554 
+40.7s 555 abundance_ppm  abundance_log
+40.7s 556 0        31361.0      10.353352
+40.7s 557 1        17564.0       9.773664
+40.7s 558 2         6893.0       8.838407
+40.7s 559 3         5411.0       8.596374
+40.7s 560 4         4542.0       8.421343
+40.7s 561 5         3624.0       8.195610
+40.7s 562 6         3516.0       8.165364
+40.7s 563 7         3105.0       8.041091
+40.7s 564 8         3068.0       8.029107
+40.7s 565 9         2935.0       7.984803
+40.7s 566 
+40.7s 567 ================================================================================
+40.7s 568 SECTION C.5 COMPLETE
+40.7s 569 ================================================================================
+43.6s 570 ================================================================================
+43.6s 571 Protein Sequence Dataset Ready
+43.6s 572 ================================================================================
+43.6s 573 Training Samples : 15076
+43.6s 574 
+43.6s 575 Top-Level Keys
+43.6s 576 dict_keys(['inputs', 'targets', 'metadata'])
+43.6s 577 
+43.6s 578 Inputs
+43.6s 579 {'sequence': 'MGTRLLPALFLVLLVLGFEVQGTQQPQQDEMPSPTFLTQVKESLSSYWESAKTAAQNLYEKTYLPAVDEKLRDLYSKSTAAMSTYTGIFTDQVLSVLKGEE', 'bio_numeric': array([ 0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,
+43.6s 580 0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  0.0000000e+00,
+43.6s 581 0.0000000e+00,  0.0000000e+00,  0.0000000e+00,  1.0100000e+02,
+43.6s 582 1.1283729e+04,  4.7219219e+00,  9.9009901e-02,  4.0095051e+01,
+43.6s 583 -1.6930693e-01,  3.8613862e-01,  2.3762377e-01,  4.2574257e-01,
+43.6s 584 6.9306931e+00,  0.0000000e+00,  3.9603961e+00,  7.9207921e+00,
+43.6s 585 3.9603961e+00,  4.9504952e+00,  0.0000000e+00,  9.9009901e-01,
+43.6s 586 5.9405942e+00,  1.4851485e+01,  2.9702971e+00,  9.9009901e-01,
+43.6s 587 4.9504952e+00,  7.9207921e+00,  1.9801980e+00,  8.9108915e+00,
+43.6s 588 9.9009905e+00,  6.9306931e+00,  9.9009901e-01,  4.9504952e+00,
+43.6s 589 7.9207920e-02,  1.1881188e-01,  4.2574257e-01,  3.2673267e-01,
+43.6s 590 4.2574257e-01,  2.0792079e-01,  3.7623763e-01], dtype=float32), 'bio_text': {'signal_range': '', 'tm_ranges': '', 'transit_range': '', 'topological_domain': '', 'subcellular_location': '', 'domain_names': '', 'lipidation_types': ''}}
+43.6s 591 
+43.6s 592 Numeric Feature Shape
+43.6s 593 (47,)
+43.6s 594 
+43.6s 595 Text Feature
+43.6s 596 {'signal_range': '', 'tm_ranges': '', 'transit_range': '', 'topological_domain': '', 'subcellular_location': '', 'domain_names': '', 'lipidation_types': ''}
+43.6s 597 
+43.6s 598 Regression Target (log1p abundance)
+43.6s 599 9.7736635
+43.6s 600 
+43.6s 601 Training Target Type
+43.6s 602 <class 'numpy.float32'>
+43.6s 603 
+43.6s 604 Original Regression Target (ppm)
+43.6s 605 17564.0
+43.6s 606 
+43.6s 607 Original Target Type
+43.6s 608 <class 'numpy.float32'>
+43.6s 609 
+43.6s 610 Metadata
+43.6s 611 {'accession': 'P02655', 'uniprot_accession': 'P02655', 'abundance_ppm': np.float32(17564.0), 'length': 101}
+43.6s 612 
+43.6s 613 ================================================================================
+43.6s 614 Diagnostic Checks
+43.6s 615 ================================================================================
+43.6s 616 Numeric Feature Length : 47
+43.6s 617 Sequence Length        : 101
+43.6s 618 Regression Target      : 9.7737
+43.6s 619 Original Abundance     : 17564.0000 ppm
+43.6s 620 
+43.6s 621 ✓ Original target consistency check passed.
+43.6s 622 
+43.6s 623 ================================================================================
+43.6s 624 Protein Sequence Dataset Test Passed
+43.6s 625 ================================================================================
+43.7s 626 ['ensembl_protein_id', 'gene_name', 'abundance_ppm', 'uniprot_accession', 'accession', 'sequence', 'split', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count', 'abundance_log']
+43.7s 627 Dataset: True
+43.7s 628 Bio Processor: True
+43.7s 629 Dataset Base: True
+43.8s 630 ================================================================================
+43.8s 631 Loading Protein Tokenizer...
+43.8s 632 ================================================================================
+43.9s 633 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+43.9s 634 
+43.9s 635 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+44.9s 636 Tokenizer Loaded Successfully
+44.9s 637 
+44.9s 638 Model : facebook/esm2_t6_8M_UR50D
+44.9s 639 Vocabulary Size : 33
+44.9s 640 Maximum Length : 1024
+44.9s 641 ================================================================================
+45.0s 642 ================================================================================
+45.0s 643 Dataset Sample Structure
+45.0s 644 ================================================================================
+45.0s 645 
+45.0s 646 Top-Level Keys
+45.0s 647 dict_keys(['inputs', 'targets', 'metadata'])
+45.0s 648 
+45.0s 649 Target Keys
+45.0s 650 dict_keys(['label', 'original_label'])
+45.0s 651 
+45.0s 652 Target Contents
+45.0s 653 label                | type=float32 | value=9.773663520812988
+45.0s 654 original_label       | type=float32 | value=17564.0
+45.0s 655 
+45.0s 656 ================================================================================
+45.0s 657 SECTION F DEBUG COMPLETE
+45.0s 658 ================================================================================
+45.1s 659 ================================================================================
+45.1s 660 Protein Collator Ready
+45.1s 661 ================================================================================
+45.1s 662 
+45.1s 663 Top-Level Keys
+45.1s 664 dict_keys(['inputs', 'targets', 'identifiers', 'metadata'])
+45.1s 665 
+45.1s 666 Input Keys
+45.1s 667 dict_keys(['input_ids', 'attention_mask', 'bio_numeric', 'bio_text'])
+45.1s 668 
+45.1s 669 Input IDs Shape
+45.1s 670 torch.Size([3, 468])
+45.1s 671 
+45.1s 672 Attention Mask Shape
+45.1s 673 torch.Size([3, 468])
+45.1s 674 
+45.1s 675 Biological Numeric Shape
+45.1s 676 torch.Size([3, 47])
+45.1s 677 
+45.1s 678 Number of Biological Text Entries
+45.1s 679 3
+45.1s 680 
+45.1s 681 Regression Target Shape
+45.1s 682 torch.Size([3, 1])
+45.1s 683 
+45.1s 684 Regression Target dtype
+45.1s 685 torch.float32
+45.1s 686 
+45.1s 687 Original Target Shape
+45.1s 688 torch.Size([3, 1])
+45.1s 689 
+45.1s 690 First Log Target
+45.1s 691 tensor([9.7737])
+45.1s 692 
+45.1s 693 First Original Target (ppm)
+45.1s 694 tensor([17564.])
+45.1s 695 
+45.1s 696 Metadata Samples
+45.1s 697 3
+45.1s 698 
+45.1s 699 Identifier Keys
+45.1s 700 dict_keys(['accession', 'uniprot_accession'])
+45.1s 701 
+45.1s 702 ================================================================================
+45.1s 703 Protein Collator Test Passed
+45.1s 704 ================================================================================
+45.8s 705 ================================================================================
+45.8s 706 DataLoaders Ready
+45.8s 707 ================================================================================
+45.8s 708 Train Samples      : 15076
+45.8s 709 Validation Samples : 1885
+45.8s 710 Test Samples       : 1885
+45.8s 711 
+45.8s 712 Train Batches      : 7538
+45.8s 713 Validation Batches : 943
+45.8s 714 Test Batches       : 943
+46.1s 715 ================================================================================
+46.1s 716 DataLoader Test
+46.1s 717 ================================================================================
+46.1s 718 
+46.1s 719 Input Keys
+46.1s 720 dict_keys(['input_ids', 'attention_mask', 'bio_numeric', 'bio_text'])
+46.1s 721 
+46.1s 722 Bio Numeric Shape
+46.1s 723 torch.Size([2, 47])
+46.1s 724 
+46.1s 725 Bio Text Type
+46.1s 726 <class 'list'>
+46.1s 727 
+46.1s 728 Number of Bio Text Samples
+46.1s 729 2
+46.1s 730 
+46.2s 731 Regression Target Shape
+46.2s 732 torch.Size([2, 1])
+46.2s 733 
+46.2s 734 Original Target Shape
+46.2s 735 torch.Size([2, 1])
+46.2s 736 
+46.2s 737 Regression Target dtype
+46.2s 738 torch.float32
+46.2s 739 
+46.2s 740 First Batch Log Target
+46.2s 741 tensor([1.5539])
+46.2s 742 
+46.2s 743 First Batch Original Target (ppm)
+46.2s 744 tensor([3.7300])
+46.2s 745 
+46.2s 746 Identifier Keys
+46.2s 747 dict_keys(['accession', 'uniprot_accession'])
+46.2s 748 
+46.2s 749 ================================================================================
+46.2s 750 DataLoader Test Passed
+46.2s 751 ================================================================================
+51.6s 752 EsmModel LOAD REPORT from: facebook/esm2_t6_8M_UR50D
+51.6s 753 Key                         | Status     |
+51.6s 754 ----------------------------+------------+-
+51.6s 755 lm_head.dense.bias          | UNEXPECTED |
+51.6s 756 lm_head.layer_norm.bias     | UNEXPECTED |
+51.6s 757 lm_head.layer_norm.weight   | UNEXPECTED |
+51.6s 758 lm_head.dense.weight        | UNEXPECTED |
+51.6s 759 esm.embeddings.position_ids | UNEXPECTED |
+51.6s 760 lm_head.bias                | UNEXPECTED |
+51.6s 761 pooler.dense.weight         | MISSING    |
+51.6s 762 pooler.dense.bias           | MISSING    |
+51.6s 763 
+51.6s 764 Notes:
+51.6s 765 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+51.6s 766 - MISSING	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+51.6s 767 
+51.6s 768 EsmModel LOAD REPORT from: facebook/esm2_t6_8M_UR50D
+51.6s 769 Key                         | Status     |
+51.6s 770 ----------------------------+------------+-
+51.6s 771 lm_head.dense.bias          | UNEXPECTED |
+51.6s 772 lm_head.layer_norm.bias     | UNEXPECTED |
+51.6s 773 lm_head.layer_norm.weight   | UNEXPECTED |
+51.6s 774 lm_head.dense.weight        | UNEXPECTED |
+51.6s 775 esm.embeddings.position_ids | UNEXPECTED |
+51.6s 776 lm_head.bias                | UNEXPECTED |
+51.6s 777 pooler.dense.weight         | MISSING    |
+51.6s 778 pooler.dense.bias           | MISSING    |
+51.6s 779 
+51.6s 780 Notes:
+51.6s 781 - UNEXPECTED	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+51.6s 782 - MISSING	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+52.4s 783 ================================================================================
+52.4s 784 Protein Encoder Ready
+52.4s 785 ================================================================================
+52.4s 786 
+52.4s 787 Batch Keys
+52.4s 788 dict_keys(['inputs', 'targets', 'identifiers', 'metadata', 'representations'])
+52.4s 789 
+52.4s 790 Representation Keys
+52.4s 791 dict_keys(['protein'])
+52.4s 792 
+52.4s 793 Protein Representation Keys
+52.4s 794 dict_keys(['embedding', 'hidden_states'])
+52.4s 795 
+52.4s 796 Protein Embedding Shape
+52.4s 797 torch.Size([2, 320])
+52.4s 798 
+52.4s 799 Hidden States Shape
+52.4s 800 torch.Size([2, 1024, 320])
+52.4s 801 
+52.4s 802 Embedding Dimension
+52.4s 803 320
+52.4s 804 
+52.4s 805 ================================================================================
+52.4s 806 Protein Encoder Test Passed
+52.4s 807 ================================================================================
+52.6s 808 ================================================================================
+52.6s 809 Loading / Constructing Abundance Hierarchy Resources...
+52.6s 810 ================================================================================
+53.2s 811 ✓ Found hierarchy pickles in: /kaggle/input/datasets/hitaeshisehgal/master-dataset-for-protein-abundance
+53.8s 812 
+53.8s 813 ================================================================================
+53.8s 814 Abundance Hierarchy Resources Loaded Successfully
+53.8s 815 ================================================================================
+53.8s 816 Nodes              : 35972
+53.8s 817 Node Feature Size  : 320
+53.8s 818 Edges              : 481050
+53.8s 819 Proteins           : 18849
+53.8s 820 Protein Nodes      : 18849
+53.8s 821 Protein Term Maps  : 18849
+53.8s 822 GO Terms           : 17123
+53.8s 823 ================================================================================
+53.8s 824 Hierarchy Resources Ready
+53.8s 825 ================================================================================
+53.8s 826 
+53.8s 827 Edge Index
+53.8s 828 torch.Size([2, 481050])
+53.8s 829 
+53.8s 830 Node Features
+53.8s 831 torch.Size([35972, 320])
+53.8s 832 
+53.8s 833 First Protein Mapping
+53.8s 834 P02652
+53.8s 835 ['GO:0072562', 'GO:0042627', 'GO:0005829', 'GO:0005769', 'GO:0005788', 'GO:0070062', 'GO:0005576', 'GO:0034364', 'GO:0034366', 'GO:0034361', 'GO:0034190', 'GO:0015485', 'GO:0019899', 'GO:0031072', 'GO:0008035', 'GO:0070653', 'GO:0055102', 'GO:0008289', 'GO:0005319', 'GO:0031210', 'GO:0060228', 'GO:0005543', 'GO:0046982', 'GO:0042803', 'GO:0048018', 'GO:0005102', 'GO:0071402', 'GO:0033344', 'GO:0042632', 'GO:0030301', 'GO:0046340', 'GO:0034380', 'GO:0034384', 'GO:0034375', 'GO:0042157', 'GO:0034374', 'GO:0060621', 'GO:0032375', 'GO:0002719', 'GO:0050995', 'GO:0010903', 'GO:0018206', 'GO:0006656', 'GO:0009395', 'GO:0033700', 'GO:0032757', 'GO:0050996', 'GO:0050766', 'GO:0018158', 'GO:0050821', 'GO:0031647', 'GO:0009749', 'GO:0043691', 'GO:0006641', 'GO:0034370']
+53.8s 836 
+53.8s 837 First GO Term
+53.8s 838 GO:0000009
+53.8s 839 0
+55.5s 840 Collecting torch_geometric
+55.5s 841 Downloading torch_geometric-2.8.0.post1-py3-none-any.whl.metadata (64 kB)
+55.6s 842 [?25l     [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/64.4 kB[0m [31m?[0m eta [36m-:--:--[0m[2K     [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m64.4/64.4 kB[0m [31m3.3 MB/s[0m eta [36m0:00:00[0m
+55.6s 843 [?25hRequirement already satisfied: aiohttp in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (3.13.5)
+55.6s 844 Requirement already satisfied: fsspec in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (2025.3.0)
+55.6s 845 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (3.1.6)
+55.6s 846 Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (2.0.2)
+55.6s 847 Requirement already satisfied: psutil>=5.8.0 in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (5.9.5)
+55.6s 848 Requirement already satisfied: pyparsing in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (3.3.2)
+55.6s 849 Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (2.32.4)
+55.6s 850 Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (4.67.3)
+55.6s 851 Requirement already satisfied: xxhash in /usr/local/lib/python3.12/dist-packages (from torch_geometric) (3.6.0)
+55.6s 852 Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (2.6.1)
+55.6s 853 Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (1.4.0)
+55.6s 854 Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (26.1.0)
+55.6s 855 Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (1.8.0)
+55.6s 856 Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (6.7.1)
+55.6s 857 Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (0.4.1)
+55.6s 858 Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->torch_geometric) (1.23.0)
+55.6s 859 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->torch_geometric) (3.0.3)
+55.6s 860 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->torch_geometric) (3.4.7)
+55.6s 861 Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests->torch_geometric) (3.13)
+55.6s 862 Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests->torch_geometric) (2.5.0)
+55.6s 863 Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests->torch_geometric) (2026.4.22)
+55.7s 864 Requirement already satisfied: typing-extensions>=4.2 in /usr/local/lib/python3.12/dist-packages (from aiosignal>=1.4.0->aiohttp->torch_geometric) (4.15.0)
+55.7s 865 Downloading torch_geometric-2.8.0.post1-py3-none-any.whl (1.3 MB)
+55.7s 866 [?25l   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.3 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.3/1.3 MB[0m [31m40.6 MB/s[0m eta [36m0:00:00[0m
+57.7s 867 [?25hInstalling collected packages: torch_geometric
+58.8s 868 Successfully installed torch_geometric-2.8.0.post1
+61.2s 869 ================================================================================
+61.2s 870 Hierarchy Encoder Ready
+61.2s 871 ================================================================================
+61.2s 872 
+61.2s 873 Representation Keys
+61.2s 874 dict_keys(['hierarchy'])
+61.2s 875 
+61.2s 876 Hierarchy Representation Shape
+61.2s 877 dict_keys(['embedding', 'graph_embeddings'])
+61.2s 878 
+61.2s 879 torch.Size([2, 256])
+61.2s 880 
+61.2s 881 torch.Size([35972, 256])
+61.2s 882 
+61.2s 883 Output Dimension
+61.2s 884 256
+61.3s 885 ======================================================================
+61.3s 886 Biological Vocabulary Built
+61.3s 887 ======================================================================
+61.3s 888 Vocabulary Size : 2
+61.3s 889 
+61.3s 890 Top 25 Most Frequent Tokens
+61.3s 891 
+61.3s 892 Vocabulary Preview
+61.3s 893 ['<PAD>', '<UNK>']
+61.3s 894 ======================================================================
+61.3s 895 Biological Text Tokenizer
+61.3s 896 ======================================================================
+61.3s 897 
+61.3s 898 Input Tensor Shape
+61.3s 899 torch.Size([7, 32])
+61.3s 900 
+61.3s 901 Attention Mask Shape
+61.3s 902 torch.Size([7, 32])
+61.3s 903 
+61.3s 904 Input IDs
+61.3s 905 tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 906 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 907 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 908 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 909 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 910 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 911 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 912 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 913 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 914 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 915 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 916 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 917 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 918 0, 0, 0, 0, 0, 0, 0, 0]])
+61.3s 919 
+61.3s 920 Attention Mask
+61.3s 921 tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 922 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 923 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 924 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 925 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 926 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 927 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 928 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 929 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 930 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 931 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 932 0, 0, 0, 0, 0, 0, 0, 0],
+61.3s 933 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+61.3s 934 0, 0, 0, 0, 0, 0, 0, 0]])
+61.5s 935 ======================================================================
+61.5s 936 Biological Knowledge Encoder
+61.5s 937 ======================================================================
+61.5s 938 
+61.5s 939 Representation Shape
+61.5s 940 torch.Size([1, 128])
+61.5s 941 
+61.5s 942 tensor([[ 6.2827e-02, -1.4316e-01, -9.6644e-02, -4.5226e-02,  1.7981e-01,
+61.5s 943 -1.2183e-01, -3.7186e-02, -1.0592e-01, -5.4002e-02,  3.6179e-01,
+61.5s 944 1.3674e-01,  2.9561e-02,  4.8178e-02,  1.5765e-01,  1.9614e-02,
+61.5s 945 -1.3119e-01,  1.8636e-01, -1.4517e-01,  6.7133e-02,  3.3848e-02,
+61.5s 946 -1.2298e-02,  5.7987e-02, -4.6675e-02, -4.4382e-02,  1.4855e-01,
+61.5s 947 9.5538e-02,  2.0659e-03,  1.2781e-02,  1.4339e-01, -1.0790e-01,
+61.5s 948 1.2874e-01, -6.6326e-02, -2.2723e-02, -1.2261e-01, -4.7494e-02,
+61.5s 949 -1.8417e-03, -4.5393e-02, -8.2770e-02,  1.1914e-01,  3.3148e-01,
+61.5s 950 -1.2011e-01, -7.3810e-02, -9.2948e-02,  1.8781e-02,  9.2387e-02,
+61.5s 951 -8.4012e-03, -4.7415e-02, -1.1623e-02, -1.3936e-01, -1.1871e-01,
+61.5s 952 1.7460e-01,  6.8308e-02, -6.6011e-02, -4.2626e-02,  6.5347e-02,
+61.5s 953 4.1034e-02,  2.7536e-01,  2.6190e-01, -8.0406e-02, -7.8641e-02,
+61.5s 954 -5.2185e-02, -3.9972e-02,  1.2594e-01,  1.3856e-01, -1.1154e-02,
+61.5s 955 3.4985e-02,  1.4659e-01,  4.7651e-02, -5.2904e-02, -2.3233e-02,
+61.5s 956 3.4734e-01, -1.6183e-01,  1.0960e-01,  3.3460e-02, -1.4270e-01,
+61.5s 957 -1.6027e-03, -1.0122e-01,  2.5440e-01, -3.6891e-02,  2.7704e-01,
+61.5s 958 -8.6891e-02, -2.8118e-02, -1.7648e-02, -7.2947e-02, -6.8699e-02,
+61.5s 959 3.8003e-01, -1.4022e-01, -9.6078e-02,  1.8103e-02, -6.6496e-02,
+61.5s 960 6.1610e-02, -8.1381e-02,  6.5363e-02, -9.3472e-02,  6.6825e-02,
+61.5s 961 3.0309e-01,  2.3571e-03, -1.2108e-01, -4.7070e-02,  5.2550e-02,
+61.5s 962 1.6857e-01,  2.2821e-02,  3.1757e-01, -8.8393e-02, -9.2355e-02,
+61.5s 963 4.4954e-01,  1.7621e-01,  1.7661e-02, -1.4515e-01, -9.0318e-02,
+61.5s 964 -1.3530e-01,  8.5268e-02,  6.5128e-02, -1.4903e-01, -1.3195e-01,
+61.5s 965 3.8764e-02, -8.0121e-02,  1.2928e-01, -6.1094e-02, -1.2302e-01,
+61.5s 966 -3.3506e-02,  3.8960e-04,  2.0576e-01, -5.9713e-02,  1.1159e-01,
+61.5s 967 2.0738e-01,  9.3579e-02,  2.5770e-01]])
+61.6s 968 ======================================================================
+61.6s 969 Biological Numeric Encoder
+61.6s 970 ======================================================================
+61.6s 971 
+61.6s 972 Input Shape
+61.6s 973 torch.Size([1, 47])
+61.6s 974 
+61.6s 975 Representation Shape
+61.6s 976 torch.Size([1, 128])
+61.6s 977 
+61.6s 978 tensor([[-0.1321,  0.1912,  0.1082, -0.1090,  0.0158, -0.0667,  0.0211, -0.0290,
+61.6s 979 0.0619,  0.4209, -0.0307, -0.0260,  0.0738, -0.0303, -0.1132,  0.0465,
+61.6s 980 -0.0487, -0.0504,  0.0091,  0.0787,  0.1592, -0.0409, -0.0142, -0.0511,
+61.6s 981 -0.0513,  0.0398,  0.0347,  0.2018, -0.0029,  0.0262,  0.0545,  0.0090,
+61.6s 982 0.0948, -0.0324, -0.0112,  0.3544, -0.0280, -0.0979, -0.0431,  0.1208,
+61.6s 983 -0.1382,  0.0127,  0.0105,  0.0607, -0.1598,  0.0535, -0.0591,  0.2470,
+61.6s 984 -0.0410, -0.0086, -0.0904,  0.0401,  0.0383, -0.0509,  0.2397,  0.0718,
+61.6s 985 0.0835, -0.1177,  0.0281, -0.1338, -0.0232,  0.1637,  0.0410, -0.0590,
+61.6s 986 0.0051,  0.0302, -0.1459, -0.0917, -0.0534,  0.0114, -0.0123,  0.1680,
+61.6s 987 0.2828, -0.0343,  0.1570,  0.0677,  0.1625,  0.0693, -0.0854,  0.0169,
+61.6s 988 -0.0795, -0.1191, -0.1411, -0.0530, -0.1216,  0.0422,  0.0220,  0.0558,
+61.6s 989 -0.0305,  0.2195,  0.0229,  0.3125,  0.1003,  0.0412, -0.0078, -0.1523,
+61.6s 990 0.1263,  0.1376, -0.0064, -0.0665,  0.0428, -0.0906,  0.3367, -0.0245,
+61.6s 991 -0.1128,  0.1218,  0.0059, -0.1120, -0.0427,  0.0594,  0.0732,  0.1317,
+61.6s 992 -0.0905, -0.0856,  0.0249, -0.0955, -0.0167, -0.0099, -0.0926,  0.0934,
+61.6s 993 -0.0084,  0.1207, -0.1268, -0.0128,  0.0307,  0.0150, -0.1163, -0.0772]])
+61.7s 994 ================================================================================
+61.7s 995 Biological Numeric Representation Ready
+61.7s 996 ================================================================================
+61.7s 997 
+61.7s 998 Numeric Encoder Output Dimension
+61.7s 999 128
+61.7s 1000 
+61.7s 1001 Representation Output Dimension
+61.7s 1002 128
+61.7s 1003 
+61.7s 1004 ================================================================================
+61.7s 1005 P13 Test Passed
+61.7s 1006 ================================================================================
+61.9s 1007 ================================================================================
+61.9s 1008 SECTION K — Fusion Diagnostic
+61.9s 1009 ================================================================================
+61.9s 1010 
+61.9s 1011 Experiment Type
+61.9s 1012 esm_go
+61.9s 1013 
+61.9s 1014 Representation Order
+61.9s 1015 ['protein', 'hierarchy']
+61.9s 1016 
+61.9s 1017 ================================================================================
+61.9s 1018 After Protein Encoder
+61.9s 1019 ================================================================================
+61.9s 1020 dict_keys(['protein'])
+61.9s 1021 protein         : torch.Size([2, 320])
+61.9s 1022 
+61.9s 1023 ================================================================================
+61.9s 1024 Running Hierarchy Encoder
+61.9s 1025 ================================================================================
+62.0s 1026 
+62.0s 1027 After Hierarchy Encoder
+62.0s 1028 protein         : torch.Size([2, 320])
+62.0s 1029 hierarchy       : torch.Size([2, 256])
+62.0s 1030 
+62.0s 1031 ================================================================================
+62.0s 1032 Representations Before Fusion
+62.0s 1033 ================================================================================
+62.0s 1034 protein         : torch.Size([2, 320])
+62.0s 1035 hierarchy       : torch.Size([2, 256])
+62.0s 1036 
+62.0s 1037 Fusion Input Dimension
+62.0s 1038 576
+62.0s 1039 
+62.0s 1040 Fusion Output Dimension
+62.0s 1041 256
+62.0s 1042 
+62.0s 1043 ================================================================================
+62.0s 1044 Running Fusion
+62.0s 1045 ================================================================================
+62.0s 1046 
+62.0s 1047 Fusion Representation Shape
+62.0s 1048 torch.Size([2, 256])
+62.0s 1049 
+62.0s 1050 ================================================================================
+62.0s 1051 ✓ Fusion Module Test Passed
+62.0s 1052 ================================================================================
+62.2s 1053 ================================================================================
+62.2s 1054 SECTION L TEST — Device Diagnostics
+62.2s 1055 ================================================================================
+62.2s 1056 
+62.2s 1057 Input IDs Device       : cuda:0
+62.2s 1058 Attention Mask Device  : cuda:0
+62.2s 1059 Bio Numeric Device     : cuda:0
+62.2s 1060 Target Device          : cuda:0
+62.3s 1061 
+62.3s 1062 ================================================================================
+62.3s 1063 Regression Task Head Ready
+62.3s 1064 ================================================================================
+62.3s 1065 
+62.3s 1066 Available Representations
+62.3s 1067 dict_keys(['protein', 'hierarchy', 'fusion'])
+62.3s 1068 
+62.3s 1069 Fusion Shape
+62.3s 1070 torch.Size([2, 256])
+62.3s 1071 
+62.3s 1072 Output Keys
+62.3s 1073 dict_keys(['predictions'])
+62.3s 1074 
+62.3s 1075 Prediction Shape
+62.3s 1076 torch.Size([2, 1])
+62.3s 1077 
+62.3s 1078 First Five Predictions
+62.3s 1079 [[-0.05865749]
+62.3s 1080 [-0.04104054]]
+62.3s 1081 
+62.3s 1082 Target Shape
+62.3s 1083 torch.Size([2, 1])
+62.3s 1084 
+62.3s 1085 First Five Targets
+62.3s 1086 [[2.144761  ]
+62.3s 1087 [0.00399202]]
+62.3s 1088 
+62.3s 1089 ================================================================================
+62.3s 1090 ✓ SECTION L TEST PASSED
+62.3s 1091 ================================================================================
+62.3s 1092 ================================================================================
+62.3s 1093 Rebuilding Validation DataLoader
+62.3s 1094 ================================================================================
+62.3s 1095 
+62.3s 1096 Training Collate Function
+62.3s 1097 <__main__.ProteinCollator object at 0x7d6152dd7470>
+62.3s 1098 
+62.3s 1099 Validation Collate Function
+62.3s 1100 <__main__.ProteinCollator object at 0x7d6152dd7470>
+62.3s 1101 
+62.3s 1102 Same Collate Function : True
+62.3s 1103 
+62.3s 1104 ================================================================================
+62.3s 1105 New Validation Loader
+62.3s 1106 ================================================================================
+62.3s 1107 
+62.3s 1108 Validation Dataset Size : 1885
+62.3s 1109 Validation Batch Size   : 2
+62.3s 1110 Validation Drop Last    : True
+62.3s 1111 Validation Num Workers  : 0
+62.3s 1112 Validation Pin Memory   : True
+62.3s 1113 
+62.3s 1114 ================================================================================
+62.3s 1115 Validation Batch After Fix
+62.3s 1116 ================================================================================
+62.3s 1117 
+62.3s 1118 Top-Level Keys : dict_keys(['inputs', 'targets', 'identifiers', 'metadata'])
+62.3s 1119 
+62.3s 1120 Input Keys : dict_keys(['input_ids', 'attention_mask', 'bio_numeric', 'bio_text'])
+62.3s 1121 
+62.3s 1122 Input IDs Shape      : torch.Size([2, 493])
+62.3s 1123 Attention Mask Shape : torch.Size([2, 493])
+62.3s 1124 Bio Numeric Shape    : torch.Size([2, 47])
+62.3s 1125 Target Shape         : torch.Size([2, 1])
+62.3s 1126 
+62.3s 1127 ================================================================================
+62.3s 1128 ✓ Validation DataLoader Fixed
+62.3s 1129 ================================================================================
+62.5s 1130 ================================================================================
+62.5s 1131 SECTION M TEST — NeuroSymbolic Model
+62.5s 1132 ================================================================================
+62.5s 1133 
+62.5s 1134 Registered Encoder Names
+62.5s 1135 ['protein', 'hierarchy', 'numeric']
+62.5s 1136 
+62.5s 1137 ================================================================================
+62.5s 1138 Original Batch
+62.5s 1139 ================================================================================
+62.5s 1140 
+62.5s 1141 Input IDs Shape : torch.Size([2, 928])
+62.5s 1142 Attention Mask  : torch.Size([2, 928])
+62.5s 1143 Bio Numeric Shape : torch.Size([2, 47])
+62.5s 1144 Target Shape    : torch.Size([2, 1])
+62.6s 1145 
+62.6s 1146 ================================================================================
+62.6s 1147 NeuroSymbolic Model Test Results
+62.6s 1148 ================================================================================
+62.6s 1149 
+62.6s 1150 Registered Encoders
+62.6s 1151 ['protein', 'hierarchy', 'numeric']
+62.6s 1152 
+62.6s 1153 Available Representations
+62.6s 1154 dict_keys(['protein', 'hierarchy', 'fusion'])
+62.6s 1155 
+62.6s 1156 ================================================================================
+62.6s 1157 Representation Details
+62.6s 1158 ================================================================================
+62.6s 1159 
+62.6s 1160 Protein Representation
+62.6s 1161 Keys : dict_keys(['embedding', 'hidden_states'])
+62.6s 1162 Embedding Shape : torch.Size([2, 320])
+62.6s 1163 
+62.6s 1164 Hierarchy Representation
+62.6s 1165 Keys : dict_keys(['embedding', 'graph_embeddings'])
+62.6s 1166 Embedding Shape : torch.Size([2, 256])
+62.6s 1167 
+62.6s 1168 Fusion Representation
+62.6s 1169 Keys : dict_keys(['embedding'])
+62.6s 1170 Embedding Shape : torch.Size([2, 256])
+62.6s 1171 
+62.6s 1172 ================================================================================
+62.6s 1173 Fusion
+62.6s 1174 ================================================================================
+62.6s 1175 
+62.6s 1176 Fusion Keys : dict_keys(['embedding'])
+62.6s 1177 
+62.6s 1178 Fusion Shape : torch.Size([2, 256])
+62.6s 1179 
+62.6s 1180 Fusion Output Dimension : 256
+62.6s 1181 
+62.6s 1182 ================================================================================
+62.6s 1183 Model Outputs
+62.6s 1184 ================================================================================
+62.6s 1185 
+62.6s 1186 Output Keys : dict_keys(['predictions'])
+62.6s 1187 
+62.6s 1188 Predictions Shape : torch.Size([2, 1])
+62.6s 1189 
+62.6s 1190 Predictions
+62.7s 1191 tensor([[-0.1188],
+62.7s 1192 [-0.0578]], device='cuda:0')
+62.7s 1193 
+62.7s 1194 ================================================================================
+62.7s 1195 Target Comparison
+62.7s 1196 ================================================================================
+62.7s 1197 
+62.7s 1198 Target Shape : torch.Size([2, 1])
+62.7s 1199 
+62.7s 1200 First Prediction : tensor([-0.1188], device='cuda:0')
+62.7s 1201 
+62.7s 1202 First Actual Target : tensor([0.8920], device='cuda:0')
+62.7s 1203 
+62.7s 1204 ================================================================================
+62.7s 1205 ✓ NeuroSymbolic Model Base Test Passed
+62.7s 1206 ================================================================================
+62.7s 1207 ================================================================================
+62.7s 1208 GPU Memory Cleaned After Base Model Test
+62.7s 1209 ================================================================================
+62.7s 1210 GPU 0 | Allocated: 0.13 GB | Reserved: 0.28 GB
+62.7s 1211 GPU 1 | Allocated: 0.00 GB | Reserved: 0.00 GB
+62.7s 1212 ================================================================================
+62.8s 1213 ================================================================================
+62.8s 1214 Two-GPU DataParallel Wrapper
+62.8s 1215 ================================================================================
+62.8s 1216 
+62.8s 1217 Available GPUs : 2
+62.8s 1218 GPU 0 : Tesla T4
+62.8s 1219 GPU 1 : Tesla T4
+62.8s 1220 
+62.8s 1221 ================================================================================
+62.8s 1222 Two-GPU DataParallel Enabled
+62.8s 1223 ================================================================================
+62.8s 1224 
+62.8s 1225 Model Type : <class '__main__.ProteinDataParallel'>
+62.8s 1226 Underlying Model : <class '__main__.NeuroSymbolicModel'>
+62.8s 1227 GPU IDs : [0, 1]
+62.8s 1228 Primary GPU : cuda:0
+62.8s 1229 Secondary GPU : cuda:1
+62.8s 1230 Configured Batch Size : 2
+62.8s 1231 
+62.8s 1232 ================================================================================
+62.8s 1233 ✓ Two-GPU Model Ready
+62.8s 1234 ================================================================================
+62.9s 1235 ================================================================================
+62.9s 1236 Testing Two-GPU Forward Pass
+62.9s 1237 ================================================================================
+62.9s 1238 
+62.9s 1239 Original Batch
+62.9s 1240 Input IDs Shape : torch.Size([2, 346])
+62.9s 1241 Attention Mask Shape : torch.Size([2, 346])
+62.9s 1242 Bio Numeric Shape : torch.Size([2, 47])
+62.9s 1243 Target Shape : torch.Size([2, 1])
+62.9s 1244 
+62.9s 1245 ================================================================================
+62.9s 1246 Input Device Check
+62.9s 1247 ================================================================================
+62.9s 1248 
+62.9s 1249 Input IDs Device : cuda:0
+62.9s 1250 Bio Numeric Device : cuda:0
+62.9s 1251 Target Device : cuda:0
+63.9s 1252 
+63.9s 1253 ================================================================================
+63.9s 1254 Two-GPU Forward Pass Results
+63.9s 1255 ================================================================================
+63.9s 1256 
+63.9s 1257 Output Keys : dict_keys(['inputs', 'targets', 'identifiers', 'metadata', 'representations', 'outputs'])
+63.9s 1258 
+63.9s 1259 Prediction Shape : torch.Size([2, 1])
+63.9s 1260 
+63.9s 1261 Predictions :
+63.9s 1262 tensor([[-0.0405],
+63.9s 1263 [-0.0457]], device='cuda:0')
+63.9s 1264 
+63.9s 1265 Target Shape : torch.Size([2, 1])
+63.9s 1266 
+63.9s 1267 ================================================================================
+63.9s 1268 ✓ TWO-GPU FORWARD PASS PASSED
+63.9s 1269 ================================================================================
+63.9s 1270 
+63.9s 1271 Samples processed : 2
+63.9s 1272 Prediction dimension : 1
+63.9s 1273 
+63.9s 1274 GPU 0 : Active
+63.9s 1275 GPU 1 : Active
+63.9s 1276 
+63.9s 1277 ================================================================================
+64.0s 1278 ================================================================================
+64.0s 1279 Cleaning Up After Two-GPU Test
+64.0s 1280 ================================================================================
+64.0s 1281 
+64.0s 1282 CUDA cache cleared.
+64.0s 1283 
+64.0s 1284 GPU 0 | Allocated: 0.13 GB | Reserved: 0.28 GB
+64.0s 1285 GPU 1 | Allocated: 0.01 GB | Reserved: 0.02 GB
+64.0s 1286 
+64.0s 1287 ================================================================================
+64.0s 1288 Two-GPU Test Cleanup Complete
+64.0s 1289 ================================================================================
+64.0s 1290 ================================================================================
+64.0s 1291 Training Setup Ready
+64.0s 1292 ================================================================================
+64.0s 1293 
+64.0s 1294 Loss Function
+64.0s 1295 HuberLoss
+64.0s 1296 
+64.0s 1297 Huber Delta
+64.0s 1298 1.0
+64.0s 1299 
+64.0s 1300 Optimizer
+64.0s 1301 AdamW
+64.0s 1302 
+64.0s 1303 Learning Rate
+64.0s 1304 2e-05
+64.0s 1305 
+64.0s 1306 Weight Decay
+64.0s 1307 0.0001
+64.0s 1308 
+64.0s 1309 Checkpoint Directory
+64.0s 1310 checkpoints/esm_go
+64.0s 1311 
+64.0s 1312 ================================================================================
+64.0s 1313 Regression Training Configuration Ready
+64.0s 1314 ================================================================================
+64.1s 1315 ================================================================================
+64.1s 1316 TRAINABLE PARAMETER DIAGNOSTIC
+64.1s 1317 ================================================================================
+64.1s 1318 TRAINABLE : module.encoders.protein.model.embeddings.word_embeddings.weight
+64.1s 1319 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.query.weight
+64.1s 1320 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.query.bias
+64.1s 1321 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.key.weight
+64.1s 1322 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.key.bias
+64.1s 1323 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.value.weight
+64.1s 1324 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.self.value.bias
+64.1s 1325 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.output.dense.weight
+64.1s 1326 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.output.dense.bias
+64.1s 1327 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.LayerNorm.weight
+64.1s 1328 TRAINABLE : module.encoders.protein.model.encoder.layer.0.attention.LayerNorm.bias
+64.1s 1329 TRAINABLE : module.encoders.protein.model.encoder.layer.0.intermediate.dense.weight
+64.1s 1330 TRAINABLE : module.encoders.protein.model.encoder.layer.0.intermediate.dense.bias
+64.1s 1331 TRAINABLE : module.encoders.protein.model.encoder.layer.0.output.dense.weight
+64.1s 1332 TRAINABLE : module.encoders.protein.model.encoder.layer.0.output.dense.bias
+64.1s 1333 TRAINABLE : module.encoders.protein.model.encoder.layer.0.LayerNorm.weight
+64.1s 1334 TRAINABLE : module.encoders.protein.model.encoder.layer.0.LayerNorm.bias
+64.1s 1335 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.query.weight
+64.1s 1336 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.query.bias
+64.1s 1337 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.key.weight
+64.1s 1338 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.key.bias
+64.1s 1339 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.value.weight
+64.1s 1340 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.self.value.bias
+64.1s 1341 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.output.dense.weight
+64.1s 1342 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.output.dense.bias
+64.1s 1343 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.LayerNorm.weight
+64.1s 1344 TRAINABLE : module.encoders.protein.model.encoder.layer.1.attention.LayerNorm.bias
+64.1s 1345 TRAINABLE : module.encoders.protein.model.encoder.layer.1.intermediate.dense.weight
+64.1s 1346 TRAINABLE : module.encoders.protein.model.encoder.layer.1.intermediate.dense.bias
+64.1s 1347 TRAINABLE : module.encoders.protein.model.encoder.layer.1.output.dense.weight
+64.1s 1348 TRAINABLE : module.encoders.protein.model.encoder.layer.1.output.dense.bias
+64.1s 1349 TRAINABLE : module.encoders.protein.model.encoder.layer.1.LayerNorm.weight
+64.1s 1350 TRAINABLE : module.encoders.protein.model.encoder.layer.1.LayerNorm.bias
+64.1s 1351 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.query.weight
+64.1s 1352 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.query.bias
+64.1s 1353 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.key.weight
+64.1s 1354 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.key.bias
+64.1s 1355 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.value.weight
+64.1s 1356 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.self.value.bias
+64.1s 1357 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.output.dense.weight
+64.1s 1358 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.output.dense.bias
+64.1s 1359 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.LayerNorm.weight
+64.1s 1360 TRAINABLE : module.encoders.protein.model.encoder.layer.2.attention.LayerNorm.bias
+64.1s 1361 TRAINABLE : module.encoders.protein.model.encoder.layer.2.intermediate.dense.weight
+64.1s 1362 TRAINABLE : module.encoders.protein.model.encoder.layer.2.intermediate.dense.bias
+64.1s 1363 TRAINABLE : module.encoders.protein.model.encoder.layer.2.output.dense.weight
+64.1s 1364 TRAINABLE : module.encoders.protein.model.encoder.layer.2.output.dense.bias
+64.1s 1365 TRAINABLE : module.encoders.protein.model.encoder.layer.2.LayerNorm.weight
+64.1s 1366 TRAINABLE : module.encoders.protein.model.encoder.layer.2.LayerNorm.bias
+64.1s 1367 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.query.weight
+64.1s 1368 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.query.bias
+64.1s 1369 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.key.weight
+64.1s 1370 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.key.bias
+64.1s 1371 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.value.weight
+64.1s 1372 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.self.value.bias
+64.1s 1373 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.output.dense.weight
+64.1s 1374 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.output.dense.bias
+64.1s 1375 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.LayerNorm.weight
+64.1s 1376 TRAINABLE : module.encoders.protein.model.encoder.layer.3.attention.LayerNorm.bias
+64.1s 1377 TRAINABLE : module.encoders.protein.model.encoder.layer.3.intermediate.dense.weight
+64.1s 1378 TRAINABLE : module.encoders.protein.model.encoder.layer.3.intermediate.dense.bias
+64.1s 1379 TRAINABLE : module.encoders.protein.model.encoder.layer.3.output.dense.weight
+64.1s 1380 TRAINABLE : module.encoders.protein.model.encoder.layer.3.output.dense.bias
+64.1s 1381 TRAINABLE : module.encoders.protein.model.encoder.layer.3.LayerNorm.weight
+64.1s 1382 TRAINABLE : module.encoders.protein.model.encoder.layer.3.LayerNorm.bias
+64.1s 1383 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.query.weight
+64.1s 1384 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.query.bias
+64.1s 1385 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.key.weight
+64.1s 1386 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.key.bias
+64.1s 1387 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.value.weight
+64.1s 1388 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.self.value.bias
+64.1s 1389 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.output.dense.weight
+64.1s 1390 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.output.dense.bias
+64.1s 1391 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.LayerNorm.weight
+64.1s 1392 TRAINABLE : module.encoders.protein.model.encoder.layer.4.attention.LayerNorm.bias
+64.1s 1393 TRAINABLE : module.encoders.protein.model.encoder.layer.4.intermediate.dense.weight
+64.1s 1394 TRAINABLE : module.encoders.protein.model.encoder.layer.4.intermediate.dense.bias
+64.1s 1395 TRAINABLE : module.encoders.protein.model.encoder.layer.4.output.dense.weight
+64.1s 1396 TRAINABLE : module.encoders.protein.model.encoder.layer.4.output.dense.bias
+64.1s 1397 TRAINABLE : module.encoders.protein.model.encoder.layer.4.LayerNorm.weight
+64.1s 1398 TRAINABLE : module.encoders.protein.model.encoder.layer.4.LayerNorm.bias
+64.1s 1399 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.query.weight
+64.1s 1400 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.query.bias
+64.1s 1401 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.key.weight
+64.1s 1402 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.key.bias
+64.1s 1403 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.value.weight
+64.1s 1404 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.self.value.bias
+64.1s 1405 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.output.dense.weight
+64.1s 1406 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.output.dense.bias
+64.1s 1407 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.LayerNorm.weight
+64.1s 1408 TRAINABLE : module.encoders.protein.model.encoder.layer.5.attention.LayerNorm.bias
+64.1s 1409 TRAINABLE : module.encoders.protein.model.encoder.layer.5.intermediate.dense.weight
+64.1s 1410 TRAINABLE : module.encoders.protein.model.encoder.layer.5.intermediate.dense.bias
+64.1s 1411 TRAINABLE : module.encoders.protein.model.encoder.layer.5.output.dense.weight
+64.1s 1412 TRAINABLE : module.encoders.protein.model.encoder.layer.5.output.dense.bias
+64.1s 1413 TRAINABLE : module.encoders.protein.model.encoder.layer.5.LayerNorm.weight
+64.1s 1414 TRAINABLE : module.encoders.protein.model.encoder.layer.5.LayerNorm.bias
+64.1s 1415 TRAINABLE : module.encoders.protein.model.encoder.emb_layer_norm_after.weight
+64.1s 1416 TRAINABLE : module.encoders.protein.model.encoder.emb_layer_norm_after.bias
+64.1s 1417 TRAINABLE : module.encoders.protein.model.pooler.dense.weight
+64.1s 1418 TRAINABLE : module.encoders.protein.model.pooler.dense.bias
+64.1s 1419 TRAINABLE : module.encoders.protein.model.contact_head.regression.weight
+64.1s 1420 TRAINABLE : module.encoders.protein.model.contact_head.regression.bias
+64.1s 1421 TRAINABLE : module.encoders.hierarchy.gat1.att_src
+64.1s 1422 TRAINABLE : module.encoders.hierarchy.gat1.att_dst
+64.1s 1423 TRAINABLE : module.encoders.hierarchy.gat1.bias
+64.1s 1424 TRAINABLE : module.encoders.hierarchy.gat1.lin.weight
+64.1s 1425 TRAINABLE : module.encoders.hierarchy.gat2.att_src
+64.1s 1426 TRAINABLE : module.encoders.hierarchy.gat2.att_dst
+64.1s 1427 TRAINABLE : module.encoders.hierarchy.gat2.bias
+64.1s 1428 TRAINABLE : module.encoders.hierarchy.gat2.lin.weight
+64.1s 1429 TRAINABLE : module.encoders.numeric.encoder.input_norm.weight
+64.1s 1430 TRAINABLE : module.encoders.numeric.encoder.input_norm.bias
+64.1s 1431 TRAINABLE : module.encoders.numeric.encoder.encoder.0.weight
+64.1s 1432 TRAINABLE : module.encoders.numeric.encoder.encoder.0.bias
+64.1s 1433 TRAINABLE : module.encoders.numeric.encoder.encoder.3.weight
+64.1s 1434 TRAINABLE : module.encoders.numeric.encoder.encoder.3.bias
+64.1s 1435 TRAINABLE : module.fusion.projection.0.weight
+64.1s 1436 TRAINABLE : module.fusion.projection.0.bias
+64.1s 1437 TRAINABLE : module.fusion.projection.1.weight
+64.1s 1438 TRAINABLE : module.fusion.projection.1.bias
+64.1s 1439 TRAINABLE : module.task_head.regressor.0.weight
+64.1s 1440 TRAINABLE : module.task_head.regressor.0.bias
+64.1s 1441 TRAINABLE : module.task_head.regressor.3.weight
+64.1s 1442 TRAINABLE : module.task_head.regressor.3.bias
+64.1s 1443 
+64.1s 1444 --------------------------------------------------------------------------------
+64.1s 1445 Total Parameters     : 8,243,992
+64.1s 1446 Trainable Parameters : 8,243,992
+64.1s 1447 Frozen Parameters    : 0
+64.1s 1448 Trainable Percentage  : 100.00%
+64.1s 1449 ================================================================================
+64.4s 1450 ================================================================================
+64.4s 1451 Clearing CUDA Memory
+64.4s 1452 ================================================================================
+64.4s 1453 
+64.4s 1454 CUDA cache cleared.
+64.4s 1455 
+64.4s 1456 GPU 0 : 14.08 GB free / 14.56 GB total
+64.4s 1457 GPU 1 : 14.35 GB free / 14.56 GB total
+64.4s 1458 
+64.4s 1459 ================================================================================
+64.4s 1460 CUDA Cleanup Complete
+64.4s 1461 ================================================================================
+64.5s 1462 ✓ Section O1 Trainer Defined Successfully.
+65.2s 1463 Packaging from source folder: /kaggle/input/datasets/lilmissmuffin/checkpoint/latest_checkpoint/latest_checkpoint
+68.5s 1464 ✓ Reconstructed checkpoint at: /kaggle/working/checkpoints/full_experiment/latest_checkpoint.pt (146.09 MB)
+68.5s 1465 ================================================================================
+68.5s 1466 ✅ Checkpoint Verified! Saved Epoch: 17
+68.5s 1467 ✓ Training will resume from Epoch: 18/20
+68.5s 1468 ================================================================================
+68.6s 1469 ================================================================================
+68.6s 1470 Regression Trainer Initialized
+68.6s 1471 ================================================================================
+68.6s 1472 
+68.6s 1473 GPU Count         : 2
+68.6s 1474 Batch Size        : 2
+68.6s 1475 Epochs            : 20
+68.6s 1476 Learning Rate     : 2e-05
+68.6s 1477 
+68.6s 1478 Dataset Sizes
+68.6s 1479 ------------------------------------------------------------
+68.6s 1480 Train             : 15076
+68.6s 1481 Validation        : 1885
+68.6s 1482 Test              : 1885
+68.6s 1483 
+68.6s 1484 Model Type
+68.6s 1485 <class '__main__.ProteinDataParallel'>
+68.6s 1486 
+68.6s 1487 ================================================================================
+68.6s 1488 ✓ Trainer Ready for Training + Test
+68.6s 1489 ================================================================================
+68.8s 1490 ================================================================================
+68.8s 1491 Starting Training + Test Evaluation
+68.8s 1492 ================================================================================
+68.8s 1493 
+68.8s 1494 
+68.8s 1495 ================================================================================
+68.8s 1496 Starting Training + Test Evaluation
+68.8s 1497 ================================================================================
+68.8s 1498 
+68.8s 1499 ================================================================================
+68.8s 1500 Epoch 1/20
+68.8s 1501 ================================================================================
+2514.8s 1502 
+2514.8s 1503 Training:
+2514.8s 1504 loss        : 1.802850
+2514.8s 1505 mae         : 0.860233
+2514.8s 1506 rmse        : 1.342703
+2514.8s 1507 mad         : 0.931585
+2514.8s 1508 pearson     : 0.564062
+2514.8s 1509 spearman    : 0.548778
+2514.8s 1510 r2          : 0.294296
+2514.8s 1511 
+2514.8s 1512 Test:
+2514.8s 1513 loss        : 1.900038
+2514.8s 1514 mae         : 0.815426
+2514.8s 1515 rmse        : 1.378418
+2514.8s 1516 mad         : 0.912689
+2514.8s 1517 pearson     : 0.560065
+2514.8s 1518 spearman    : 0.539940
+2514.8s 1519 r2          : 0.240118
+2515.2s 1520 
+2515.2s 1521 ✓ New Best Model Saved (Score: 0.560065)
+2515.2s 1522 
+2515.2s 1523 ================================================================================
+2515.2s 1524 Epoch 2/20
+2515.2s 1525 ================================================================================
+4959.8s 1526 
+4959.8s 1527 Training:
+4959.8s 1528 loss        : 1.400432
+4959.8s 1529 mae         : 0.742299
+4959.8s 1530 rmse        : 1.183399
+4959.8s 1531 mad         : 0.786685
+4959.8s 1532 pearson     : 0.678947
+4959.8s 1533 spearman    : 0.648550
+4959.8s 1534 r2          : 0.451818
+4959.8s 1535 
+4959.8s 1536 Test:
+4959.8s 1537 loss        : 1.744832
+4959.8s 1538 mae         : 0.788976
+4959.8s 1539 rmse        : 1.320921
+4959.8s 1540 mad         : 0.889538
+4959.8s 1541 pearson     : 0.597023
+4959.8s 1542 spearman    : 0.602522
+4959.8s 1543 r2          : 0.302189
+4960.5s 1544 
+4960.5s 1545 ✓ New Best Model Saved (Score: 0.597023)
+4960.5s 1546 
+4960.5s 1547 ================================================================================
+4960.5s 1548 Epoch 3/20
+4960.5s 1549 ================================================================================
+7414.1s 1550 
+7414.1s 1551 Training:
+7414.1s 1552 loss        : 1.092220
+7414.1s 1553 mae         : 0.644280
+7414.1s 1554 rmse        : 1.045093
+7414.1s 1555 mad         : 0.679449
+7414.1s 1556 pearson     : 0.760351
+7414.1s 1557 spearman    : 0.705621
+7414.1s 1558 r2          : 0.572464
+7414.1s 1559 
+7414.1s 1560 Test:
+7414.1s 1561 loss        : 1.546267
+7414.1s 1562 mae         : 0.771144
+7414.1s 1563 rmse        : 1.243490
+7414.1s 1564 mad         : 0.793358
+7414.1s 1565 pearson     : 0.631116
+7414.1s 1566 spearman    : 0.618975
+7414.1s 1567 r2          : 0.381601
+7414.7s 1568 
+7414.7s 1569 ✓ New Best Model Saved (Score: 0.631116)
+7414.7s 1570 
+7414.7s 1571 ================================================================================
+7414.7s 1572 Epoch 4/20
+7414.7s 1573 ================================================================================
+9868.7s 1574 
+9868.7s 1575 Training:
+9868.7s 1576 loss        : 0.823685
+9868.7s 1577 mae         : 0.553266
+9868.7s 1578 rmse        : 0.907571
+9868.7s 1579 mad         : 0.578643
+9868.7s 1580 pearson     : 0.824976
+9868.7s 1581 spearman    : 0.741524
+9868.7s 1582 r2          : 0.677578
+9868.7s 1583 
+9868.7s 1584 Test:
+9868.7s 1585 loss        : 1.528184
+9868.7s 1586 mae         : 0.745655
+9868.7s 1587 rmse        : 1.236197
+9868.7s 1588 mad         : 0.783087
+9868.7s 1589 pearson     : 0.638474
+9868.7s 1590 spearman    : 0.638503
+9868.7s 1591 r2          : 0.388833
+9869.3s 1592 
+9869.3s 1593 ✓ New Best Model Saved (Score: 0.638474)
+9869.3s 1594 
+9869.3s 1595 ================================================================================
+9869.3s 1596 Epoch 5/20
+9869.3s 1597 ================================================================================
+12317.1s 1598 
+12317.1s 1599 Training:
+12317.1s 1600 loss        : 0.639876
+12317.1s 1601 mae         : 0.483196
+12317.1s 1602 rmse        : 0.799923
+12317.1s 1603 mad         : 0.503551
+12317.1s 1604 pearson     : 0.866891
+12317.1s 1605 spearman    : 0.770772
+12317.1s 1606 r2          : 0.749528
+12317.1s 1607 
+12317.1s 1608 Test:
+12317.1s 1609 loss        : 1.628726
+12317.1s 1610 mae         : 0.852627
+12317.1s 1611 rmse        : 1.276216
+12317.1s 1612 mad         : 0.815868
+12317.1s 1613 pearson     : 0.613608
+12317.1s 1614 spearman    : 0.605581
+12317.1s 1615 r2          : 0.348623
+12317.5s 1616 
+12317.5s 1617 ================================================================================
+12317.5s 1618 Epoch 6/20
+12317.5s 1619 ================================================================================
+14770.1s 1620 
+14770.1s 1621 Training:
+14770.1s 1622 loss        : 0.489490
+14770.1s 1623 mae         : 0.423475
+14770.1s 1624 rmse        : 0.699636
+14770.1s 1625 mad         : 0.437858
+14770.1s 1626 pearson     : 0.899705
+14770.1s 1627 spearman    : 0.795328
+14770.1s 1628 r2          : 0.808395
+14770.1s 1629 
+14770.1s 1630 Test:
+14770.1s 1631 loss        : 1.568033
+14770.1s 1632 mae         : 0.790080
+14770.1s 1633 rmse        : 1.252211
+14770.1s 1634 mad         : 0.787862
+14770.1s 1635 pearson     : 0.632483
+14770.1s 1636 spearman    : 0.626266
+14770.1s 1637 r2          : 0.372896
+14770.5s 1638 
+14770.5s 1639 ================================================================================
+14770.5s 1640 Epoch 7/20
+14770.5s 1641 ================================================================================
+17220.0s 1642 
+17220.0s 1643 Training:
+17220.0s 1644 loss        : 0.399823
+17220.0s 1645 mae         : 0.384016
+17220.0s 1646 rmse        : 0.632315
+17220.0s 1647 mad         : 0.394799
+17220.0s 1648 pearson     : 0.918770
+17220.0s 1649 spearman    : 0.809852
+17220.0s 1650 r2          : 0.843494
+17220.0s 1651 
+17220.0s 1652 Test:
+17220.0s 1653 loss        : 1.554685
+17220.0s 1654 mae         : 0.777293
+17220.0s 1655 rmse        : 1.246870
+17220.0s 1656 mad         : 0.800069
+17220.0s 1657 pearson     : 0.626243
+17220.0s 1658 spearman    : 0.606263
+17220.0s 1659 r2          : 0.378234
+17220.5s 1660 
+17220.5s 1661 ================================================================================
+17220.5s 1662 Epoch 8/20
+17220.5s 1663 ================================================================================
+19667.7s 1664 
+19667.7s 1665 Training:
+19667.7s 1666 loss        : 0.326505
+19667.7s 1667 mae         : 0.349293
+19667.7s 1668 rmse        : 0.571406
+19667.7s 1669 mad         : 0.357489
+19667.7s 1670 pearson     : 0.934144
+19667.7s 1671 spearman    : 0.822603
+19667.7s 1672 r2          : 0.872194
+19667.7s 1673 
+19667.7s 1674 Test:
+19667.7s 1675 loss        : 1.539204
+19667.7s 1676 mae         : 0.775422
+19667.7s 1677 rmse        : 1.240646
+19667.7s 1678 mad         : 0.780021
+19667.7s 1679 pearson     : 0.643471
+19667.7s 1680 spearman    : 0.620960
+19667.7s 1681 r2          : 0.384426
+19668.3s 1682 
+19668.3s 1683 ✓ New Best Model Saved (Score: 0.643471)
+19668.3s 1684 
+19668.3s 1685 ================================================================================
+19668.3s 1686 Epoch 9/20
+19668.3s 1687 ================================================================================
+22114.5s 1688 
+22114.5s 1689 Training:
+22114.5s 1690 loss        : 0.279485
+22114.5s 1691 mae         : 0.329737
+22114.5s 1692 rmse        : 0.528664
+22114.5s 1693 mad         : 0.335995
+22114.5s 1694 pearson     : 0.943847
+22114.5s 1695 spearman    : 0.829733
+22114.5s 1696 r2          : 0.890599
+22114.5s 1697 
+22114.5s 1698 Test:
+22114.5s 1699 loss        : 1.514588
+22114.5s 1700 mae         : 0.750926
+22114.5s 1701 rmse        : 1.230686
+22114.5s 1702 mad         : 0.775474
+22114.5s 1703 pearson     : 0.647607
+22114.5s 1704 spearman    : 0.621954
+22114.5s 1705 r2          : 0.394271
+22115.2s 1706 
+22115.2s 1707 ✓ New Best Model Saved (Score: 0.647607)
+22115.2s 1708 
+22115.2s 1709 ================================================================================
+22115.2s 1710 Epoch 10/20
+22115.2s 1711 ================================================================================
+24574.2s 1712 
+24574.2s 1713 Training:
+24574.2s 1714 loss        : 0.237513
+24574.2s 1715 mae         : 0.304023
+24574.2s 1716 rmse        : 0.487353
+24574.2s 1717 mad         : 0.308635
+24574.2s 1718 pearson     : 0.952462
+24574.2s 1719 spearman    : 0.844885
+24574.2s 1720 r2          : 0.907028
+24574.2s 1721 
+24574.2s 1722 Test:
+24574.2s 1723 loss        : 1.517611
+24574.2s 1724 mae         : 0.763383
+24574.2s 1725 rmse        : 1.231914
+24574.2s 1726 mad         : 0.776082
+24574.2s 1727 pearson     : 0.646487
+24574.2s 1728 spearman    : 0.621322
+24574.2s 1729 r2          : 0.393062
+24574.6s 1730 
+24574.6s 1731 ================================================================================
+24574.6s 1732 Epoch 11/20
+24574.6s 1733 ================================================================================
+27029.3s 1734 
+27029.3s 1735 Training:
+27029.3s 1736 loss        : 0.208458
+27029.3s 1737 mae         : 0.285478
+27029.3s 1738 rmse        : 0.456571
+27029.3s 1739 mad         : 0.289416
+27029.3s 1740 pearson     : 0.958393
+27029.3s 1741 spearman    : 0.849910
+27029.3s 1742 r2          : 0.918402
+27029.3s 1743 
+27029.3s 1744 Test:
+27029.3s 1745 loss        : 1.497401
+27029.3s 1746 mae         : 0.756332
+27029.3s 1747 rmse        : 1.223683
+27029.3s 1748 mad         : 0.785861
+27029.3s 1749 pearson     : 0.642785
+27029.3s 1750 spearman    : 0.616479
+27029.3s 1751 r2          : 0.401144
+27029.7s 1752 
+27029.7s 1753 ================================================================================
+27029.7s 1754 Epoch 12/20
+27029.7s 1755 ================================================================================
+29503.8s 1756 
+29503.8s 1757 Training:
+29503.8s 1758 loss        : 0.181591
+29503.8s 1759 mae         : 0.267383
+29503.8s 1760 rmse        : 0.426135
+29503.8s 1761 mad         : 0.270400
+29503.8s 1762 pearson     : 0.963844
+29503.8s 1763 spearman    : 0.857794
+29503.8s 1764 r2          : 0.928918
+29503.8s 1765 
+29503.8s 1766 Test:
+29503.8s 1767 loss        : 1.512058
+29503.8s 1768 mae         : 0.800377
+29503.8s 1769 rmse        : 1.229658
+29503.8s 1770 mad         : 0.784244
+29503.8s 1771 pearson     : 0.646753
+29503.8s 1772 spearman    : 0.623505
+29503.8s 1773 r2          : 0.395282
+29504.3s 1774 
+29504.3s 1775 ================================================================================
+29504.3s 1776 Epoch 13/20
+29504.3s 1777 ================================================================================
+31974.3s 1778 
+31974.3s 1779 Training:
+31974.3s 1780 loss        : 0.168559
+31974.3s 1781 mae         : 0.258427
+31974.3s 1782 rmse        : 0.410559
+31974.3s 1783 mad         : 0.261130
+31974.3s 1784 pearson     : 0.966484
+31974.3s 1785 spearman    : 0.860382
+31974.3s 1786 r2          : 0.934020
+31974.3s 1787 
+31974.3s 1788 Test:
+31974.3s 1789 loss        : 1.530387
+31974.3s 1790 mae         : 0.788476
+31974.3s 1791 rmse        : 1.237088
+31974.3s 1792 mad         : 0.781618
+31974.3s 1793 pearson     : 0.648024
+31974.3s 1794 spearman    : 0.622868
+31974.3s 1795 r2          : 0.387952
+31975.0s 1796 
+31975.0s 1797 ✓ New Best Model Saved (Score: 0.648024)
+31975.0s 1798 
+31975.0s 1799 ================================================================================
+31975.0s 1800 Epoch 14/20
+31975.0s 1801 ================================================================================
+34431.9s 1802 
+34431.9s 1803 Training:
+34431.9s 1804 loss        : 0.153213
+34431.9s 1805 mae         : 0.246145
+34431.9s 1806 rmse        : 0.391424
+34431.9s 1807 mad         : 0.248482
+34431.9s 1808 pearson     : 0.969575
+34431.9s 1809 spearman    : 0.867292
+34431.9s 1810 r2          : 0.940027
+34431.9s 1811 
+34431.9s 1812 Test:
+34431.9s 1813 loss        : 1.510618
+34431.9s 1814 mae         : 0.770861
+34431.9s 1815 rmse        : 1.229072
+34431.9s 1816 mad         : 0.779457
+34431.9s 1817 pearson     : 0.642102
+34431.9s 1818 spearman    : 0.624326
+34431.9s 1819 r2          : 0.395858
+34432.4s 1820 
+34432.4s 1821 ================================================================================
+34432.4s 1822 Epoch 15/20
+34432.4s 1823 ================================================================================
+36892.4s 1824 
+36892.4s 1825 Training:
+36892.4s 1826 loss        : 0.142632
+36892.4s 1827 mae         : 0.237077
+36892.4s 1828 rmse        : 0.377666
+36892.4s 1829 mad         : 0.239065
+36892.4s 1830 pearson     : 0.971707
+36892.4s 1831 spearman    : 0.872176
+36892.4s 1832 r2          : 0.944169
+36892.4s 1833 
+36892.4s 1834 Test:
+36892.4s 1835 loss        : 1.466412
+36892.4s 1836 mae         : 0.732943
+36892.4s 1837 rmse        : 1.210955
+36892.4s 1838 mad         : 0.781725
+36892.4s 1839 pearson     : 0.655046
+36892.4s 1840 spearman    : 0.628131
+36892.4s 1841 r2          : 0.413538
+36893.0s 1842 
+36893.0s 1843 ✓ New Best Model Saved (Score: 0.655046)
+36893.0s 1844 
+36893.0s 1845 ================================================================================
+36893.0s 1846 Epoch 16/20
+36893.0s 1847 ================================================================================
+39349.4s 1848 
+39349.4s 1849 Training:
+39349.4s 1850 loss        : 0.136117
+39349.4s 1851 mae         : 0.230260
+39349.4s 1852 rmse        : 0.368941
+39349.4s 1853 mad         : 0.232256
+39349.4s 1854 pearson     : 0.973016
+39349.4s 1855 spearman    : 0.873340
+39349.4s 1856 r2          : 0.946718
+39349.4s 1857 
+39349.4s 1858 Test:
+39349.4s 1859 loss        : 1.458680
+39349.4s 1860 mae         : 0.768620
+39349.4s 1861 rmse        : 1.207758
+39349.4s 1862 mad         : 0.765541
+39349.4s 1863 pearson     : 0.657575
+39349.4s 1864 spearman    : 0.632525
+39349.4s 1865 r2          : 0.416630
+39350.0s 1866 
+39350.0s 1867 ✓ New Best Model Saved (Score: 0.657575)
+39350.0s 1868 
+39350.0s 1869 ================================================================================
+39350.0s 1870 Epoch 17/20
+39350.0s 1871 ================================================================================
+41806.4s 1872 
+41806.4s 1873 Training:
+41806.4s 1874 loss        : 0.122303
+41806.4s 1875 mae         : 0.219024
+41806.4s 1876 rmse        : 0.349718
+41806.4s 1877 mad         : 0.220707
+41806.4s 1878 pearson     : 0.975788
+41806.4s 1879 spearman    : 0.879576
+41806.4s 1880 r2          : 0.952126
+41806.4s 1881 
+41806.4s 1882 Test:
+41806.4s 1883 loss        : 1.468572
+41806.4s 1884 mae         : 0.759996
+41806.4s 1885 rmse        : 1.211847
+41806.4s 1886 mad         : 0.790442
+41806.4s 1887 pearson     : 0.647988
+41806.4s 1888 spearman    : 0.622000
+41806.4s 1889 r2          : 0.412674
+41806.8s 1890 
+41806.8s 1891 ================================================================================
+41806.8s 1892 Epoch 18/20
+41806.8s 1893 ================================================================================
