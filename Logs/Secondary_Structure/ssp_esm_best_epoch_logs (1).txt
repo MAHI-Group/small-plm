@@ -1,0 +1,64 @@
+================================================================================
+SSP ESM LIVE DRAFT LOGS & BEST EPOCH BEFORE OVERFITTING
+================================================================================
+
+--- CONFIG ---
+experiment_name         : Secondary_Structure_Ablation_Study
+experiment_type         : full
+benchmark               : TS115
+representation_order    : ['protein', 'hierarchy', 'text', 'numeric']
+epochs                  : 20
+batch_size              : 4
+learning_rate           : 2e-05
+weight_decay            : 0.0001
+selection_metric        : val_loss
+selection_mode          : min
+checkpoint_dir          : /kaggle/working/checkpoints/full/TS115/seed_999
+SEED                    : 999
+
+--- BEST EPOCH BEFORE OVERFITTING (MIN VAL LOSS) ---
+Best Epoch            : 1
+Best Validation Loss  : 0.508415
+Train Loss at Best Ep : 0.499206
+Final Train Loss      : 0.430351
+Final Val Loss        : 0.522633
+  train_loss            : 0.499206
+  train_accuracy        : 0.792965
+  train_precision       : 0.794559
+  train_recall          : 0.780883
+  train_macro_f1        : 0.786865
+  train_micro_f1        : 0.792965
+  train_weighted_f1     : 0.792749
+  train_valid_residues  : 2100792.000000
+  val_loss              : 0.508415
+  val_accuracy          : 0.789815
+  val_precision         : 0.789218
+  val_recall            : 0.777979
+  val_macro_f1          : 0.782967
+  val_micro_f1          : 0.789815
+  val_weighted_f1       : 0.789779
+  val_valid_residues    : 528506.000000
+  test_loss             : 0.492255
+  test_accuracy         : 0.796125
+  test_precision        : 0.792089
+  test_recall           : 0.780886
+  test_macro_f1         : 0.785990
+  test_micro_f1         : 0.796125
+  test_weighted_f1      : 0.795931
+  test_valid_residues   : 26629.000000
+
+Best Checkpoint File  : /kaggle/working/checkpoints/full/TS115/seed_999/best_model.pt (132468.1 KB)
+
+--- FULL EPOCH HISTORY ---
+ epoch  train_loss  train_accuracy  train_precision  train_recall  train_macro_f1  train_micro_f1  train_weighted_f1  train_valid_residues  val_loss  val_accuracy  val_precision  val_recall  val_macro_f1  val_micro_f1  val_weighted_f1  val_valid_residues  test_loss  test_accuracy  test_precision  test_recall  test_macro_f1  test_micro_f1  test_weighted_f1  test_valid_residues
+     1    0.499206        0.792965         0.794559      0.780883        0.786865        0.792965           0.792749               2100792  0.508415      0.789815       0.789218    0.777979      0.782967      0.789815         0.789779              528506   0.492255       0.796125        0.792089     0.780886       0.785990       0.796125          0.795931                26629
+     2    0.474308        0.803241         0.805366      0.792059        0.797923        0.803241           0.803106               2100792  0.509564      0.789963       0.785949    0.781167      0.783446      0.789963         0.789858              528506   0.495310       0.796800        0.790165     0.785584       0.787792       0.796800          0.796683                26629
+     3    0.451737        0.812574         0.815231      0.802272        0.808019        0.812574           0.812527               2100792  0.513791      0.790114       0.789193    0.778987      0.783445      0.790114         0.790271              528506   0.503919       0.793946        0.790636     0.780423       0.784964       0.793946          0.794075                26629
+     4    0.430351        0.821449         0.824486      0.811703        0.817395        0.821449           0.821455               2100792  0.522633      0.788971       0.788584    0.776200      0.781689      0.788971         0.788739              528506   0.513139       0.792745        0.790249     0.776738       0.782809       0.792745          0.792450                26629
+
+--- SUMMARY / EXTRA FIELDS ---
+{
+  "best_epoch": 1,
+  "best_validation_loss": 0.5084154535795008,
+  "stopped_early": true
+}
