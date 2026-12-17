@@ -1,0 +1,66 @@
+================================================================================
+SSP ESM LIVE DRAFT LOGS & BEST EPOCH BEFORE OVERFITTING
+================================================================================
+
+--- CONFIG ---
+experiment_name         : Secondary_Structure_Ablation_Study
+experiment_type         : esm_go
+benchmark               : TS115
+representation_order    : ['protein', 'hierarchy']
+epochs                  : 20
+batch_size              : 4
+learning_rate           : 2e-05
+weight_decay            : 0.0001
+selection_metric        : val_loss
+selection_mode          : min
+checkpoint_dir          : /kaggle/working/checkpoints/esm_go/TS115/seed_999
+SEED                    : 999
+
+--- BEST EPOCH BEFORE OVERFITTING (MIN VAL LOSS) ---
+Best Epoch            : 3
+Best Validation Loss  : 0.508618
+Train Loss at Best Ep : 0.483023
+Final Train Loss      : 0.418689
+Final Val Loss        : 0.529679
+  train_loss            : 0.483023
+  train_accuracy        : 0.799556
+  train_precision       : 0.801276
+  train_recall          : 0.788534
+  train_macro_f1        : 0.794168
+  train_micro_f1        : 0.799556
+  train_weighted_f1     : 0.799434
+  train_valid_residues  : 2100792.000000
+  val_loss              : 0.508618
+  val_accuracy          : 0.790231
+  val_precision         : 0.793087
+  val_recall            : 0.774054
+  val_macro_f1          : 0.782014
+  val_micro_f1          : 0.790231
+  val_weighted_f1       : 0.789566
+  val_valid_residues    : 528506.000000
+  test_loss             : 0.492028
+  test_accuracy         : 0.795711
+  test_precision        : 0.795741
+  test_recall           : 0.775992
+  test_macro_f1         : 0.784444
+  test_micro_f1         : 0.795711
+  test_weighted_f1      : 0.794902
+  test_valid_residues   : 26629.000000
+
+Best Checkpoint File  : /kaggle/working/checkpoints/esm_go/TS115/seed_999/best_model.pt (128725.9 KB)
+
+--- FULL EPOCH HISTORY ---
+ epoch  train_loss  train_accuracy  train_precision  train_recall  train_macro_f1  train_micro_f1  train_weighted_f1  train_valid_residues  val_loss  val_accuracy  val_precision  val_recall  val_macro_f1  val_micro_f1  val_weighted_f1  val_valid_residues  test_loss  test_accuracy  test_precision  test_recall  test_macro_f1  test_micro_f1  test_weighted_f1  test_valid_residues
+     1    0.576969        0.763040         0.763316      0.748004        0.754505        0.763040           0.762516               2100792  0.520013      0.784578       0.780093    0.775555      0.777687      0.784578         0.784657              528506   0.499654       0.790717        0.782328     0.778443       0.780321       0.790717          0.790653                26629
+     2    0.509813        0.788491         0.789379      0.776205        0.781979        0.788491           0.788250               2100792  0.512749      0.786897       0.783299    0.778897      0.780695      0.786897         0.787350              528506   0.494643       0.794397        0.787440     0.783202       0.785076       0.794397          0.794727                26629
+     3    0.483023        0.799556         0.801276      0.788534        0.794168        0.799556           0.799434               2100792  0.508618      0.790231       0.793087    0.774054      0.782014      0.790231         0.789566              528506   0.492028       0.795711        0.795741     0.775992       0.784444       0.795711          0.794902                26629
+     4    0.460497        0.808924         0.811191      0.798652        0.804226        0.808924           0.808870               2100792  0.511793      0.789866       0.791548    0.776172      0.782742      0.789866         0.789778              528506   0.495289       0.797401        0.795845     0.782000       0.788142       0.797401          0.797332                26629
+     5    0.439297        0.817781         0.820640      0.808001        0.813630        0.817781           0.817780               2100792  0.518695      0.788788       0.785158    0.779730      0.782301      0.788788         0.788635              528506   0.505293       0.794773        0.789404     0.783621       0.786383       0.794773          0.794595                26629
+     6    0.418689        0.826782         0.829906      0.817542        0.823075        0.826782           0.826814               2100792  0.529679      0.788746       0.788831    0.775849      0.781554      0.788746         0.788596              528506   0.523772       0.790792        0.790294     0.775526       0.782084       0.790792          0.790659                26629
+
+--- SUMMARY / EXTRA FIELDS ---
+{
+  "best_epoch": 3,
+  "best_validation_loss": 0.5086183567942372,
+  "stopped_early": true
+}
