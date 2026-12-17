@@ -1,0 +1,1648 @@
+7.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 3 0.00s - to python to disable frozen modules.
+7.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+33.6s 9 ================================================================================
+33.6s 10 Device : cuda
+33.6s 11 ================================================================================
+33.6s 12 ================================================================================
+33.6s 13 Experiment Configuration Loaded
+33.6s 14 ================================================================================
+33.6s 15 experiment_name          : EC_Ablation_Study
+33.6s 16 experiment_type          : kmer
+33.6s 17 task                     : multilabel_ec_prediction
+33.6s 18 master_dataset_path      : /content/ec_final_combined_filtered.csv
+33.6s 19 go_lookup_path           : /content/go_full_name_lookup_FIXED_8035.csv
+33.6s 20 metadata_columns         : ['pdb_chain', 'pdb_chain_key', 'uniprot_accession']
+33.6s 21 sequence_column          : sequence
+33.6s 22 label_column             : ec_numbers
+33.6s 23 split_column             : split
+33.6s 24 go_column                : go_ids
+33.6s 25 protein_embedding_dim    : 320
+33.6s 26 hierarchy_embedding_dim  : 256
+33.6s 27 structured_embedding_dim : 128
+33.6s 28 fusion_dim               : 256
+33.6s 29 representation_order     : ['protein']
+33.6s 30 fusion_hidden_dim        : 256
+33.6s 31 fusion_output_dim        : 128
+33.6s 32 fusion_dropout           : 0.1
+33.6s 33 projection_dim           : 128
+33.6s 34 projection_dropout       : 0.1
+33.6s 35 bio_numeric_input_dim    : 47
+33.6s 36 bio_numeric_hidden_dim   : 128
+33.6s 37 bio_numeric_dropout      : 0.1
+33.6s 38 bio_embedding_dim        : 128
+33.6s 39 bio_max_tokens           : 32
+33.6s 40 bio_pooling              : mean
+33.6s 41 return_intermediate      : False
+33.6s 42 kmer_size                : 3
+33.6s 43 kmer_boundary_symbol     : X
+33.6s 44 kmer_vocab_size          : 9261
+33.6s 45 protein_model            : None
+33.6s 46 max_length               : 1024
+33.6s 47 pooling                  : none
+33.6s 48 batch_size               : 4
+33.6s 49 epochs                   : 20
+33.6s 50 learning_rate            : 2e-05
+33.6s 51 weight_decay             : 0.0001
+33.6s 52 checkpoint_dir           : checkpoints
+33.6s 53 save_every_epoch         : True
+33.6s 54 save_best_model          : True
+33.6s 55 selection_metric         : f1
+33.6s 56 num_classes              : None
+33.7s 57 ================================================================================
+33.7s 58 Experiment Configuration
+33.7s 59 ================================================================================
+33.7s 60 Experiment Type        : kmer
+33.7s 61 Representations        : ['protein']
+33.7s 62 Protein Encoder        : K-mer K3
+33.7s 63 K-mer Vocabulary       : 9261
+33.7s 64 Pooling                : none
+33.7s 65 Seed                   : 999
+33.7s 66 Checkpoint Directory   : checkpoints/kmer/seed_999
+33.8s 67 ================================================================================
+33.8s 68 Loading Final Master Dataset
+33.8s 69 ================================================================================
+34.3s 70 
+34.3s 71 Dataset Path:
+34.3s 72 /kaggle/input/datasets/lilmissmuffin/master-dataset/ec_final_combined_filtered.csv
+34.7s 73 
+34.7s 74 Dataset Shape:
+34.7s 75 (18916, 65)
+34.7s 76 
+34.7s 77 Dataset Columns:
+34.7s 78 ['pdb_chain', 'sequence', 'ec_numbers', 'num_ec_labels', 'split', 'pdb_chain_key', 'uniprot_accession', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count']
+34.7s 79 
+34.7s 80 First Five Rows:
+34.7s 81 
+34.7s 82 Missing Values Per Column:
+34.7s 83 pdb_chain                0
+34.7s 84 sequence                 0
+34.7s 85 ec_numbers               0
+34.7s 86 num_ec_labels            0
+34.7s 87 split                    0
+34.7s 88 ..
+34.7s 89 region_count_uniprot     0
+34.7s 90 fetch_note_uniprot       0
+34.7s 91 go_ids                  53
+34.7s 92 go_terms                53
+34.7s 93 go_count                 0
+34.7s 94 Length: 65, dtype: int64
+34.7s 95 
+34.7s 96 Total Missing Values:
+34.7s 97 105339
+34.7s 98 
+34.7s 99 ================================================================================
+34.7s 100 Master Dataset Loaded Successfully
+34.7s 101 ================================================================================
+34.9s 102 ================================================================================
+34.9s 103 Loading Master Dataset...
+34.9s 104 ================================================================================
+35.2s 105 Master Dataset Loaded Successfully
+35.2s 106 Dataset Shape : (18916, 65)
+35.2s 107 ================================================================================
+35.2s 108 Validating Dataset...
+35.2s 109 ================================================================================
+35.2s 110 Dataset Validation Passed
+35.2s 111 ================================================================================
+35.2s 112 Dataset Summary
+35.2s 113 ================================================================================
+35.2s 114 Number of Samples : 18916
+35.2s 115 Number of Columns : 65
+35.2s 116 
+35.2s 117 Columns
+35.2s 118 ['pdb_chain', 'sequence', 'ec_numbers', 'num_ec_labels', 'split', 'pdb_chain_key', 'uniprot_accession', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count']
+35.2s 119 
+35.2s 120 Missing Values
+35.2s 121 
+35.2s 122 Label Distribution
+35.2s 123 ================================================================================
+35.2s 124 Dataset Split
+35.2s 125 ================================================================================
+35.2s 126 Train      : 15320
+35.2s 127 Validation : 1705
+35.2s 128 Test       : 1891
+35.2s 129 
+35.2s 130 ================================================================================
+35.2s 131 Dataset Manager Ready
+35.2s 132 ================================================================================
+35.4s 133 ================================================================================
+35.4s 134 Loading Master Dataset...
+35.4s 135 ================================================================================
+35.6s 136 Master Dataset Loaded Successfully
+35.6s 137 Dataset Shape : (18916, 65)
+35.6s 138 ================================================================================
+35.6s 139 Validating Dataset...
+35.6s 140 ================================================================================
+35.6s 141 Dataset Validation Passed
+35.6s 142 ================================================================================
+35.6s 143 Dataset Summary
+35.6s 144 ================================================================================
+35.6s 145 Number of Samples : 18916
+35.6s 146 Number of Columns : 65
+35.6s 147 
+35.6s 148 Columns
+35.6s 149 ['pdb_chain', 'sequence', 'ec_numbers', 'num_ec_labels', 'split', 'pdb_chain_key', 'uniprot_accession', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count']
+35.6s 150 
+35.6s 151 Missing Values
+35.6s 152 
+35.6s 153 Label Distribution
+35.7s 154 ================================================================================
+35.7s 155 Dataset Split
+35.7s 156 ================================================================================
+35.7s 157 Train      : 15320
+35.7s 158 Validation : 1705
+35.7s 159 Test       : 1891
+35.7s 160 
+35.7s 161 ================================================================================
+35.7s 162 Dataset Manager Ready
+35.7s 163 ================================================================================
+35.7s 164 ================================================================================
+35.7s 165 EC LABEL VOCABULARY
+35.7s 166 ================================================================================
+35.7s 167 Training EC labels : 377
+35.7s 168 Output dimensions  : 377
+35.7s 169 
+35.7s 170 Top 20 Most Frequent Training EC Labels
+35.7s 171 2.7.7.48        351
+35.7s 172 2.7.11.1        313
+35.7s 173 3.6.1.15        229
+35.7s 174 3.6.4.13        218
+35.7s 175 2.3.2.27        204
+35.7s 176 3.4.22.28       151
+35.7s 177 3.1.3.48        147
+35.7s 178 3.4.19.12       143
+35.7s 179 2.7.7.7         141
+35.7s 180 3.6.4.12        135
+35.7s 181 2.7.10.1        125
+35.7s 182 5.2.1.8         118
+35.7s 183 3.2.1.17        104
+35.7s 184 3.4.22.29       103
+35.7s 185 2.5.1.18        101
+35.7s 186 2.7.13.3        100
+35.7s 187 2.7.10.2        99
+35.7s 188 3.5.2.6         97
+35.7s 189 3.2.1.4         81
+35.7s 190 2.7.7.49        79
+35.7s 191 
+35.7s 192 Unseen complete EC labels in held-out splits
+35.7s 193 valid     : 0 unseen labels
+35.7s 194 test      : 0 unseen labels
+39.2s 195 ================================================================================
+39.2s 196 Protein Sequence Dataset Ready
+39.2s 197 ================================================================================
+39.2s 198 Training Samples : 15320
+39.2s 199 
+39.2s 200 Top-Level Keys
+39.2s 201 dict_keys(['inputs', 'targets', 'metadata'])
+39.2s 202 
+39.2s 203 Inputs
+39.2s 204 {'sequence': 'MHHHHHHHHGVDLGTENLYFQSNAMKTVAGKRLLYVMAADAEYGRHLAKLFTPLMIGVGPVEAAVNLASALAHLKLAGDMPDLVISLGSAGSAKLPQAEVYQVSSVSYRDMDASPIGFEKGVTPFLDLPETVELPFRVAGIDTASLSTGGNIVSGKAYERIEADMVDMETYACLRACQAVGVPLLGLRGISDGASELKHVGDWTQHLHVIDEKLAGAVARVERAVADGLLSPS', 'bio_numeric': array([0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,
+39.2s 205 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 0.00000000e+00,
+39.2s 206 0.00000000e+00, 0.00000000e+00, 0.00000000e+00, 2.33000000e+02,
+39.2s 207 2.47990645e+04, 5.75298119e+00, 5.57939894e-02, 2.94175968e+01,
+39.2s 208 8.71244669e-02, 3.69098723e-01, 2.83261806e-01, 3.39055806e-01,
+39.2s 209 1.24463520e+01, 8.58369112e-01, 6.00858355e+00, 5.57939911e+00,
+39.2s 210 2.14592266e+00, 9.44206047e+00, 5.57939911e+00, 3.43347645e+00,
+39.2s 211 3.86266088e+00, 1.15879831e+01, 3.43347645e+00, 1.71673822e+00,
+39.2s 212 4.29184532e+00, 2.14592266e+00, 3.86266088e+00, 6.86695290e+00,
+39.2s 213 3.86266088e+00, 9.44206047e+00, 4.29184556e-01, 3.00429177e+00,
+39.2s 214 1.33047208e-01, 1.15879826e-01, 4.72103000e-01, 1.84549361e-01,
+39.2s 215 5.06437778e-01, 2.96137333e-01, 4.97854084e-01], dtype=float32), 'bio_text': {'signal_range': '', 'tm_ranges': '', 'transit_range': '', 'topological_domain': '', 'subcellular_location': '', 'domain_names': '', 'lipidation_types': ''}}
+39.2s 216 
+39.2s 217 Numeric Feature Shape
+39.2s 218 (47,)
+39.2s 219 
+39.2s 220 Text Feature
+39.2s 221 {'signal_range': '', 'tm_ranges': '', 'transit_range': '', 'topological_domain': '', 'subcellular_location': '', 'domain_names': '', 'lipidation_types': ''}
+39.2s 222 
+39.2s 223 Targets
+39.2s 224 {'label': array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 225 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 226 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 227 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 228 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 229 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 230 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 231 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 232 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 233 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 234 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 235 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 236 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 237 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 1., 0., 0., 0.,
+39.2s 238 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 239 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 240 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 241 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 242 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 243 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 244 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 245 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+39.2s 246 0., 0., 0.], dtype=float32)}
+39.2s 247 
+39.2s 248 Label Shape
+39.2s 249 (377,)
+39.2s 250 
+39.2s 251 Active EC Labels
+39.2s 252 ['3.2.2.9']
+39.2s 253 
+39.2s 254 Metadata
+39.2s 255 {'pdb_chain': '4PR3-A', 'pdb_chain_key': '4pr3-a', 'uniprot_accession': 'Q8YBL1', 'length': 233}
+39.2s 256 
+39.2s 257 ================================================================================
+39.2s 258 Diagnostic Checks
+39.2s 259 ================================================================================
+39.2s 260 Configured Number of Classes : 377
+39.2s 261 Encoded Label Length         : 377
+39.2s 262 Numeric Feature Length       : 47
+39.2s 263 Sequence Length              : 233
+39.2s 264 
+39.2s 265 ================================================================================
+39.2s 266 Protein Sequence Dataset Test Passed
+39.2s 267 ================================================================================
+39.3s 268 ['pdb_chain', 'sequence', 'ec_numbers', 'num_ec_labels', 'split', 'pdb_chain_key', 'uniprot_accession', 'sequence_length', 'molecular_weight', 'isoelectric_point', 'aromaticity', 'instability_index', 'gravy', 'helix_fraction', 'turn_fraction', 'sheet_fraction', 'aa_A', 'aa_C', 'aa_D', 'aa_E', 'aa_F', 'aa_G', 'aa_H', 'aa_I', 'aa_K', 'aa_L', 'aa_M', 'aa_N', 'aa_P', 'aa_Q', 'aa_R', 'aa_S', 'aa_T', 'aa_V', 'aa_W', 'aa_Y', 'positive_fraction', 'negative_fraction', 'hydrophobic_fraction', 'polar_fraction', 'small_fraction', 'tiny_fraction', 'aliphatic_fraction', 'signal_peptide_uniprot', 'signal_range_uniprot', 'tm_count_uniprot', 'tm_ranges_uniprot', 'transit_peptide_uniprot', 'transit_range_uniprot', 'topological_domain_uniprot', 'subcellular_location_uniprot', 'lipidation_uniprot', 'lipidation_types_uniprot', 'helix_count_uniprot', 'strand_count_uniprot', 'turn_count_uniprot', 'coiled_coil_uniprot', 'domain_count_uniprot', 'domain_names_uniprot', 'motif_count_uniprot', 'region_count_uniprot', 'fetch_note_uniprot', 'go_ids', 'go_terms', 'go_count']
+39.3s 269 Dataset: True
+39.3s 270 Bio Processor: True
+39.3s 271 Dataset Base: True
+39.3s 272 ================================================================================
+39.3s 273 Initializing K-mer Vocabulary...
+39.3s 274 ================================================================================
+39.3s 275 K-mer size      : 3
+39.3s 276 K-mer alphabet  : ACDEFGHIKLMNPQRSTVWYX
+39.3s 277 Vocabulary size : 9261
+39.3s 278 XXX token ID    : 9260
+39.3s 279 
+39.3s 280 Test sequence: ACDEFG
+39.3s 281 K-mers: ['XAC', 'ACD', 'CDE', 'DEF', 'EFG', 'FGX']
+39.3s 282 Token IDs: [8821, 23, 486, 949, 1412, 1889]
+39.3s 283 
+39.3s 284 K-mer tokenizer initialized successfully.
+39.5s 285 ================================================================================
+39.5s 286 K-mer Protein Collator Ready
+39.5s 287 ================================================================================
+39.5s 288 
+39.5s 289 Top-Level Keys
+39.5s 290 dict_keys(['inputs', 'targets', 'identifiers', 'metadata'])
+39.5s 291 
+39.5s 292 Input Keys
+39.5s 293 dict_keys(['input_ids', 'attention_mask', 'bio_numeric', 'bio_text'])
+39.5s 294 
+39.5s 295 K-mer Input IDs Shape
+39.5s 296 torch.Size([3, 233])
+39.5s 297 
+39.5s 298 Attention Mask Shape
+39.5s 299 torch.Size([3, 233])
+39.5s 300 
+39.5s 301 Attention Mask dtype
+39.5s 302 torch.bool
+39.5s 303 
+39.5s 304 Biological Numeric Shape
+39.5s 305 torch.Size([3, 47])
+39.5s 306 
+39.5s 307 Number of Biological Text Entries
+39.5s 308 3
+39.5s 309 
+39.5s 310 Labels Shape
+39.5s 311 torch.Size([3, 377])
+39.5s 312 
+39.5s 313 Label dtype
+39.5s 314 torch.float32
+39.5s 315 
+39.5s 316 First Sample Active EC Labels
+39.5s 317 ['3.2.2.9']
+39.5s 318 
+39.5s 319 Metadata Samples
+39.5s 320 3
+39.5s 321 
+39.5s 322 Identifier Keys
+39.5s 323 dict_keys(['uniprot_accession', 'pdb_chain', 'pdb_chain_key'])
+39.5s 324 
+39.5s 325 First 3 UniProt Accessions
+39.5s 326 ['Q8YBL1', 'P07636', 'P00720']
+39.5s 327 
+39.5s 328 First 3 PDB Chains
+39.5s 329 ['4PR3-A', '1TNT-A', '1T8A-A']
+39.5s 330 
+39.5s 331 First 3 PDB Chain Keys
+39.5s 332 ['4pr3-a', '1tnt-a', '1t8a-a']
+39.5s 333 
+39.5s 334 K-mer vocabulary size: 9261
+39.5s 335 Configured vocabulary size: 9261
+39.5s 336 
+39.5s 337 ================================================================================
+39.5s 338 K-mer Protein Collator Test Passed
+39.5s 339 ================================================================================
+40.3s 340 ================================================================================
+40.3s 341 DataLoaders Ready
+40.3s 342 ================================================================================
+40.3s 343 Train Samples      : 15320
+40.3s 344 Validation Samples : 1705
+40.3s 345 Test Samples       : 1891
+40.3s 346 
+40.3s 347 Train Batches      : 3830
+40.3s 348 Validation Batches : 427
+40.3s 349 Test Batches       : 473
+40.6s 350 ================================================================================
+40.6s 351 K-mer DataLoader Test
+40.6s 352 ================================================================================
+40.6s 353 
+40.6s 354 Input Keys
+40.6s 355 dict_keys(['input_ids', 'attention_mask', 'bio_numeric', 'bio_text'])
+40.6s 356 
+40.6s 357 K-mer Input IDs Shape
+40.6s 358 torch.Size([4, 395])
+40.6s 359 
+40.6s 360 K-mer Input IDs dtype
+40.6s 361 torch.int64
+40.6s 362 
+40.6s 363 Attention Mask Shape
+40.6s 364 torch.Size([4, 395])
+40.6s 365 
+40.6s 366 Attention Mask dtype
+40.6s 367 torch.bool
+40.6s 368 
+40.6s 369 Valid K-mer Tokens
+40.6s 370 tensor([395, 270, 236, 193])
+40.6s 371 
+40.6s 372 Bio Numeric Shape
+40.6s 373 torch.Size([4, 47])
+40.6s 374 
+40.6s 375 Bio Text Type
+40.6s 376 <class 'list'>
+40.6s 377 
+40.6s 378 Number of Bio Text Samples
+40.6s 379 4
+40.6s 380 
+40.6s 381 Label Tensor Shape
+40.6s 382 torch.Size([4, 377])
+40.6s 383 
+40.6s 384 Label Tensor dtype
+40.6s 385 torch.float32
+40.6s 386 
+40.6s 387 First Protein Active EC Labels
+40.6s 388 ['3.6.4.13']
+40.6s 389 
+40.6s 390 ================================================================================
+40.6s 391 K-mer DataLoader Test Passed
+40.6s 392 ================================================================================
+41.1s 393 ================================================================================
+41.1s 394 K-mer Protein Encoder Ready
+41.1s 395 ================================================================================
+41.1s 396 
+41.1s 397 Batch Keys
+41.1s 398 dict_keys(['inputs', 'targets', 'identifiers', 'metadata', 'representations'])
+41.1s 399 
+41.1s 400 Representation Keys
+41.1s 401 dict_keys(['protein'])
+41.1s 402 
+41.1s 403 Protein Representation Keys
+41.1s 404 dict_keys(['embedding', 'hidden_states', 'residue_embedding', 'attention_mask'])
+41.1s 405 
+41.1s 406 Embedding Shape
+41.1s 407 torch.Size([4, 485, 320])
+41.1s 408 
+41.1s 409 Hidden States Shape
+41.1s 410 torch.Size([4, 485, 320])
+41.1s 411 
+41.1s 412 Residue Embedding Shape
+41.1s 413 torch.Size([4, 485, 320])
+41.1s 414 
+41.1s 415 Attention Mask Shape
+41.1s 416 torch.Size([4, 485])
+41.1s 417 
+41.1s 418 Embedding Dimension
+41.1s 419 320
+41.1s 420 
+41.1s 421 K-mer Vocabulary Size
+41.1s 422 9261
+41.1s 423 
+41.1s 424 ================================================================================
+41.1s 425 K-mer Protein Encoder Test Passed
+41.1s 426 ================================================================================
+41.3s 427 ================================================================================
+41.3s 428 Loading Hierarchy Resources...
+41.3s 429 ================================================================================
+42.1s 430 
+42.1s 431 Hierarchy Resources Loaded Successfully
+42.1s 432 ================================================================================
+42.1s 433 Nodes              : 18466
+42.1s 434 Node Feature Size  : 320
+42.1s 435 Edges              : 68224
+42.1s 436 Proteins           : 15584
+42.1s 437 Protein Node Map   : 15584
+42.1s 438 GO Terms           : 18466
+42.1s 439 
+42.1s 440 Loaded File Paths
+42.1s 441 heterogeneous_edge_index_EC.pt          : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/heterogeneous_edge_index_EC.pt
+42.1s 442 heterogeneous_node_features_EC.pt       : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/heterogeneous_node_features_EC.pt
+42.1s 443 protein_go_mapping_EC.pkl               : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/protein_go_mapping_EC.pkl
+42.1s 444 protein_node_mapping_EC.pkl             : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/protein_node_mapping_EC.pkl
+42.1s 445 go_to_idx_EC.pkl                        : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/go_to_idx_EC.pkl
+42.1s 446 idx_to_go_EC.pkl                        : /kaggle/input/datasets/lilmissmuffin/all-files-for-ec-generalized-neurosymbolic-r/idx_to_go_EC.pkl
+42.1s 447 ================================================================================
+42.1s 448 
+42.1s 449 Edge Index
+42.1s 450 torch.Size([2, 68224])
+42.1s 451 
+42.1s 452 Node Features
+42.1s 453 torch.Size([18466, 320])
+42.1s 454 
+42.1s 455 First Protein Mapping
+42.1s 456 A0A023I7E1
+42.1s 457 ['GO:0000272', 'GO:0003674', 'GO:0003824', 'GO:0004553', 'GO:0005975', 'GO:0005976', 'GO:0008150', 'GO:0008152', 'GO:0008422', 'GO:0009056', 'GO:0009057', 'GO:0009987', 'GO:0015926', 'GO:0016043', 'GO:0016052', 'GO:0016787', 'GO:0016798', 'GO:0042973', 'GO:0043170', 'GO:0044238', 'GO:0045229', 'GO:0052736', 'GO:0052861', 'GO:0071554', 'GO:0071555', 'GO:0071840']
+42.1s 458 
+42.1s 459 First GO Term
+42.1s 460 GO:0000009
+42.1s 461 0
+43.2s 462 Collecting torch_geometric
+43.4s 463 Downloading torch_geometric-2.8.1-py3-none-any.whl.metadata (64 kB)
+43.5s 464 Requirement already satisfied: aiohttp in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (3.14.5)
+43.5s 465 Requirement already satisfied: fsspec in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (2025.12.0)
+43.5s 466 Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (3.1.6)
+43.5s 467 Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (2.1.3)
+43.5s 468 Requirement already satisfied: psutil>=5.8.0 in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (5.9.5)
+43.5s 469 Requirement already satisfied: pyparsing in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (3.3.3)
+43.5s 470 Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (2.34.2)
+43.5s 471 Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (4.67.3)
+43.5s 472 Requirement already satisfied: xxhash in /usr/local/lib/python3.13/dist-packages (from torch_geometric) (4.0.2)
+43.5s 473 Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (2.7.1)
+43.5s 474 Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (1.4.0)
+43.5s 475 Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (26.1.0)
+43.5s 476 Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (1.8.0)
+43.5s 477 Requirement already satisfied: multidict<8.0,>=4.5 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (7.2.0)
+43.5s 478 Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (0.5.4)
+43.5s 479 Requirement already satisfied: yarl<2.0,>=1.25.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp->torch_geometric) (1.25.1)
+43.5s 480 Requirement already satisfied: idna>=2.0 in /usr/local/lib/python3.13/dist-packages (from yarl<2.0,>=1.25.1->aiohttp->torch_geometric) (3.20)
+43.5s 481 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch_geometric) (3.0.4)
+43.5s 482 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.13/dist-packages (from requests->torch_geometric) (3.4.9)
+43.5s 483 Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.13/dist-packages (from requests->torch_geometric) (2.8.0)
+43.5s 484 Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests->torch_geometric) (2026.10.23)
+43.6s 485 Downloading torch_geometric-2.8.1-py3-none-any.whl (1.3 MB)
+43.8s 486 [?25l   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m0.0/1.3 MB[0m [31m?[0m eta [36m-:--:--[0m[2K   [90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m [32m1.3/1.3 MB[0m [31m11.4 MB/s[0m  [33m0:00:00[0m
+44.9s 487 [?25hInstalling collected packages: torch_geometric
+46.2s 488 Successfully installed torch_geometric-2.8.1
+49.1s 489 ================================================================================
+49.1s 490 Hierarchy Encoder Ready
+49.1s 491 ================================================================================
+49.1s 492 
+49.1s 493 Representation Keys
+49.1s 494 dict_keys(['hierarchy'])
+49.1s 495 
+49.1s 496 Hierarchy Representation Shape
+49.1s 497 torch.Size([4, 256])
+49.1s 498 
+49.1s 499 Graph Embeddings Shape
+49.1s 500 torch.Size([18466, 256])
+49.1s 501 
+49.1s 502 Output Dimension
+49.1s 503 256
+49.1s 504 
+49.1s 505 Hierarchy encoder test passed.
+49.2s 506 ======================================================================
+49.2s 507 Biological Vocabulary Built
+49.2s 508 ======================================================================
+49.2s 509 Vocabulary Size : 2
+49.2s 510 
+49.2s 511 Top 25 Most Frequent Tokens
+49.2s 512 
+49.2s 513 Vocabulary Preview
+49.2s 514 ['<PAD>', '<UNK>']
+49.2s 515 ======================================================================
+49.2s 516 Biological Text Tokenizer
+49.2s 517 ======================================================================
+49.2s 518 
+49.2s 519 Input Tensor Shape
+49.2s 520 torch.Size([7, 32])
+49.2s 521 
+49.2s 522 Attention Mask Shape
+49.2s 523 torch.Size([7, 32])
+49.2s 524 
+49.2s 525 Input IDs
+49.2s 526 tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 527 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 528 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 529 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 530 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 531 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 532 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 533 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 534 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 535 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 536 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 537 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 538 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 539 0, 0, 0, 0, 0, 0, 0, 0]])
+49.2s 540 
+49.2s 541 Attention Mask
+49.2s 542 tensor([[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 543 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 544 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 545 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 546 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 547 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 548 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 549 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 550 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 551 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 552 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 553 0, 0, 0, 0, 0, 0, 0, 0],
+49.2s 554 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+49.2s 555 0, 0, 0, 0, 0, 0, 0, 0]])
+49.3s 556 ======================================================================
+49.3s 557 Biological Knowledge Encoder
+49.3s 558 ======================================================================
+49.3s 559 
+49.3s 560 Representation Shape
+49.3s 561 torch.Size([1, 128])
+49.3s 562 
+49.3s 563 tensor([[ 0.0151,  0.0909,  0.1182,  0.1391,  0.1010,  0.1316, -0.0542, -0.0378,
+49.3s 564 -0.0380, -0.1010,  0.0082, -0.0348, -0.0932,  0.2300, -0.0832,  0.0705,
+49.3s 565 0.1945, -0.0268, -0.0104,  0.0497,  0.1085,  0.0573, -0.1291, -0.0752,
+49.3s 566 0.0125,  0.1098,  0.0880,  0.0490, -0.0122,  0.1152,  0.0164,  0.2975,
+49.3s 567 -0.0645, -0.0217, -0.0659,  0.0116,  0.0092, -0.1480, -0.0393, -0.0912,
+49.3s 568 -0.0276, -0.1023,  0.1223, -0.0471, -0.0436, -0.0106,  0.0970,  0.0441,
+49.3s 569 -0.1066, -0.1051, -0.0283,  0.0572, -0.0900,  0.1051,  0.0684,  0.0326,
+49.3s 570 0.3603, -0.0622,  0.0949, -0.1024,  0.0548, -0.0450,  0.2140, -0.0201,
+49.3s 571 -0.0174,  0.0122,  0.2632, -0.1087,  0.1047, -0.0414, -0.1381, -0.0037,
+49.3s 572 -0.1091,  0.0569,  0.1016, -0.1032, -0.0079, -0.1478,  0.1318,  0.1481,
+49.3s 573 0.0623,  0.0242,  0.0650,  0.1394, -0.0497, -0.1385, -0.0760, -0.0447,
+49.3s 574 -0.0392,  0.1503,  0.0597,  0.0309, -0.1400,  0.0834,  0.0968, -0.0979,
+49.3s 575 0.1261,  0.0241, -0.0205, -0.0633,  0.0425,  0.0577, -0.1425, -0.0948,
+49.3s 576 0.1137,  0.1025,  0.1443, -0.1219,  0.0296, -0.0609, -0.1206, -0.1087,
+49.3s 577 0.1066,  0.1746,  0.0752,  0.1493, -0.1296,  0.0165,  0.1588, -0.0349,
+49.3s 578 0.1114,  0.0363, -0.0478, -0.0734,  0.0411,  0.1155,  0.0331, -0.0179]])
+49.4s 579 ======================================================================
+49.4s 580 Biological Numeric Encoder
+49.4s 581 ======================================================================
+49.4s 582 
+49.4s 583 Input Shape
+49.4s 584 torch.Size([1, 47])
+49.4s 585 
+49.4s 586 Representation Shape
+49.4s 587 torch.Size([1, 128])
+49.4s 588 
+49.4s 589 tensor([[-1.0503e-01, -7.0119e-02, -1.0402e-01, -9.1824e-02, -2.2922e-02,
+49.4s 590 7.1715e-02,  6.6008e-02, -8.8127e-02, -2.3006e-02, -5.7287e-02,
+49.4s 591 -7.7222e-02, -1.1262e-01,  2.8742e-01,  2.9190e-02, -1.0143e-01,
+49.4s 592 1.3710e-01,  4.6016e-02, -2.0771e-02, -3.4484e-03,  3.5012e-01,
+49.4s 593 -2.4168e-02,  3.3205e-02, -3.2411e-04,  4.6834e-02, -1.4419e-01,
+49.4s 594 -9.7694e-02,  1.4853e-01,  2.8981e-02, -4.2113e-02,  8.6625e-02,
+49.4s 595 -4.1143e-02,  2.1957e-01, -8.2592e-02,  5.1546e-01, -2.5344e-02,
+49.4s 596 1.2625e-01,  8.8339e-02, -6.4750e-02, -8.4385e-02, -9.0165e-02,
+49.4s 597 6.7327e-03, -1.9160e-02, -1.1655e-01,  9.0001e-02,  4.9253e-02,
+49.4s 598 4.5644e-02,  5.7439e-02,  1.2665e-01,  9.4580e-03, -1.0666e-02,
+49.4s 599 1.4395e-02,  6.3687e-02,  1.9242e-01,  1.1422e-02, -8.6598e-02,
+49.4s 600 4.7378e-02, -1.3443e-02,  4.3787e-02, -8.7777e-02,  1.0780e-01,
+49.4s 601 -3.4025e-02, -5.2433e-02,  8.3567e-02,  2.7462e-01,  3.8245e-01,
+49.4s 602 -8.1995e-02, -9.2886e-03,  3.4091e-01,  5.1580e-02, -1.3032e-01,
+49.4s 603 6.3308e-02, -6.6991e-02, -1.0884e-01,  1.5610e-01, -6.0624e-02,
+49.4s 604 1.3951e-01, -8.1691e-02, -1.1409e-01, -4.1936e-02, -4.3399e-02,
+49.4s 605 -7.1825e-02,  3.8235e-02,  2.0727e-02, -8.5207e-02,  1.3973e-01,
+49.4s 606 9.5494e-02,  3.3643e-02, -1.7551e-03, -1.0746e-01,  4.4527e-01,
+49.4s 607 5.1750e-02, -8.2509e-02, -7.5602e-02, -1.7227e-02,  1.3831e-01,
+49.4s 608 5.5804e-02, -5.2694e-02,  6.2472e-02,  1.4803e-01,  2.0269e-01,
+49.4s 609 -1.3050e-01,  1.4125e-01, -1.1864e-01,  1.6611e-02,  1.3733e-01,
+49.4s 610 1.2127e-01,  1.6504e-01, -1.9469e-02, -1.0286e-01,  3.6659e-01,
+49.4s 611 1.4228e-01,  1.4931e-01, -1.2889e-02,  8.0936e-02, -5.7171e-02,
+49.4s 612 3.9749e-02, -2.8147e-02, -1.2980e-01, -1.4428e-01, -2.5710e-02,
+49.4s 613 -6.5547e-02,  2.1299e-01, -4.7853e-02, -1.1901e-01, -2.6585e-02,
+49.4s 614 1.3072e-02,  9.0910e-02, -8.2688e-02]])
+49.5s 615 ================================================================================
+49.5s 616 Biological Representation Modules Ready
+49.5s 617 ================================================================================
+49.7s 618 ================================================================================
+49.7s 619 Fusion Module Ready
+49.7s 620 ================================================================================
+49.7s 621 
+49.7s 622 Configured Representations
+49.7s 623 ['protein']
+49.7s 624 
+49.7s 625 Available Representations
+49.7s 626 dict_keys(['protein', 'fusion'])
+49.7s 627 
+49.7s 628 Protein Shape
+49.7s 629 torch.Size([4, 592, 320])
+49.7s 630 
+49.7s 631 Fusion Shape
+49.7s 632 torch.Size([4, 592, 256])
+49.7s 633 
+49.7s 634 Fusion Dimension
+49.7s 635 256
+49.7s 636 
+49.7s 637 Residue-level fusion and padding-mask checks passed.
+49.7s 638 
+49.7s 639 Fusion module test passed.
+49.8s 640 ================================================================================
+49.8s 641 Task Head Ready
+49.8s 642 ================================================================================
+49.8s 643 
+49.8s 644 Configured Representations
+49.8s 645 ['protein']
+49.8s 646 
+49.8s 647 Available Representations
+49.8s 648 dict_keys(['protein', 'fusion'])
+49.8s 649 
+49.8s 650 Fusion Shape
+49.8s 651 torch.Size([4, 467, 256])
+49.8s 652 
+49.8s 653 Logits Shape
+49.8s 654 torch.Size([4, 377])
+49.8s 655 
+49.8s 656 Expected Number of EC Classes
+49.8s 657 377
+49.8s 658 
+49.8s 659 First Sample Logits (First 10 Classes)
+49.8s 660 tensor([ 0.1158, -0.0220,  0.0147, -0.0439,  0.2213,  0.1577, -0.0133,  0.0605,
+49.8s 661 -0.0792,  0.1350], device='cuda:0', grad_fn=<SliceBackward0>)
+49.8s 662 
+49.8s 663 Task head test passed.
+49.9s 664 ================================================================================
+49.9s 665 NeuroSymbolic Model Ready
+49.9s 666 ================================================================================
+49.9s 667 
+49.9s 668 Configured Representations
+49.9s 669 ['protein']
+49.9s 670 
+49.9s 671 Registered PyTorch Encoders
+49.9s 672 ['protein', 'hierarchy', 'text', 'numeric']
+49.9s 673 
+49.9s 674 Callable Encoders
+49.9s 675 []
+49.9s 676 
+49.9s 677 Available Representations
+49.9s 678 ['protein', 'fusion']
+49.9s 679 
+49.9s 680 Protein Representation Keys
+49.9s 681 ['embedding', 'hidden_states', 'residue_embedding', 'attention_mask']
+49.9s 682 Protein Embedding Shape: torch.Size([4, 502, 320])
+49.9s 683 
+49.9s 684 Fusion Representation Keys
+49.9s 685 ['embedding', 'attention_mask']
+49.9s 686 Fusion Embedding Shape: torch.Size([4, 502, 256])
+49.9s 687 
+49.9s 688 Fusion Shape
+49.9s 689 torch.Size([4, 502, 256])
+49.9s 690 
+49.9s 691 Output Keys
+49.9s 692 ['logits']
+49.9s 693 
+49.9s 694 Logits Shape
+49.9s 695 torch.Size([4, 377])
+49.9s 696 
+49.9s 697 Expected Number of EC Classes
+49.9s 698 377
+49.9s 699 
+49.9s 700 NeuroSymbolic model test passed.
+49.9s 701 ================================================================================
+49.9s 702 Training Setup Ready
+49.9s 703 ================================================================================
+49.9s 704 
+49.9s 705 Loss Function
+49.9s 706 BCEWithLogitsLoss
+49.9s 707 
+49.9s 708 Optimizer
+49.9s 709 AdamW
+49.9s 710 
+49.9s 711 Learning Rate
+49.9s 712 2e-05
+49.9s 713 
+49.9s 714 Weight Decay
+49.9s 715 0.0001
+49.9s 716 
+49.9s 717 Number of EC Classes
+49.9s 718 377
+49.9s 719 
+49.9s 720 Checkpoint Directory
+49.9s 721 checkpoints/kmer/seed_999
+50.1s 722 ================================================================================
+50.1s 723 Filtering datasets to proteins present in protein_node_mapping
+50.1s 724 ================================================================================
+50.1s 725 
+50.1s 726 Hierarchy representation is not active. Skipping GO graph filtering.
+54.5s 727 
+54.5s 728 ================================================================================
+54.5s 729 Updated Dataset Sizes
+54.5s 730 ================================================================================
+54.5s 731 Train      : 15320
+54.5s 732 Validation : 1705
+54.5s 733 Test       : 1891
+54.5s 734 
+54.5s 735 Train batches      : 3830
+54.5s 736 Validation batches : 427
+54.5s 737 Test batches       : 473
+54.5s 738 
+54.5s 739 Trainer reinitialized successfully.
+54.5s 740 ================================================================================
+54.5s 741 Starting Training
+54.5s 742 Training + Validation + Test Every Epoch
+54.5s 743 Best epoch selected by minimum validation loss
+54.5s 744 ================================================================================
+80.6s 745 
+80.6s 746 ================================================================================
+80.6s 747 Epoch 1/20
+80.6s 748 ================================================================================
+80.6s 749 
+80.6s 750 TRAINING
+80.6s 751 accuracy            : 0.459008
+80.6s 752 micro_precision     : 0.001857
+80.6s 753 micro_recall        : 0.016102
+80.6s 754 micro_f1            : 0.003330
+80.6s 755 hamming_loss        : 0.014923
+80.6s 756 loss                : 0.072524
+80.6s 757 
+80.6s 758 VALIDATION
+80.6s 759 accuracy            : 0.489150
+80.6s 760 micro_precision     : 0.000000
+80.6s 761 micro_recall        : 0.000000
+80.6s 762 micro_f1            : 0.000000
+80.6s 763 hamming_loss        : 0.001641
+80.6s 764 loss                : 0.011303
+80.6s 765 
+80.6s 766 TEST
+80.6s 767 accuracy            : 0.022210
+80.6s 768 micro_precision     : 0.000000
+80.6s 769 micro_recall        : 0.000000
+80.6s 770 micro_f1            : 0.000000
+80.6s 771 hamming_loss        : 0.003111
+80.6s 772 loss                : 0.020145
+80.6s 773 ================================================================================
+80.6s 774 
+80.6s 775 New best checkpoint saved: epoch=1, validation_loss=0.011303
+106.6s 776 
+106.6s 777 ================================================================================
+106.6s 778 Epoch 2/20
+106.6s 779 ================================================================================
+106.6s 780 
+106.6s 781 TRAINING
+106.6s 782 accuracy            : 0.505157
+106.6s 783 micro_precision     : 0.000000
+106.6s 784 micro_recall        : 0.000000
+106.6s 785 micro_f1            : 0.000000
+106.6s 786 hamming_loss        : 0.001548
+106.6s 787 loss                : 0.011033
+106.6s 788 
+106.6s 789 VALIDATION
+106.6s 790 accuracy            : 0.489150
+106.6s 791 micro_precision     : 0.000000
+106.6s 792 micro_recall        : 0.000000
+106.6s 793 micro_f1            : 0.000000
+106.6s 794 hamming_loss        : 0.001641
+106.6s 795 loss                : 0.011261
+106.6s 796 
+106.6s 797 TEST
+106.6s 798 accuracy            : 0.022210
+106.6s 799 micro_precision     : 0.000000
+106.6s 800 micro_recall        : 0.000000
+106.6s 801 micro_f1            : 0.000000
+106.6s 802 hamming_loss        : 0.003111
+106.6s 803 loss                : 0.020057
+106.6s 804 ================================================================================
+106.6s 805 
+106.6s 806 New best checkpoint saved: epoch=2, validation_loss=0.011261
+132.2s 807 
+132.2s 808 ================================================================================
+132.2s 809 Epoch 3/20
+132.2s 810 ================================================================================
+132.2s 811 
+132.2s 812 TRAINING
+132.2s 813 accuracy            : 0.505157
+132.2s 814 micro_precision     : 0.000000
+132.2s 815 micro_recall        : 0.000000
+132.2s 816 micro_f1            : 0.000000
+132.2s 817 hamming_loss        : 0.001548
+132.2s 818 loss                : 0.010994
+132.2s 819 
+132.2s 820 VALIDATION
+132.2s 821 accuracy            : 0.489150
+132.2s 822 micro_precision     : 0.000000
+132.2s 823 micro_recall        : 0.000000
+132.2s 824 micro_f1            : 0.000000
+132.2s 825 hamming_loss        : 0.001641
+132.2s 826 loss                : 0.011283
+132.2s 827 
+132.2s 828 TEST
+132.2s 829 accuracy            : 0.022210
+132.2s 830 micro_precision     : 0.000000
+132.2s 831 micro_recall        : 0.000000
+132.2s 832 micro_f1            : 0.000000
+132.2s 833 hamming_loss        : 0.003111
+132.2s 834 loss                : 0.020128
+132.2s 835 ================================================================================
+157.7s 836 
+157.7s 837 ================================================================================
+157.7s 838 Epoch 4/20
+157.7s 839 ================================================================================
+157.7s 840 
+157.7s 841 TRAINING
+157.7s 842 accuracy            : 0.505157
+157.7s 843 micro_precision     : 0.000000
+157.7s 844 micro_recall        : 0.000000
+157.7s 845 micro_f1            : 0.000000
+157.7s 846 hamming_loss        : 0.001548
+157.7s 847 loss                : 0.010962
+157.7s 848 
+157.7s 849 VALIDATION
+157.7s 850 accuracy            : 0.489150
+157.7s 851 micro_precision     : 0.000000
+157.7s 852 micro_recall        : 0.000000
+157.7s 853 micro_f1            : 0.000000
+157.7s 854 hamming_loss        : 0.001641
+157.7s 855 loss                : 0.011275
+157.7s 856 
+157.7s 857 TEST
+157.7s 858 accuracy            : 0.022210
+157.7s 859 micro_precision     : 0.000000
+157.7s 860 micro_recall        : 0.000000
+157.7s 861 micro_f1            : 0.000000
+157.7s 862 hamming_loss        : 0.003111
+157.7s 863 loss                : 0.020031
+157.7s 864 ================================================================================
+183.5s 865 
+183.5s 866 ================================================================================
+183.5s 867 Epoch 5/20
+183.5s 868 ================================================================================
+183.5s 869 
+183.5s 870 TRAINING
+183.5s 871 accuracy            : 0.505157
+183.5s 872 micro_precision     : 0.000000
+183.5s 873 micro_recall        : 0.000000
+183.5s 874 micro_f1            : 0.000000
+183.5s 875 hamming_loss        : 0.001548
+183.5s 876 loss                : 0.010931
+183.5s 877 
+183.5s 878 VALIDATION
+183.5s 879 accuracy            : 0.489150
+183.5s 880 micro_precision     : 0.000000
+183.5s 881 micro_recall        : 0.000000
+183.5s 882 micro_f1            : 0.000000
+183.5s 883 hamming_loss        : 0.001641
+183.5s 884 loss                : 0.011267
+183.5s 885 
+183.5s 886 TEST
+183.5s 887 accuracy            : 0.022210
+183.5s 888 micro_precision     : 0.000000
+183.5s 889 micro_recall        : 0.000000
+183.5s 890 micro_f1            : 0.000000
+183.5s 891 hamming_loss        : 0.003111
+183.5s 892 loss                : 0.020078
+183.5s 893 ================================================================================
+208.9s 894 
+208.9s 895 ================================================================================
+208.9s 896 Epoch 6/20
+208.9s 897 ================================================================================
+208.9s 898 
+208.9s 899 TRAINING
+208.9s 900 accuracy            : 0.505157
+208.9s 901 micro_precision     : 0.000000
+208.9s 902 micro_recall        : 0.000000
+208.9s 903 micro_f1            : 0.000000
+208.9s 904 hamming_loss        : 0.001548
+208.9s 905 loss                : 0.010909
+208.9s 906 
+208.9s 907 VALIDATION
+208.9s 908 accuracy            : 0.489150
+208.9s 909 micro_precision     : 0.000000
+208.9s 910 micro_recall        : 0.000000
+208.9s 911 micro_f1            : 0.000000
+208.9s 912 hamming_loss        : 0.001641
+208.9s 913 loss                : 0.011264
+208.9s 914 
+208.9s 915 TEST
+208.9s 916 accuracy            : 0.022210
+208.9s 917 micro_precision     : 0.000000
+208.9s 918 micro_recall        : 0.000000
+208.9s 919 micro_f1            : 0.000000
+208.9s 920 hamming_loss        : 0.003111
+208.9s 921 loss                : 0.020101
+208.9s 922 ================================================================================
+234.3s 923 
+234.3s 924 ================================================================================
+234.3s 925 Epoch 7/20
+234.3s 926 ================================================================================
+234.3s 927 
+234.3s 928 TRAINING
+234.3s 929 accuracy            : 0.505157
+234.3s 930 micro_precision     : 0.000000
+234.3s 931 micro_recall        : 0.000000
+234.3s 932 micro_f1            : 0.000000
+234.3s 933 hamming_loss        : 0.001548
+234.3s 934 loss                : 0.010893
+234.3s 935 
+234.3s 936 VALIDATION
+234.3s 937 accuracy            : 0.489150
+234.3s 938 micro_precision     : 0.000000
+234.3s 939 micro_recall        : 0.000000
+234.3s 940 micro_f1            : 0.000000
+234.3s 941 hamming_loss        : 0.001641
+234.3s 942 loss                : 0.011238
+234.3s 943 
+234.3s 944 TEST
+234.3s 945 accuracy            : 0.022210
+234.3s 946 micro_precision     : 0.000000
+234.3s 947 micro_recall        : 0.000000
+234.3s 948 micro_f1            : 0.000000
+234.3s 949 hamming_loss        : 0.003111
+234.3s 950 loss                : 0.019934
+234.3s 951 ================================================================================
+234.3s 952 
+234.3s 953 New best checkpoint saved: epoch=7, validation_loss=0.011238
+259.8s 954 
+259.8s 955 ================================================================================
+259.8s 956 Epoch 8/20
+259.8s 957 ================================================================================
+259.8s 958 
+259.8s 959 TRAINING
+259.8s 960 accuracy            : 0.505157
+259.8s 961 micro_precision     : 0.000000
+259.8s 962 micro_recall        : 0.000000
+259.8s 963 micro_f1            : 0.000000
+259.8s 964 hamming_loss        : 0.001548
+259.8s 965 loss                : 0.010874
+259.8s 966 
+259.8s 967 VALIDATION
+259.8s 968 accuracy            : 0.489150
+259.8s 969 micro_precision     : 0.000000
+259.8s 970 micro_recall        : 0.000000
+259.8s 971 micro_f1            : 0.000000
+259.8s 972 hamming_loss        : 0.001641
+259.8s 973 loss                : 0.011239
+259.8s 974 
+259.8s 975 TEST
+259.8s 976 accuracy            : 0.022210
+259.8s 977 micro_precision     : 0.000000
+259.8s 978 micro_recall        : 0.000000
+259.8s 979 micro_f1            : 0.000000
+259.8s 980 hamming_loss        : 0.003111
+259.8s 981 loss                : 0.019892
+259.8s 982 ================================================================================
+285.5s 983 
+285.5s 984 ================================================================================
+285.5s 985 Epoch 9/20
+285.5s 986 ================================================================================
+285.5s 987 
+285.5s 988 TRAINING
+285.5s 989 accuracy            : 0.505157
+285.5s 990 micro_precision     : 0.000000
+285.5s 991 micro_recall        : 0.000000
+285.5s 992 micro_f1            : 0.000000
+285.5s 993 hamming_loss        : 0.001548
+285.5s 994 loss                : 0.010863
+285.5s 995 
+285.5s 996 VALIDATION
+285.5s 997 accuracy            : 0.489150
+285.5s 998 micro_precision     : 0.000000
+285.5s 999 micro_recall        : 0.000000
+285.5s 1000 micro_f1            : 0.000000
+285.5s 1001 hamming_loss        : 0.001641
+285.5s 1002 loss                : 0.011216
+285.5s 1003 
+285.5s 1004 TEST
+285.5s 1005 accuracy            : 0.022210
+285.5s 1006 micro_precision     : 0.000000
+285.5s 1007 micro_recall        : 0.000000
+285.5s 1008 micro_f1            : 0.000000
+285.5s 1009 hamming_loss        : 0.003111
+285.5s 1010 loss                : 0.019796
+285.5s 1011 ================================================================================
+285.5s 1012 
+285.5s 1013 New best checkpoint saved: epoch=9, validation_loss=0.011216
+310.8s 1014 
+310.8s 1015 ================================================================================
+310.8s 1016 Epoch 10/20
+310.8s 1017 ================================================================================
+310.8s 1018 
+310.8s 1019 TRAINING
+310.8s 1020 accuracy            : 0.505157
+310.8s 1021 micro_precision     : 0.000000
+310.8s 1022 micro_recall        : 0.000000
+310.8s 1023 micro_f1            : 0.000000
+310.8s 1024 hamming_loss        : 0.001548
+310.8s 1025 loss                : 0.010848
+310.8s 1026 
+310.8s 1027 VALIDATION
+310.8s 1028 accuracy            : 0.489150
+310.8s 1029 micro_precision     : 0.000000
+310.8s 1030 micro_recall        : 0.000000
+310.8s 1031 micro_f1            : 0.000000
+310.8s 1032 hamming_loss        : 0.001641
+310.8s 1033 loss                : 0.011234
+310.8s 1034 
+310.8s 1035 TEST
+310.8s 1036 accuracy            : 0.022210
+310.8s 1037 micro_precision     : 0.000000
+310.8s 1038 micro_recall        : 0.000000
+310.8s 1039 micro_f1            : 0.000000
+310.8s 1040 hamming_loss        : 0.003111
+310.8s 1041 loss                : 0.019991
+310.8s 1042 ================================================================================
+336.0s 1043 
+336.0s 1044 ================================================================================
+336.0s 1045 Epoch 11/20
+336.0s 1046 ================================================================================
+336.0s 1047 
+336.0s 1048 TRAINING
+336.0s 1049 accuracy            : 0.505157
+336.0s 1050 micro_precision     : 0.000000
+336.0s 1051 micro_recall        : 0.000000
+336.0s 1052 micro_f1            : 0.000000
+336.0s 1053 hamming_loss        : 0.001548
+336.0s 1054 loss                : 0.010820
+336.0s 1055 
+336.0s 1056 VALIDATION
+336.0s 1057 accuracy            : 0.489150
+336.0s 1058 micro_precision     : 0.000000
+336.0s 1059 micro_recall        : 0.000000
+336.0s 1060 micro_f1            : 0.000000
+336.0s 1061 hamming_loss        : 0.001641
+336.0s 1062 loss                : 0.011212
+336.0s 1063 
+336.0s 1064 TEST
+336.0s 1065 accuracy            : 0.022210
+336.0s 1066 micro_precision     : 0.000000
+336.0s 1067 micro_recall        : 0.000000
+336.0s 1068 micro_f1            : 0.000000
+336.0s 1069 hamming_loss        : 0.003111
+336.0s 1070 loss                : 0.019830
+336.0s 1071 ================================================================================
+336.0s 1072 
+336.0s 1073 New best checkpoint saved: epoch=11, validation_loss=0.011212
+361.2s 1074 
+361.2s 1075 ================================================================================
+361.2s 1076 Epoch 12/20
+361.2s 1077 ================================================================================
+361.2s 1078 
+361.2s 1079 TRAINING
+361.2s 1080 accuracy            : 0.505157
+361.2s 1081 micro_precision     : 0.000000
+361.2s 1082 micro_recall        : 0.000000
+361.2s 1083 micro_f1            : 0.000000
+361.2s 1084 hamming_loss        : 0.001548
+361.2s 1085 loss                : 0.010795
+361.2s 1086 
+361.2s 1087 VALIDATION
+361.2s 1088 accuracy            : 0.489150
+361.2s 1089 micro_precision     : 0.000000
+361.2s 1090 micro_recall        : 0.000000
+361.2s 1091 micro_f1            : 0.000000
+361.2s 1092 hamming_loss        : 0.001641
+361.2s 1093 loss                : 0.011221
+361.2s 1094 
+361.2s 1095 TEST
+361.2s 1096 accuracy            : 0.022210
+361.2s 1097 micro_precision     : 0.000000
+361.2s 1098 micro_recall        : 0.000000
+361.2s 1099 micro_f1            : 0.000000
+361.2s 1100 hamming_loss        : 0.003111
+361.2s 1101 loss                : 0.019928
+361.2s 1102 ================================================================================
+386.5s 1103 
+386.5s 1104 ================================================================================
+386.5s 1105 Epoch 13/20
+386.5s 1106 ================================================================================
+386.5s 1107 
+386.5s 1108 TRAINING
+386.5s 1109 accuracy            : 0.505157
+386.5s 1110 micro_precision     : 0.000000
+386.5s 1111 micro_recall        : 0.000000
+386.5s 1112 micro_f1            : 0.000000
+386.5s 1113 hamming_loss        : 0.001548
+386.5s 1114 loss                : 0.010799
+386.5s 1115 
+386.5s 1116 VALIDATION
+386.5s 1117 accuracy            : 0.489150
+386.5s 1118 micro_precision     : 0.000000
+386.5s 1119 micro_recall        : 0.000000
+386.5s 1120 micro_f1            : 0.000000
+386.5s 1121 hamming_loss        : 0.001641
+386.5s 1122 loss                : 0.011190
+386.5s 1123 
+386.5s 1124 TEST
+386.5s 1125 accuracy            : 0.022210
+386.5s 1126 micro_precision     : 0.000000
+386.5s 1127 micro_recall        : 0.000000
+386.5s 1128 micro_f1            : 0.000000
+386.5s 1129 hamming_loss        : 0.003111
+386.5s 1130 loss                : 0.019805
+386.5s 1131 ================================================================================
+386.5s 1132 
+386.5s 1133 New best checkpoint saved: epoch=13, validation_loss=0.011190
+411.9s 1134 
+411.9s 1135 ================================================================================
+411.9s 1136 Epoch 14/20
+411.9s 1137 ================================================================================
+411.9s 1138 
+411.9s 1139 TRAINING
+411.9s 1140 accuracy            : 0.505157
+411.9s 1141 micro_precision     : 0.000000
+411.9s 1142 micro_recall        : 0.000000
+411.9s 1143 micro_f1            : 0.000000
+411.9s 1144 hamming_loss        : 0.001548
+411.9s 1145 loss                : 0.010778
+411.9s 1146 
+411.9s 1147 VALIDATION
+411.9s 1148 accuracy            : 0.489150
+411.9s 1149 micro_precision     : 0.000000
+411.9s 1150 micro_recall        : 0.000000
+411.9s 1151 micro_f1            : 0.000000
+411.9s 1152 hamming_loss        : 0.001641
+411.9s 1153 loss                : 0.011197
+411.9s 1154 
+411.9s 1155 TEST
+411.9s 1156 accuracy            : 0.022210
+411.9s 1157 micro_precision     : 0.000000
+411.9s 1158 micro_recall        : 0.000000
+411.9s 1159 micro_f1            : 0.000000
+411.9s 1160 hamming_loss        : 0.003111
+411.9s 1161 loss                : 0.019901
+411.9s 1162 ================================================================================
+437.5s 1163 
+437.5s 1164 ================================================================================
+437.5s 1165 Epoch 15/20
+437.5s 1166 ================================================================================
+437.5s 1167 
+437.5s 1168 TRAINING
+437.5s 1169 accuracy            : 0.505157
+437.5s 1170 micro_precision     : 0.000000
+437.5s 1171 micro_recall        : 0.000000
+437.5s 1172 micro_f1            : 0.000000
+437.5s 1173 hamming_loss        : 0.001548
+437.5s 1174 loss                : 0.010737
+437.5s 1175 
+437.5s 1176 VALIDATION
+437.5s 1177 accuracy            : 0.489150
+437.5s 1178 micro_precision     : 0.000000
+437.5s 1179 micro_recall        : 0.000000
+437.5s 1180 micro_f1            : 0.000000
+437.5s 1181 hamming_loss        : 0.001641
+437.5s 1182 loss                : 0.011168
+437.5s 1183 
+437.5s 1184 TEST
+437.5s 1185 accuracy            : 0.022210
+437.5s 1186 micro_precision     : 0.000000
+437.5s 1187 micro_recall        : 0.000000
+437.5s 1188 micro_f1            : 0.000000
+437.5s 1189 hamming_loss        : 0.003111
+437.5s 1190 loss                : 0.019750
+437.5s 1191 ================================================================================
+437.5s 1192 
+437.5s 1193 New best checkpoint saved: epoch=15, validation_loss=0.011168
+462.7s 1194 
+462.7s 1195 ================================================================================
+462.7s 1196 Epoch 16/20
+462.7s 1197 ================================================================================
+462.7s 1198 
+462.7s 1199 TRAINING
+462.7s 1200 accuracy            : 0.505157
+462.7s 1201 micro_precision     : 0.000000
+462.7s 1202 micro_recall        : 0.000000
+462.7s 1203 micro_f1            : 0.000000
+462.7s 1204 hamming_loss        : 0.001548
+462.7s 1205 loss                : 0.010743
+462.7s 1206 
+462.7s 1207 VALIDATION
+462.7s 1208 accuracy            : 0.489150
+462.7s 1209 micro_precision     : 0.000000
+462.7s 1210 micro_recall        : 0.000000
+462.7s 1211 micro_f1            : 0.000000
+462.7s 1212 hamming_loss        : 0.001641
+462.7s 1213 loss                : 0.011170
+462.7s 1214 
+462.7s 1215 TEST
+462.7s 1216 accuracy            : 0.022210
+462.7s 1217 micro_precision     : 0.000000
+462.7s 1218 micro_recall        : 0.000000
+462.7s 1219 micro_f1            : 0.000000
+462.7s 1220 hamming_loss        : 0.003111
+462.7s 1221 loss                : 0.019798
+462.7s 1222 ================================================================================
+488.0s 1223 
+488.0s 1224 ================================================================================
+488.0s 1225 Epoch 17/20
+488.0s 1226 ================================================================================
+488.0s 1227 
+488.0s 1228 TRAINING
+488.0s 1229 accuracy            : 0.505157
+488.0s 1230 micro_precision     : 0.000000
+488.0s 1231 micro_recall        : 0.000000
+488.0s 1232 micro_f1            : 0.000000
+488.0s 1233 hamming_loss        : 0.001548
+488.0s 1234 loss                : 0.010702
+488.0s 1235 
+488.0s 1236 VALIDATION
+488.0s 1237 accuracy            : 0.489150
+488.0s 1238 micro_precision     : 0.000000
+488.0s 1239 micro_recall        : 0.000000
+488.0s 1240 micro_f1            : 0.000000
+488.0s 1241 hamming_loss        : 0.001641
+488.0s 1242 loss                : 0.011149
+488.0s 1243 
+488.0s 1244 TEST
+488.0s 1245 accuracy            : 0.022210
+488.0s 1246 micro_precision     : 0.000000
+488.0s 1247 micro_recall        : 0.000000
+488.0s 1248 micro_f1            : 0.000000
+488.0s 1249 hamming_loss        : 0.003111
+488.0s 1250 loss                : 0.019671
+488.0s 1251 ================================================================================
+488.0s 1252 
+488.0s 1253 New best checkpoint saved: epoch=17, validation_loss=0.011149
+513.2s 1254 
+513.2s 1255 ================================================================================
+513.2s 1256 Epoch 18/20
+513.2s 1257 ================================================================================
+513.2s 1258 
+513.2s 1259 TRAINING
+513.2s 1260 accuracy            : 0.505157
+513.2s 1261 micro_precision     : 0.000000
+513.2s 1262 micro_recall        : 0.000000
+513.2s 1263 micro_f1            : 0.000000
+513.2s 1264 hamming_loss        : 0.001548
+513.2s 1265 loss                : 0.010674
+513.2s 1266 
+513.2s 1267 VALIDATION
+513.2s 1268 accuracy            : 0.489150
+513.2s 1269 micro_precision     : 0.000000
+513.2s 1270 micro_recall        : 0.000000
+513.2s 1271 micro_f1            : 0.000000
+513.2s 1272 hamming_loss        : 0.001641
+513.2s 1273 loss                : 0.011152
+513.2s 1274 
+513.2s 1275 TEST
+513.2s 1276 accuracy            : 0.022210
+513.2s 1277 micro_precision     : 0.000000
+513.2s 1278 micro_recall        : 0.000000
+513.2s 1279 micro_f1            : 0.000000
+513.2s 1280 hamming_loss        : 0.003111
+513.2s 1281 loss                : 0.019815
+513.2s 1282 ================================================================================
+538.6s 1283 
+538.6s 1284 ================================================================================
+538.6s 1285 Epoch 19/20
+538.6s 1286 ================================================================================
+538.6s 1287 
+538.6s 1288 TRAINING
+538.6s 1289 accuracy            : 0.505157
+538.6s 1290 micro_precision     : 0.000000
+538.6s 1291 micro_recall        : 0.000000
+538.6s 1292 micro_f1            : 0.000000
+538.6s 1293 hamming_loss        : 0.001548
+538.6s 1294 loss                : 0.010655
+538.6s 1295 
+538.6s 1296 VALIDATION
+538.6s 1297 accuracy            : 0.489150
+538.6s 1298 micro_precision     : 0.000000
+538.6s 1299 micro_recall        : 0.000000
+538.6s 1300 micro_f1            : 0.000000
+538.6s 1301 hamming_loss        : 0.001641
+538.6s 1302 loss                : 0.011127
+538.6s 1303 
+538.6s 1304 TEST
+538.6s 1305 accuracy            : 0.022210
+538.6s 1306 micro_precision     : 0.000000
+538.6s 1307 micro_recall        : 0.000000
+538.6s 1308 micro_f1            : 0.000000
+538.6s 1309 hamming_loss        : 0.003111
+538.6s 1310 loss                : 0.019714
+538.6s 1311 ================================================================================
+538.6s 1312 
+538.6s 1313 New best checkpoint saved: epoch=19, validation_loss=0.011127
+564.2s 1314 
+564.2s 1315 ================================================================================
+564.2s 1316 Epoch 20/20
+564.2s 1317 ================================================================================
+564.2s 1318 
+564.2s 1319 TRAINING
+564.2s 1320 accuracy            : 0.505157
+564.2s 1321 micro_precision     : 0.000000
+564.2s 1322 micro_recall        : 0.000000
+564.2s 1323 micro_f1            : 0.000000
+564.2s 1324 hamming_loss        : 0.001548
+564.2s 1325 loss                : 0.010620
+564.2s 1326 
+564.2s 1327 VALIDATION
+564.2s 1328 accuracy            : 0.489150
+564.2s 1329 micro_precision     : 0.000000
+564.2s 1330 micro_recall        : 0.000000
+564.2s 1331 micro_f1            : 0.000000
+564.2s 1332 hamming_loss        : 0.001641
+564.2s 1333 loss                : 0.011101
+564.2s 1334 
+564.2s 1335 TEST
+564.2s 1336 accuracy            : 0.022210
+564.2s 1337 micro_precision     : 0.000000
+564.2s 1338 micro_recall        : 0.000000
+564.2s 1339 micro_f1            : 0.000000
+564.2s 1340 hamming_loss        : 0.003111
+564.2s 1341 loss                : 0.019605
+564.2s 1342 ================================================================================
+564.2s 1343 
+564.2s 1344 New best checkpoint saved: epoch=20, validation_loss=0.011101
+564.2s 1345 
+564.2s 1346 ================================================================================
+564.2s 1347 Training Complete
+564.2s 1348 ================================================================================
+564.2s 1349 
+564.2s 1350 ================================================================================
+564.2s 1351 BEST EPOCH SELECTED BY VALIDATION LOSS
+564.2s 1352 ================================================================================
+564.2s 1353 Selected epoch : 20
+564.2s 1354 Validation loss: 0.011101
+564.2s 1355 
+564.2s 1356 ================================================================================
+564.2s 1357 TEST METRICS AT SELECTED EPOCH
+564.2s 1358 ================================================================================
+564.2s 1359 Test loss           : 0.019605
+564.2s 1360 Accuracy            : 0.022210
+564.2s 1361 Micro-precision     : 0.000000
+564.2s 1362 Micro-recall        : 0.000000
+564.2s 1363 Micro-F1            : 0.000000
+564.2s 1364 Hamming loss        : 0.003111
+564.2s 1365 ================================================================================
+564.2s 1366 
+564.2s 1367 ================================================================================
+564.2s 1368 Training History Summary
+564.2s 1369 ================================================================================
+564.2s 1370 train_accuracy        : 20 epochs recorded
+564.2s 1371 train_micro_precision : 20 epochs recorded
+564.2s 1372 train_micro_recall    : 20 epochs recorded
+564.2s 1373 train_micro_f1        : 20 epochs recorded
+564.2s 1374 train_hamming_loss    : 20 epochs recorded
+564.2s 1375 train_loss            : 20 epochs recorded
+564.2s 1376 valid_accuracy        : 20 epochs recorded
+564.2s 1377 valid_micro_precision : 20 epochs recorded
+564.2s 1378 valid_micro_recall    : 20 epochs recorded
+564.2s 1379 valid_micro_f1        : 20 epochs recorded
+564.2s 1380 valid_hamming_loss    : 20 epochs recorded
+564.2s 1381 valid_loss            : 20 epochs recorded
+564.2s 1382 test_accuracy         : 20 epochs recorded
+564.2s 1383 test_micro_precision  : 20 epochs recorded
+564.2s 1384 test_micro_recall     : 20 epochs recorded
+564.2s 1385 test_micro_f1         : 20 epochs recorded
+564.2s 1386 test_hamming_loss     : 20 epochs recorded
+564.2s 1387 test_loss             : 20 epochs recorded
+564.2s 1388 selected_epoch        : 20
+564.2s 1389 selected_validation_metrics: {'accuracy': 0.48914956011730204, 'micro_precision': 0.0, 'micro_recall': 0.0, 'micro_f1': 0.0, 'hamming_loss': 0.001641295300917103, 'loss': 0.011101351183486824}
+564.2s 1390 selected_test_metrics : {'accuracy': 0.0222104706504495, 'micro_precision': 0.0, 'micro_recall': 0.0, 'micro_f1': 0.0, 'hamming_loss': 0.0031112052483704047, 'loss': 0.019605253204025647}
+564.5s 1391 Collecting validation predictions...
+565.7s 1392 Collecting test predictions...
+567.1s 1393 
+567.1s 1394 Prediction shapes:
+567.1s 1395 Validation: (1705, 377) (1705, 377)
+567.1s 1396 Test:       (1891, 377) (1891, 377)
+567.9s 1397 
+567.9s 1398 ========================================================================
+567.9s 1399 VALIDATION METRICS — prediction threshold 0.30
+567.9s 1400 ========================================================================
+567.9s 1401 threshold                       : 0.300000
+567.9s 1402 precision_micro                 : 0.000000
+567.9s 1403 recall_micro                    : 0.000000
+567.9s 1404 f1_micro                        : 0.000000
+567.9s 1405 predicted_positive_labels       : 0
+567.9s 1406 true_positive_labels            : 1055
+567.9s 1407 proteins                        : 1705
+567.9s 1408 all_zero_target_proteins        : 834
+567.9s 1409 micro_auprc                     : 0.031410
+567.9s 1410 micro_auroc                     : 0.734188
+567.9s 1411 
+567.9s 1412 ========================================================================
+567.9s 1413 TEST METRICS — prediction threshold 0.30
+567.9s 1414 ========================================================================
+567.9s 1415 threshold                       : 0.300000
+567.9s 1416 precision_micro                 : 0.000000
+567.9s 1417 recall_micro                    : 0.000000
+567.9s 1418 f1_micro                        : 0.000000
+567.9s 1419 predicted_positive_labels       : 0
+567.9s 1420 true_positive_labels            : 2218
+567.9s 1421 proteins                        : 1891
+567.9s 1422 all_zero_target_proteins        : 42
+567.9s 1423 micro_auprc                     : 0.046107
+567.9s 1424 micro_auroc                     : 0.733047
+568.4s 1425 
+568.4s 1426 ========================================================================
+568.4s 1427 VALIDATION PROTEIN-CENTRIC FMAX
+568.4s 1428 ========================================================================
+568.4s 1429 fmax                            : 0.052673
+568.4s 1430 threshold                       : 0.020000
+568.4s 1431 annotated_proteins              : 871
+568.4s 1432 all_zero_proteins               : 834
+568.4s 1433 mean_per_protein_f1             : 0.052673
+568.4s 1434 
+568.4s 1435 ========================================================================
+568.4s 1436 TEST PROTEIN-CENTRIC FMAX
+568.4s 1437 ========================================================================
+568.4s 1438 fmax                            : 0.055648
+568.4s 1439 threshold                       : 0.020000
+568.4s 1440 annotated_proteins              : 1849
+568.4s 1441 all_zero_proteins               : 42
+568.4s 1442 mean_per_protein_f1             : 0.055648
+568.6s 1443 
+568.6s 1444 ========================================================================
+568.6s 1445 TEST METRICS — validation-selected Fmax threshold (0.02)
+568.6s 1446 ========================================================================
+568.6s 1447 threshold                       : 0.020000
+568.6s 1448 precision_micro                 : 0.090422
+568.6s 1449 recall_micro                    : 0.121731
+568.6s 1450 f1_micro                        : 0.103766
+568.6s 1451 predicted_positive_labels       : 2986
+568.6s 1452 true_positive_labels            : 2218
+568.6s 1453 proteins                        : 1891
+568.6s 1454 all_zero_target_proteins        : 42
+568.6s 1455 micro_auprc                     : 0.046107
+568.6s 1456 micro_auroc                     : 0.733047
+568.6s 1457 
+568.6s 1458 ========================================================================
+568.6s 1459 EVALUATION COMPLETE — NO MODEL TRAINING PERFORMED
+568.6s 1460 ========================================================================
+568.8s 1461 ========================================================================
+568.8s 1462 CURRENT EXPERIMENT
+568.8s 1463 ========================================================================
+568.8s 1464 experiment_type         : kmer
+568.8s 1465 seed                    : <not set>
+568.8s 1466 epochs                  : 20
+568.8s 1467 selection_metric        : loss
+568.8s 1468 checkpoint_dir          : checkpoints/kmer/seed_999
+568.8s 1469 
+568.8s 1470 ========================================================================
+568.8s 1471 TRAINER STATE
+568.8s 1472 ========================================================================
+568.8s 1473 best_epoch              : 20
+568.8s 1474 current_epoch           : 20
+568.8s 1475 
+568.8s 1476 ========================================================================
+568.8s 1477 CHECKPOINT FILES
+568.8s 1478 ========================================================================
+568.8s 1479 
+568.8s 1480 File: /kaggle/working/checkpoints/kmer/seed_999/best_model.pt
+568.8s 1481 Size: 62.37 MB
+568.8s 1482 epoch: 20
+568.8s 1483 best_epoch: 20
+568.8s 1484 best_metric: 0.011101351183486824
+568.8s 1485 Has model_state_dict: True
+568.8s 1486 Has state_dict: False
+568.8s 1487 
+568.8s 1488 File: /kaggle/working/checkpoints/kmer/seed_999/latest_checkpoint.pt
+568.8s 1489 Size: 62.37 MB
+568.8s 1490 epoch: 20
+568.8s 1491 best_epoch: 20
+568.8s 1492 best_metric: 0.011101351183486824
+568.8s 1493 Has model_state_dict: True
+568.8s 1494 Has state_dict: False
+568.8s 1495 
+568.8s 1496 ========================================================================
+568.8s 1497 AUDIT COMPLETE — NO WEIGHTS WERE LOADED
+568.8s 1498 ========================================================================
+569.1s 1499 ========================================================================
+569.1s 1500 SELECTED CHECKPOINT RESTORED
+569.1s 1501 ========================================================================
+569.1s 1502 Path: /kaggle/working/checkpoints/kmer/seed_999/best_model.pt
+569.1s 1503 Epoch: 20
+569.1s 1504 Best epoch: 20
+569.1s 1505 Best validation loss: 0.011101351183486824
+571.9s 1506 
+571.9s 1507 Prediction arrays saved.
+571.9s 1508 Validation: (1705, 377)
+571.9s 1509 Test: (1891, 377)
+573.2s 1510 
+573.2s 1511 ========================================================================
+573.2s 1512 RECOMPUTED METRICS
+573.2s 1513 ========================================================================
+573.2s 1514 {
+573.2s 1515 "experiment": "kmer",
+573.2s 1516 "seed": 123,
+573.2s 1517 "checkpoint_epoch": 20,
+573.2s 1518 "best_epoch": 20,
+573.2s 1519 "best_validation_loss": 0.011101351183486824,
+573.2s 1520 "fixed_prediction_threshold": 0.3,
+573.2s 1521 "validation_fixed_threshold_metrics": {
+573.2s 1522 "threshold": 0.3,
+573.2s 1523 "precision_micro": 0.0,
+573.2s 1524 "recall_micro": 0.0,
+573.2s 1525 "f1_micro": 0.0,
+573.2s 1526 "predicted_positive_labels": 0,
+573.2s 1527 "true_positive_labels": 1055
+573.2s 1528 },
+573.2s 1529 "test_fixed_threshold_metrics": {
+573.2s 1530 "threshold": 0.3,
+573.2s 1531 "precision_micro": 0.0,
+573.2s 1532 "recall_micro": 0.0,
+573.2s 1533 "f1_micro": 0.0,
+573.2s 1534 "predicted_positive_labels": 0,
+573.2s 1535 "true_positive_labels": 2218
+573.2s 1536 },
+573.2s 1537 "validation_protein_fmax": {
+573.2s 1538 "fmax": 0.052672997771191006,
+573.2s 1539 "threshold": 0.02,
+573.2s 1540 "annotated_proteins": 871,
+573.2s 1541 "all_zero_proteins": 834
+573.2s 1542 },
+573.2s 1543 "test_protein_fmax": {
+573.2s 1544 "fmax": 0.0556481839988416,
+573.2s 1545 "threshold": 0.02,
+573.2s 1546 "annotated_proteins": 1849,
+573.2s 1547 "all_zero_proteins": 42
+573.2s 1548 },
+573.2s 1549 "ranking_metrics": {
+573.2s 1550 "validation": {
+573.2s 1551 "micro_auprc": 0.0314100311483753,
+573.2s 1552 "micro_auroc": 0.7341875327674311
+573.2s 1553 },
+573.2s 1554 "test": {
+573.2s 1555 "micro_auprc": 0.04610739094124262,
+573.2s 1556 "micro_auroc": 0.7330470021877106
+573.2s 1557 }
+573.2s 1558 }
+573.2s 1559 }
+579.7s 1560 
+579.7s 1561 ========================================================================
+579.7s 1562 ANALYSIS ARTIFACTS SAVED
+579.7s 1563 ========================================================================
+579.7s 1564 Output directory: /kaggle/working/ec_seed123_analysis
+579.7s 1565 Figures:
+579.7s 1566 - figure_01_precision_recall.png
+579.7s 1567 - figure_02_protein_fmax_threshold.png
+579.7s 1568 - figure_03_label_prevalence.png
+579.7s 1569 - figure_04_predicted_label_counts.png
+579.7s 1570 
+579.7s 1571 Additional files:
+579.7s 1572 - evaluation_summary.json
+579.7s 1573 - seed123_predictions.npz
+579.7s 1574 - per_label_test_metrics.csv
+579.7s 1575 
+579.7s 1576 Cell complete. No retraining was performed.
+579.9s 1577 ============================================================================
+579.9s 1578 GLOBAL REPRESENTATION ABLATION
+579.9s 1579 ============================================================================
+579.9s 1580 Experiment: kmer
+579.9s 1581 Representations: ['protein']
+579.9s 1582 Checkpoint: epoch 17, restored in the preceding evaluation cell
+579.9s 1583 Ablation method: zero one encoded representation at a time
+579.9s 1584 protein      -> ProteinEncoder
+579.9s 1585 
+579.9s 1586 ----------------------------------------------------------------------------
+579.9s 1587 Condition: full_model
+582.9s 1588 validation | AUPRC=0.0314 | AUROC=0.7342 | F1@0.30=0.0000 | predicted positives=0
+583.2s 1589 test       | AUPRC=0.0461 | AUROC=0.7330 | F1@0.30=0.0000 | predicted positives=0
+583.2s 1590 
+583.2s 1591 ----------------------------------------------------------------------------
+583.2s 1592 Condition: without_protein
+586.0s 1593 validation | AUPRC=0.0093 | AUROC=0.7252 | F1@0.30=0.0000 | predicted positives=0
+586.3s 1594 test       | AUPRC=0.0175 | AUROC=0.7377 | F1@0.30=0.0000 | predicted positives=0
+587.1s 1595 
+587.1s 1596 ====================================================================================================
+587.1s 1597 REPRESENTATION ABLATION RESULTS
+587.1s 1598 ====================================================================================================
+587.1s 1599 
+587.1s 1600 ====================================================================================================
+587.1s 1601 CHANGE RELATIVE TO FULL MODEL
+587.1s 1602 ====================================================================================================
+587.1s 1603 
+587.1s 1604 Saved to: /kaggle/working/ec_seed123_analysis/representation_ablation
+587.1s 1605 - representation_ablation_metrics.csv
+587.1s 1606 - representation_ablation_deltas.csv
+587.1s 1607 - figure_01_auprc_ablation.png
+587.1s 1608 - figure_02_f1_ablation.png
+587.1s 1609 
+587.1s 1610 Interpretation note: a negative delta means performance decreased when that representation was neutralized. This is a fixed-model sensitivity analysis, not a retrained ablation experiment or proof of causal biological importance.
+590.8s 1611 Traceback (most recent call last):
+590.8s 1612 File "<string>", line 1, in <module>
+590.8s 1613 import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+590.8s 1614 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+590.8s 1615 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+590.8s 1616 raise_for_execution_errors(nb, output_path)
+590.8s 1617 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+590.8s 1618 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+590.8s 1619 raise error
+590.8s 1620 papermill.exceptions.PapermillExecutionError:
+590.8s 1621 ---------------------------------------------------------------------------
+590.8s 1622 Exception encountered at "In [47]":
+590.8s 1623 ---------------------------------------------------------------------------
+590.8s 1624 AssertionError                            Traceback (most recent call last)
+590.8s 1625 /tmp/ipykernel_22/884437531.py in <cell line: 0>()
+590.8s 1626 24 ]
+590.8s 1627 25
+590.8s 1628 ---> 26 assert all(
+590.8s 1629 27     condition in prediction_cache
+590.8s 1630 28     for condition in required_conditions
+590.8s 1631 
+590.8s 1632 AssertionError: Run the global representation-ablation cell first.
+590.8s 1633 
+593.2s 1634 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+593.2s 1635 cells[i][c] = re.sub('\\\\\|', '|', cell)
+593.3s 1636 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+593.3s 1637 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+594.1s 1638 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+594.3s 1639 [NbConvertApp] Writing 845933 bytes to __notebook__.ipynb
+597.1s 1640 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+599.0s 1641 [NbConvertApp] Support files will be in __results___files/
+599.0s 1642 [NbConvertApp] Making directory __results___files
+599.0s 1643 [NbConvertApp] Making directory __results___files
+599.0s 1644 [NbConvertApp] Making directory __results___files
+599.0s 1645 [NbConvertApp] Making directory __results___files
+599.0s 1646 [NbConvertApp] Making directory __results___files
+599.0s 1647 [NbConvertApp] Making directory __results___files
+599.0s 1648 [NbConvertApp] Writing 1714661 bytes to __results__.html

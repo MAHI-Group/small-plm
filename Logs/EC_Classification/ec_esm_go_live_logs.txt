@@ -1,0 +1,461 @@
+================================================================================
+EC ESM_GO LIVE DRAFT LOGS
+================================================================================
+
+--- CONFIG ---
+experiment_name             : EC_Ablation_Study
+experiment_type             : esm_go
+task                        : multilabel_ec_prediction
+master_dataset_path         : /kaggle/input/datasets/lilmissmuffin/master-dataset/ec_final_combined_filtered.csv
+go_lookup_path              : None
+metadata_columns            : ['pdb_chain', 'pdb_chain_key', 'uniprot_accession']
+sequence_column             : sequence
+label_column                : ec_numbers
+split_column                : split
+go_column                   : go_ids
+protein_embedding_dim       : 320
+hierarchy_embedding_dim     : 256
+structured_embedding_dim    : 128
+fusion_dim                  : 256
+representation_order        : ['protein', 'hierarchy']
+fusion_hidden_dim           : 256
+fusion_output_dim           : 128
+fusion_dropout              : 0.1
+projection_dim              : 128
+projection_dropout          : 0.1
+bio_numeric_input_dim       : 47
+bio_numeric_hidden_dim      : 128
+bio_numeric_dropout         : 0.1
+bio_embedding_dim           : 128
+bio_max_tokens              : 32
+bio_pooling                 : mean
+return_intermediate         : False
+protein_model               : facebook/esm2_t6_8M_UR50D
+max_length                  : 1024
+pooling                     : cls
+batch_size                  : 4
+epochs                      : 20
+learning_rate               : 2e-05
+weight_decay                : 0.0001
+checkpoint_dir              : checkpoints/esm_go
+save_every_epoch            : True
+save_best_model             : True
+selection_metric            : loss
+num_classes                 : 377
+
+--- TRAINER HISTORY ---
+
+Epoch 1/20
+  train_accuracy          : 0.453575
+  train_precision         : 0.001687
+  train_recall            : 0.018479
+  train_f1                : 0.003091
+  train_hamming_loss      : 0.018483
+  train_loss              : 0.071489
+  valid_accuracy          : 0.489724
+  valid_precision         : 0.000000
+  valid_recall            : 0.000000
+  valid_f1                : 0.000000
+  valid_hamming_loss      : 0.001640
+  valid_loss              : 0.011341
+  test_accuracy           : 0.022246
+  test_precision          : 0.000000
+  test_recall             : 0.000000
+  test_f1                 : 0.000000
+  test_hamming_loss       : 0.003112
+  test_loss               : 0.019867
+
+Epoch 2/20
+  train_accuracy          : 0.504518
+  train_precision         : 0.000000
+  train_recall            : 0.000000
+  train_f1                : 0.000000
+  train_hamming_loss      : 0.001551
+  train_loss              : 0.010977
+  valid_accuracy          : 0.489724
+  valid_precision         : 0.000000
+  valid_recall            : 0.000000
+  valid_f1                : 0.000000
+  valid_hamming_loss      : 0.001640
+  valid_loss              : 0.011040
+  test_accuracy           : 0.022246
+  test_precision          : 0.000000
+  test_recall             : 0.000000
+  test_f1                 : 0.000000
+  test_hamming_loss       : 0.003112
+  test_loss               : 0.018995
+
+Epoch 3/20
+  train_accuracy          : 0.504518
+  train_precision         : 0.000000
+  train_recall            : 0.000000
+  train_f1                : 0.000000
+  train_hamming_loss      : 0.001551
+  train_loss              : 0.010578
+  valid_accuracy          : 0.489724
+  valid_precision         : 0.000000
+  valid_recall            : 0.000000
+  valid_f1                : 0.000000
+  valid_hamming_loss      : 0.001640
+  valid_loss              : 0.010784
+  test_accuracy           : 0.022246
+  test_precision          : 0.000000
+  test_recall             : 0.000000
+  test_f1                 : 0.000000
+  test_hamming_loss       : 0.003112
+  test_loss               : 0.018237
+
+Epoch 4/20
+  train_accuracy          : 0.505631
+  train_precision         : 0.806452
+  train_recall            : 0.008400
+  train_f1                : 0.016626
+  train_hamming_loss      : 0.001541
+  train_loss              : 0.010029
+  valid_accuracy          : 0.497358
+  valid_precision         : 0.714286
+  valid_recall            : 0.071225
+  valid_f1                : 0.129534
+  valid_hamming_loss      : 0.001570
+  valid_loss              : 0.010331
+  test_accuracy           : 0.040254
+  test_precision          : 0.668317
+  test_recall             : 0.060948
+  test_f1                 : 0.111709
+  test_hamming_loss       : 0.003016
+  test_loss               : 0.017574
+
+Epoch 5/20
+  train_accuracy          : 0.507137
+  train_precision         : 0.747277
+  train_recall            : 0.038414
+  train_f1                : 0.073072
+  train_hamming_loss      : 0.001511
+  train_loss              : 0.009464
+  valid_accuracy          : 0.510863
+  valid_precision         : 0.708333
+  valid_recall            : 0.113010
+  valid_f1                : 0.194922
+  valid_hamming_loss      : 0.001531
+  valid_loss              : 0.009857
+  test_accuracy           : 0.059322
+  test_precision          : 0.670968
+  test_recall             : 0.093905
+  test_f1                 : 0.164752
+  test_hamming_loss       : 0.002963
+  test_loss               : 0.016407
+
+Epoch 6/20
+  train_accuracy          : 0.513620
+  train_precision         : 0.798267
+  train_recall            : 0.072237
+  train_f1                : 0.132484
+  train_hamming_loss      : 0.001467
+  train_loss              : 0.008951
+  valid_accuracy          : 0.517910
+  valid_precision         : 0.677570
+  valid_recall            : 0.137702
+  valid_f1                : 0.228887
+  valid_hamming_loss      : 0.001522
+  valid_loss              : 0.009425
+  test_accuracy           : 0.075212
+  test_precision          : 0.668305
+  test_recall             : 0.122799
+  test_f1                 : 0.207475
+  test_hamming_loss       : 0.002919
+  test_loss               : 0.015375
+
+Epoch 7/20
+  train_accuracy          : 0.520495
+  train_precision         : 0.778080
+  train_recall            : 0.096203
+  train_f1                : 0.171235
+  train_hamming_loss      : 0.001444
+  train_loss              : 0.008495
+  valid_accuracy          : 0.521433
+  valid_precision         : 0.698745
+  valid_recall            : 0.158594
+  valid_f1                : 0.258514
+  valid_hamming_loss      : 0.001492
+  valid_loss              : 0.008494
+  test_accuracy           : 0.091102
+  test_precision          : 0.666667
+  test_recall             : 0.147178
+  test_f1                 : 0.241124
+  test_hamming_loss       : 0.002883
+  test_loss               : 0.014362
+
+Epoch 8/20
+  train_accuracy          : 0.528091
+  train_precision         : 0.795632
+  train_recall            : 0.114235
+  train_f1                : 0.199785
+  train_hamming_loss      : 0.001419
+  train_loss              : 0.007962
+  valid_accuracy          : 0.541985
+  valid_precision         : 0.751852
+  valid_recall            : 0.192783
+  valid_f1                : 0.306878
+  valid_hamming_loss      : 0.001428
+  valid_loss              : 0.008415
+  test_accuracy           : 0.130297
+  test_precision          : 0.727928
+  test_recall             : 0.182393
+  test_f1                 : 0.291697
+  test_hamming_loss       : 0.002756
+  test_loss               : 0.013720
+
+Epoch 9/20
+  train_accuracy          : 0.537978
+  train_precision         : 0.836218
+  train_recall            : 0.140665
+  train_f1                : 0.240821
+  train_hamming_loss      : 0.001375
+  train_loss              : 0.007494
+  valid_accuracy          : 0.555490
+  valid_precision         : 0.750000
+  valid_recall            : 0.230769
+  valid_f1                : 0.352941
+  valid_hamming_loss      : 0.001388
+  valid_loss              : 0.007953
+  test_accuracy           : 0.170021
+  test_precision          : 0.757485
+  test_recall             : 0.228442
+  test_f1                 : 0.351023
+  test_hamming_loss       : 0.002629
+  test_loss               : 0.012988
+
+Epoch 10/20
+  train_accuracy          : 0.548979
+  train_precision         : 0.855918
+  train_recall            : 0.167656
+  train_f1                : 0.280390
+  train_hamming_loss      : 0.001335
+  train_loss              : 0.007046
+  valid_accuracy          : 0.560188
+  valid_precision         : 0.677184
+  valid_recall            : 0.264957
+  valid_f1                : 0.380887
+  valid_hamming_loss      : 0.001413
+  valid_loss              : 0.007468
+  test_accuracy           : 0.187500
+  test_precision          : 0.703535
+  test_recall             : 0.278555
+  test_f1                 : 0.399094
+  test_hamming_loss       : 0.002610
+  test_loss               : 0.012447
+
+Epoch 11/20
+  train_accuracy          : 0.564759
+  train_precision         : 0.853078
+  train_recall            : 0.204838
+  train_f1                : 0.330353
+  train_hamming_loss      : 0.001288
+  train_loss              : 0.006572
+  valid_accuracy          : 0.569583
+  valid_precision         : 0.789017
+  valid_recall            : 0.259259
+  valid_f1                : 0.390279
+  valid_hamming_loss      : 0.001329
+  valid_loss              : 0.007045
+  test_accuracy           : 0.207097
+  test_precision          : 0.810919
+  test_recall             : 0.274944
+  test_f1                 : 0.410654
+  test_hamming_loss       : 0.002456
+  test_loss               : 0.011589
+
+Epoch 12/20
+  train_accuracy          : 0.577069
+  train_precision         : 0.873844
+  train_recall            : 0.232725
+  train_f1                : 0.367560
+  train_hamming_loss      : 0.001242
+  train_loss              : 0.006141
+  valid_accuracy          : 0.577804
+  valid_precision         : 0.760095
+  valid_recall            : 0.303894
+  valid_f1                : 0.434193
+  valid_hamming_loss      : 0.001299
+  valid_loss              : 0.006967
+  test_accuracy           : 0.240996
+  test_precision          : 0.800890
+  test_recall             : 0.325056
+  test_f1                 : 0.462428
+  test_hamming_loss       : 0.002352
+  test_loss               : 0.011191
+
+Epoch 13/20
+  train_accuracy          : 0.590100
+  train_precision         : 0.888012
+  train_recall            : 0.264643
+  train_f1                : 0.407765
+  train_hamming_loss      : 0.001192
+  train_loss              : 0.005718
+  valid_accuracy          : 0.594245
+  valid_precision         : 0.774617
+  valid_recall            : 0.336182
+  valid_f1                : 0.468874
+  valid_hamming_loss      : 0.001249
+  valid_loss              : 0.006440
+  test_accuracy           : 0.259004
+  test_precision          : 0.803474
+  test_recall             : 0.334086
+  test_f1                 : 0.471939
+  test_hamming_loss       : 0.002327
+  test_loss               : 0.010658
+
+Epoch 14/20
+  train_accuracy          : 0.605160
+  train_precision         : 0.892542
+  train_recall            : 0.294882
+  train_f1                : 0.443303
+  train_hamming_loss      : 0.001149
+  train_loss              : 0.005304
+  valid_accuracy          : 0.602466
+  valid_precision         : 0.752000
+  valid_recall            : 0.357075
+  valid_f1                : 0.484224
+  valid_hamming_loss      : 0.001248
+  valid_loss              : 0.006208
+  test_accuracy           : 0.284958
+  test_precision          : 0.783575
+  test_recall             : 0.366140
+  test_f1                 : 0.499077
+  test_hamming_loss       : 0.002287
+  test_loss               : 0.009998
+
+Epoch 15/20
+  train_accuracy          : 0.620875
+  train_precision         : 0.904435
+  train_recall            : 0.324336
+  train_f1                : 0.477454
+  train_hamming_loss      : 0.001101
+  train_loss              : 0.004935
+  valid_accuracy          : 0.608925
+  valid_precision         : 0.769697
+  valid_recall            : 0.361823
+  valid_f1                : 0.492248
+  valid_hamming_loss      : 0.001224
+  valid_loss              : 0.005940
+  test_accuracy           : 0.291843
+  test_precision          : 0.815261
+  test_recall             : 0.366591
+  test_f1                 : 0.505761
+  test_hamming_loss       : 0.002230
+  test_loss               : 0.009599
+
+Epoch 16/20
+  train_accuracy          : 0.635411
+  train_precision         : 0.916642
+  train_recall            : 0.352223
+  train_f1                : 0.508900
+  train_hamming_loss      : 0.001054
+  train_loss              : 0.004557
+  valid_accuracy          : 0.613036
+  valid_precision         : 0.733929
+  valid_recall            : 0.390313
+  valid_f1                : 0.509609
+  valid_hamming_loss      : 0.001232
+  valid_loss              : 0.005551
+  test_accuracy           : 0.308263
+  test_precision          : 0.806151
+  test_recall             : 0.390519
+  test_f1                 : 0.526156
+  test_hamming_loss       : 0.002189
+  test_loss               : 0.009233
+
+Epoch 17/20
+  train_accuracy          : 0.646215
+  train_precision         : 0.918401
+  train_recall            : 0.375630
+  train_f1                : 0.533185
+  train_hamming_loss      : 0.001020
+  train_loss              : 0.004189
+  valid_accuracy          : 0.628890
+  valid_precision         : 0.750000
+  valid_recall            : 0.413105
+  valid_f1                : 0.532762
+  valid_hamming_loss      : 0.001188
+  valid_loss              : 0.005356
+  test_accuracy           : 0.332097
+  test_precision          : 0.806878
+  test_recall             : 0.413093
+  test_f1                 : 0.546432
+  test_hamming_loss       : 0.002134
+  test_loss               : 0.008869
+
+Epoch 18/20
+  train_accuracy          : 0.663567
+  train_precision         : 0.934143
+  train_recall            : 0.405085
+  train_f1                : 0.565112
+  train_hamming_loss      : 0.000967
+  train_loss              : 0.003850
+  valid_accuracy          : 0.643570
+  valid_precision         : 0.755200
+  valid_recall            : 0.448243
+  valid_f1                : 0.562574
+  valid_hamming_loss      : 0.001143
+  valid_loss              : 0.005136
+  test_accuracy           : 0.361758
+  test_precision          : 0.813531
+  test_recall             : 0.445147
+  test_f1                 : 0.575430
+  test_hamming_loss       : 0.002044
+  test_loss               : 0.008311
+
+Epoch 19/20
+  train_accuracy          : 0.677187
+  train_precision         : 0.933285
+  train_recall            : 0.430843
+  train_f1                : 0.589533
+  train_hamming_loss      : 0.000930
+  train_loss              : 0.003565
+  valid_accuracy          : 0.647093
+  valid_precision         : 0.761981
+  valid_recall            : 0.452991
+  valid_f1                : 0.568195
+  valid_hamming_loss      : 0.001129
+  valid_loss              : 0.004966
+  test_accuracy           : 0.380297
+  test_precision          : 0.820884
+  test_recall             : 0.461400
+  test_f1                 : 0.590751
+  test_hamming_loss       : 0.001989
+  test_loss               : 0.008199
+
+Epoch 20/20
+  train_accuracy          : 0.693688
+  train_precision         : 0.938655
+  train_recall            : 0.460970
+  train_f1                : 0.618297
+  train_hamming_loss      : 0.000883
+  train_loss              : 0.003268
+  valid_accuracy          : 0.656489
+  valid_precision         : 0.779388
+  valid_recall            : 0.459639
+  valid_f1                : 0.578256
+  valid_hamming_loss      : 0.001100
+  valid_loss              : 0.004636
+  test_accuracy           : 0.390360
+  test_precision          : 0.839837
+  test_recall             : 0.466366
+  test_f1                 : 0.599710
+  test_hamming_loss       : 0.001937
+  test_loss               : 0.007943
+
+--- SUMMARY ---
+experiment              : ESM
+protein_model           : facebook/esm2_t6_8M_UR50D
+pooling                 : cls
+experiment_type         : esm_go
+num_classes             : 377
+test_samples            : 1888
+threshold               : 0.300000
+metrics                 : {'experiment': 'ESM', 'threshold': 0.3, 'test_proteins': 1888, 'ec_classes': 377, 'micro_precision': 0.7788713910761155, 'micro_recall': 0.5358916478555305, 'micro_f1': 0.6349291254346082, 'micro_auprc': 0.6471110946732603, 'macro_auprc': 0.6112930880734686, 'micro_auroc': 0.9765064030004651, 'subset_accuracy': 0.4332627118644068, 'hamming_loss': 0.001917738164815897, 'true_positive_labels': 2215, 'predicted_positive_labels': 1524, 'proteins_with_predictions': 1082}
+
+--- DISCOVERED OUTPUT FILES ---
+/kaggle/working/.virtual_documents/__notebook_source__.ipynb (153.82 KB)
+/kaggle/working/ec_esm_go_live_history.csv (6.89 KB)
+/kaggle/working/go-basic.obo (31472.45 KB)
