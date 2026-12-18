@@ -1,0 +1,620 @@
+================================================================================
+TS115 LIVE DRAFT LOGS 
+================================================================================
+
+--- CONFIG ---
+experiment_name: Secondary_Structure_Ablation_Study
+experiment_type: kmer_full
+task: secondary_structure_prediction
+master_dataset_path: /kaggle/input/datasets/hitaeshisehgal/ssp-dataset/secondary_structure_final_combined.csv
+metadata_columns: ['id', 'pdb_chain_key', 'uniprot_accession']
+sequence_column: sequence
+label_column: ss3
+mask_column: valid_mask
+split_column: split
+go_column: go_terms
+kmer_size: 3
+amino_acid_alphabet: ACDEFGHIKLMNPQRSTVWY
+kmer_vocab_size: 9261
+residue_level: True
+protein_embedding_dim: 320
+hierarchy_embedding_dim: 256
+structured_embedding_dim: 128
+fusion_dim: 256
+representation_order: ['protein', 'hierarchy', 'text', 'numeric']
+fusion_hidden_dim: 256
+fusion_output_dim: 128
+fusion_dropout: 0.1
+projection_dim: 128
+projection_dropout: 0.1
+bio_numeric_input_dim: 44
+bio_numeric_hidden_dim: 128
+bio_numeric_dropout: 0.1
+bio_embedding_dim: 128
+bio_max_tokens: 32
+bio_pooling: mean
+return_intermediate: False
+max_length: 1024
+pooling: none
+batch_size: 4
+epochs: 20
+learning_rate: 2e-05
+weight_decay: 0.0001
+checkpoint_dir: /kaggle/working/checkpoints/kmer_full/seed_42
+save_every_epoch: True
+save_best_model: True
+selection_metric: validation_loss
+num_classes: 3
+ignore_index: -100
+benchmark: test_ts115
+run_mode: train_and_evaluate
+checkpoint_path: None
+seed: 42
+kmer_alphabet: ACDEFGHIKLMNPQRSTVWYX
+
+--- EPOCH TRAINING / TEST LOGS ---
+
+Epoch 1/20
+  train_accuracy        : 0.455287
+  train_precision       : 0.407037
+  train_recall          : 0.374723
+  train_macro_f1        : 0.325015
+  train_micro_f1        : 0.455287
+  train_weighted_f1     : 0.387656
+  train_loss            : 1.041608
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.503398
+  validation_precision  : 0.550592
+  validation_recall     : 0.419113
+  validation_macro_f1   : 0.374209
+  validation_micro_f1   : 0.503398
+  validation_weighted_f1: 0.444517
+  validation_loss       : 1.006366
+  validation_valid_residues: 528506
+  test_accuracy         : 0.513012
+  test_precision        : 0.534316
+  test_recall           : 0.418294
+  test_macro_f1         : 0.378898
+  test_micro_f1         : 0.513012
+  test_weighted_f1      : 0.459506
+  test_loss             : 0.993872
+  test_valid_residues   : 26629
+
+Epoch 2/20
+  train_accuracy        : 0.509385
+  train_precision       : 0.510318
+  train_recall          : 0.434153
+  train_macro_f1        : 0.404089
+  train_micro_f1        : 0.509385
+  train_weighted_f1     : 0.461772
+  train_loss            : 0.995216
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.539667
+  validation_precision  : 0.540297
+  validation_recall     : 0.465520
+  validation_macro_f1   : 0.445917
+  validation_micro_f1   : 0.539667
+  validation_weighted_f1: 0.502221
+  validation_loss       : 0.963898
+  validation_valid_residues: 528506
+  test_accuracy         : 0.548612
+  test_precision        : 0.539582
+  test_recall           : 0.465651
+  test_macro_f1         : 0.452038
+  test_micro_f1         : 0.548612
+  test_weighted_f1      : 0.515798
+  test_loss             : 0.950351
+  test_valid_residues   : 26629
+
+Epoch 3/20
+  train_accuracy        : 0.533147
+  train_precision       : 0.520925
+  train_recall          : 0.468383
+  train_macro_f1        : 0.456560
+  train_micro_f1        : 0.533147
+  train_weighted_f1     : 0.502996
+  train_loss            : 0.966806
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.552612
+  validation_precision  : 0.542500
+  validation_recall     : 0.485012
+  validation_macro_f1   : 0.475505
+  validation_micro_f1   : 0.552612
+  validation_weighted_f1: 0.524421
+  validation_loss       : 0.943021
+  validation_valid_residues: 528506
+  test_accuracy         : 0.563033
+  test_precision        : 0.547826
+  test_recall           : 0.487254
+  test_macro_f1         : 0.482800
+  test_micro_f1         : 0.563033
+  test_weighted_f1      : 0.538232
+  test_loss             : 0.928656
+  test_valid_residues   : 26629
+
+Epoch 4/20
+  train_accuracy        : 0.544071
+  train_precision       : 0.527820
+  train_recall          : 0.485955
+  train_macro_f1        : 0.481331
+  train_micro_f1        : 0.544071
+  train_weighted_f1     : 0.521853
+  train_loss            : 0.952535
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.560066
+  validation_precision  : 0.544500
+  validation_recall     : 0.498697
+  validation_macro_f1   : 0.495553
+  validation_micro_f1   : 0.560066
+  validation_weighted_f1: 0.538452
+  validation_loss       : 0.932479
+  validation_valid_residues: 528506
+  test_accuracy         : 0.567877
+  test_precision        : 0.544319
+  test_recall           : 0.498625
+  test_macro_f1         : 0.498749
+  test_micro_f1         : 0.567877
+  test_weighted_f1      : 0.548510
+  test_loss             : 0.918931
+  test_valid_residues   : 26629
+
+Epoch 5/20
+  train_accuracy        : 0.550410
+  train_precision       : 0.532742
+  train_recall          : 0.496399
+  train_macro_f1        : 0.494926
+  train_micro_f1        : 0.550410
+  train_weighted_f1     : 0.532208
+  train_loss            : 0.943678
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.563997
+  validation_precision  : 0.544857
+  validation_recall     : 0.507988
+  validation_macro_f1   : 0.508121
+  validation_micro_f1   : 0.563997
+  validation_weighted_f1: 0.547069
+  validation_loss       : 0.925916
+  validation_valid_residues: 528506
+  test_accuracy         : 0.569529
+  test_precision        : 0.542689
+  test_recall           : 0.505651
+  test_macro_f1         : 0.508066
+  test_micro_f1         : 0.569529
+  test_weighted_f1      : 0.554086
+  test_loss             : 0.912852
+  test_valid_residues   : 26629
+
+Epoch 6/20
+  train_accuracy        : 0.554417
+  train_precision       : 0.536084
+  train_recall          : 0.503431
+  train_macro_f1        : 0.503751
+  train_micro_f1        : 0.554417
+  train_weighted_f1     : 0.538777
+  train_loss            : 0.937354
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.566030
+  validation_precision  : 0.547508
+  validation_recall     : 0.510658
+  validation_macro_f1   : 0.511510
+  validation_micro_f1   : 0.566030
+  validation_weighted_f1: 0.549305
+  validation_loss       : 0.921373
+  validation_valid_residues: 528506
+  test_accuracy         : 0.571745
+  test_precision        : 0.546245
+  test_recall           : 0.508092
+  test_macro_f1         : 0.510875
+  test_micro_f1         : 0.571745
+  test_weighted_f1      : 0.556025
+  test_loss             : 0.907376
+  test_valid_residues   : 26629
+
+Epoch 7/20
+  train_accuracy        : 0.557372
+  train_precision       : 0.538719
+  train_recall          : 0.508649
+  train_macro_f1        : 0.510068
+  train_micro_f1        : 0.557372
+  train_weighted_f1     : 0.543466
+  train_loss            : 0.933045
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.568567
+  validation_precision  : 0.551509
+  validation_recall     : 0.514082
+  validation_macro_f1   : 0.514856
+  validation_micro_f1   : 0.568567
+  validation_weighted_f1: 0.552991
+  validation_loss       : 0.917670
+  validation_valid_residues: 528506
+  test_accuracy         : 0.574674
+  test_precision        : 0.550207
+  test_recall           : 0.511106
+  test_macro_f1         : 0.513845
+  test_micro_f1         : 0.574674
+  test_weighted_f1      : 0.559919
+  test_loss             : 0.903608
+  test_valid_residues   : 26629
+
+Epoch 8/20
+  train_accuracy        : 0.559736
+  train_precision       : 0.541290
+  train_recall          : 0.512056
+  train_macro_f1        : 0.513903
+  train_micro_f1        : 0.559736
+  train_weighted_f1     : 0.546618
+  train_loss            : 0.929451
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.570332
+  validation_precision  : 0.551754
+  validation_recall     : 0.519692
+  validation_macro_f1   : 0.521944
+  validation_micro_f1   : 0.570332
+  validation_weighted_f1: 0.557507
+  validation_loss       : 0.915254
+  validation_valid_residues: 528506
+  test_accuracy         : 0.576627
+  test_precision        : 0.551461
+  test_recall           : 0.517342
+  test_macro_f1         : 0.521438
+  test_micro_f1         : 0.576627
+  test_weighted_f1      : 0.564461
+  test_loss             : 0.902108
+  test_valid_residues   : 26629
+
+Epoch 9/20
+  train_accuracy        : 0.561706
+  train_precision       : 0.542800
+  train_recall          : 0.515720
+  train_macro_f1        : 0.518168
+  train_micro_f1        : 0.561706
+  train_weighted_f1     : 0.549754
+  train_loss            : 0.926492
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.571131
+  validation_precision  : 0.554234
+  validation_recall     : 0.517731
+  validation_macro_f1   : 0.519293
+  validation_micro_f1   : 0.571131
+  validation_weighted_f1: 0.556345
+  validation_loss       : 0.913175
+  validation_valid_residues: 528506
+  test_accuracy         : 0.577228
+  test_precision        : 0.555405
+  test_recall           : 0.515103
+  test_macro_f1         : 0.518851
+  test_micro_f1         : 0.577228
+  test_weighted_f1      : 0.563162
+  test_loss             : 0.898957
+  test_valid_residues   : 26629
+
+Epoch 10/20
+  train_accuracy        : 0.563321
+  train_precision       : 0.544707
+  train_recall          : 0.518069
+  train_macro_f1        : 0.520758
+  train_micro_f1        : 0.563321
+  train_weighted_f1     : 0.551881
+  train_loss            : 0.924215
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.570907
+  validation_precision  : 0.550489
+  validation_recall     : 0.522352
+  validation_macro_f1   : 0.525582
+  validation_micro_f1   : 0.570907
+  validation_weighted_f1: 0.559029
+  validation_loss       : 0.912027
+  validation_valid_residues: 528506
+  test_accuracy         : 0.575989
+  test_precision        : 0.549878
+  test_recall           : 0.518799
+  test_macro_f1         : 0.523480
+  test_micro_f1         : 0.575989
+  test_weighted_f1      : 0.564303
+  test_loss             : 0.898958
+  test_valid_residues   : 26629
+
+Epoch 11/20
+  train_accuracy        : 0.564916
+  train_precision       : 0.546460
+  train_recall          : 0.520535
+  train_macro_f1        : 0.523526
+  train_micro_f1        : 0.564916
+  train_weighted_f1     : 0.554021
+  train_loss            : 0.921830
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.572482
+  validation_precision  : 0.554755
+  validation_recall     : 0.522051
+  validation_macro_f1   : 0.524550
+  validation_micro_f1   : 0.572482
+  validation_weighted_f1: 0.559768
+  validation_loss       : 0.910454
+  validation_valid_residues: 528506
+  test_accuracy         : 0.580307
+  test_precision        : 0.559547
+  test_recall           : 0.521436
+  test_macro_f1         : 0.526290
+  test_micro_f1         : 0.580307
+  test_weighted_f1      : 0.568185
+  test_loss             : 0.896267
+  test_valid_residues   : 26629
+
+Epoch 12/20
+  train_accuracy        : 0.565904
+  train_precision       : 0.547053
+  train_recall          : 0.522396
+  train_macro_f1        : 0.525546
+  train_micro_f1        : 0.565904
+  train_weighted_f1     : 0.555576
+  train_loss            : 0.920261
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.570461
+  validation_precision  : 0.563770
+  validation_recall     : 0.510913
+  validation_macro_f1   : 0.507677
+  validation_micro_f1   : 0.570461
+  validation_weighted_f1: 0.550270
+  validation_loss       : 0.912983
+  validation_valid_residues: 528506
+  test_accuracy         : 0.580082
+  test_precision        : 0.571474
+  test_recall           : 0.509574
+  test_macro_f1         : 0.508740
+  test_micro_f1         : 0.580082
+  test_weighted_f1      : 0.560183
+  test_loss             : 0.896274
+  test_valid_residues   : 26629
+
+Epoch 13/20
+  train_accuracy        : 0.567067
+  train_precision       : 0.549065
+  train_recall          : 0.523731
+  train_macro_f1        : 0.526981
+  train_micro_f1        : 0.567067
+  train_weighted_f1     : 0.556835
+  train_loss            : 0.917986
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.573201
+  validation_precision  : 0.552939
+  validation_recall     : 0.526445
+  validation_macro_f1   : 0.530074
+  validation_micro_f1   : 0.573201
+  validation_weighted_f1: 0.562624
+  validation_loss       : 0.908879
+  validation_valid_residues: 528506
+  test_accuracy         : 0.580157
+  test_precision        : 0.555370
+  test_recall           : 0.524781
+  test_macro_f1         : 0.530071
+  test_micro_f1         : 0.580157
+  test_weighted_f1      : 0.569710
+  test_loss             : 0.894838
+  test_valid_residues   : 26629
+
+Epoch 14/20
+  train_accuracy        : 0.567994
+  train_precision       : 0.549827
+  train_recall          : 0.525046
+  train_macro_f1        : 0.528401
+  train_micro_f1        : 0.567994
+  train_weighted_f1     : 0.558015
+  train_loss            : 0.916967
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.573363
+  validation_precision  : 0.552770
+  validation_recall     : 0.527542
+  validation_macro_f1   : 0.531385
+  validation_micro_f1   : 0.573363
+  validation_weighted_f1: 0.563106
+  validation_loss       : 0.908270
+  validation_valid_residues: 528506
+  test_accuracy         : 0.579594
+  test_precision        : 0.554602
+  test_recall           : 0.524843
+  test_macro_f1         : 0.530198
+  test_micro_f1         : 0.579594
+  test_weighted_f1      : 0.569211
+  test_loss             : 0.894161
+  test_valid_residues   : 26629
+
+Epoch 15/20
+  train_accuracy        : 0.568399
+  train_precision       : 0.550174
+  train_recall          : 0.525888
+  train_macro_f1        : 0.529340
+  train_micro_f1        : 0.568399
+  train_weighted_f1     : 0.558675
+  train_loss            : 0.916010
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.573910
+  validation_precision  : 0.554345
+  validation_recall     : 0.528173
+  validation_macro_f1   : 0.531816
+  validation_micro_f1   : 0.573910
+  validation_weighted_f1: 0.564093
+  validation_loss       : 0.907306
+  validation_valid_residues: 528506
+  test_accuracy         : 0.581359
+  test_precision        : 0.557503
+  test_recall           : 0.526359
+  test_macro_f1         : 0.531615
+  test_micro_f1         : 0.581359
+  test_weighted_f1      : 0.571381
+  test_loss             : 0.892985
+  test_valid_residues   : 26629
+
+Epoch 16/20
+  train_accuracy        : 0.569424
+  train_precision       : 0.551400
+  train_recall          : 0.527105
+  train_macro_f1        : 0.530596
+  train_micro_f1        : 0.569424
+  train_weighted_f1     : 0.559825
+  train_loss            : 0.914582
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.574041
+  validation_precision  : 0.553370
+  validation_recall     : 0.528943
+  validation_macro_f1   : 0.532818
+  validation_micro_f1   : 0.574041
+  validation_weighted_f1: 0.564444
+  validation_loss       : 0.906923
+  validation_valid_residues: 528506
+  test_accuracy         : 0.581321
+  test_precision        : 0.557232
+  test_recall           : 0.527760
+  test_macro_f1         : 0.533418
+  test_micro_f1         : 0.581321
+  test_weighted_f1      : 0.571739
+  test_loss             : 0.892679
+  test_valid_residues   : 26629
+
+Epoch 17/20
+  train_accuracy        : 0.570060
+  train_precision       : 0.551965
+  train_recall          : 0.528298
+  train_macro_f1        : 0.531958
+  train_micro_f1        : 0.570060
+  train_weighted_f1     : 0.560757
+  train_loss            : 0.913353
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.574538
+  validation_precision  : 0.553935
+  validation_recall     : 0.530672
+  validation_macro_f1   : 0.534605
+  validation_micro_f1   : 0.574538
+  validation_weighted_f1: 0.565742
+  validation_loss       : 0.906504
+  validation_valid_residues: 528506
+  test_accuracy         : 0.582297
+  test_precision        : 0.557163
+  test_recall           : 0.529600
+  test_macro_f1         : 0.535106
+  test_micro_f1         : 0.582297
+  test_weighted_f1      : 0.573364
+  test_loss             : 0.892946
+  test_valid_residues   : 26629
+
+Epoch 18/20
+  train_accuracy        : 0.570976
+  train_precision       : 0.553169
+  train_recall          : 0.529673
+  train_macro_f1        : 0.533423
+  train_micro_f1        : 0.570976
+  train_weighted_f1     : 0.561936
+  train_loss            : 0.911966
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.575129
+  validation_precision  : 0.555716
+  validation_recall     : 0.531040
+  validation_macro_f1   : 0.534888
+  validation_micro_f1   : 0.575129
+  validation_weighted_f1: 0.566253
+  validation_loss       : 0.906109
+  validation_valid_residues: 528506
+  test_accuracy         : 0.583612
+  test_precision        : 0.559840
+  test_recall           : 0.531177
+  test_macro_f1         : 0.536765
+  test_micro_f1         : 0.583612
+  test_weighted_f1      : 0.574897
+  test_loss             : 0.890898
+  test_valid_residues   : 26629
+
+Epoch 19/20
+  train_accuracy        : 0.571775
+  train_precision       : 0.554344
+  train_recall          : 0.530376
+  train_macro_f1        : 0.534119
+  train_micro_f1        : 0.571775
+  train_weighted_f1     : 0.562699
+  train_loss            : 0.911066
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.572627
+  validation_precision  : 0.549595
+  validation_recall     : 0.534925
+  validation_macro_f1   : 0.538266
+  validation_micro_f1   : 0.572627
+  validation_weighted_f1: 0.565604
+  validation_loss       : 0.908652
+  validation_valid_residues: 528506
+  test_accuracy         : 0.576815
+  test_precision        : 0.548497
+  test_recall           : 0.532815
+  test_macro_f1         : 0.536941
+  test_micro_f1         : 0.576815
+  test_weighted_f1      : 0.570036
+  test_loss             : 0.894953
+  test_valid_residues   : 26629
+
+Epoch 20/20
+  train_accuracy        : 0.572894
+  train_precision       : 0.555513
+  train_recall          : 0.531800
+  train_macro_f1        : 0.535649
+  train_micro_f1        : 0.572894
+  train_weighted_f1     : 0.563989
+  train_loss            : 0.909667
+  train_valid_residues  : 2100792
+  validation_accuracy   : 0.573844
+  validation_precision  : 0.551262
+  validation_recall     : 0.533893
+  validation_macro_f1   : 0.537813
+  validation_micro_f1   : 0.573844
+  validation_weighted_f1: 0.566438
+  validation_loss       : 0.906275
+  validation_valid_residues: 528506
+  test_accuracy         : 0.578542
+  test_precision        : 0.551070
+  test_recall           : 0.530908
+  test_macro_f1         : 0.535995
+  test_micro_f1         : 0.578542
+  test_weighted_f1      : 0.571033
+  test_loss             : 0.891573
+  test_valid_residues   : 26629
+
+--- EXTRA TRAINER HISTORY ---
+{
+  "best_epoch": 18,
+  "best_validation_loss": 0.9061093135727004,
+  "final_test": {
+    "accuracy": 0.5836118517405836,
+    "precision": 0.5598403919189181,
+    "recall": 0.5311770705203418,
+    "macro_f1": 0.5367646752114036,
+    "micro_f1": 0.5836118517405836,
+    "weighted_f1": 0.574897337331497,
+    "loss": 0.8908978464515771,
+    "valid_residues": 26629
+  }
+}
+
+--- SUMMARY ---
+dataset               : TS115
+n_proteins            : 100
+n_valid_residues      : 26629
+accuracy              : 0.583612
+precision_macro       : 0.559840
+recall_macro          : 0.531177
+macro_f1              : 0.536765
+weighted_f1           : 0.574897
+
+--- FINAL_TEST_METRICS ---
+accuracy              : 0.583612
+precision             : 0.559840
+recall                : 0.531177
+macro_f1              : 0.536765
+micro_f1              : 0.583612
+weighted_f1           : 0.574897
+loss                  : 0.890898
+valid_residues        : 26629
+
+--- CLASSIFICATION REPORT ---
+              precision  recall  f1-score     support
+Helix            0.5556  0.6301    0.5906  10269.0000
+Strand           0.4894  0.2971    0.3697   4958.0000
+Coil             0.6345  0.6663    0.6500  11402.0000
+accuracy         0.5836  0.5836    0.5836      0.5836
+macro avg        0.5598  0.5312    0.5368  26629.0000
+weighted avg     0.5771  0.5836    0.5749  26629.0000
