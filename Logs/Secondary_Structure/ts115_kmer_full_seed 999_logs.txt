@@ -49,7 +49,7 @@ ignore_index: -100
 benchmark: test_ts115
 run_mode: train_and_evaluate
 checkpoint_path: None
-seed: 42
+seed: 999
 kmer_alphabet: ACDEFGHIKLMNPQRSTVWYX
 
 --- EPOCH TRAINING / TEST LOGS ---
