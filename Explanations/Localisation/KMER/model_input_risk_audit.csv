@@ -1,0 +1,56 @@
+feature,feature_type,present_in_dataset,risk_category,audit_note,same_name_as_target
+tm_count_ml,numeric,True,HIGH,Transmembrane count can be strongly associated with membrane localization. Check how it was obtained.,False
+is_membrane,numeric,True,HIGH,Derived from transmembrane count in dataset preparation. May closely encode the membrane label.,False
+transit_peptide_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+helix_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+strand_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+turn_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+coiled_coil_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+domain_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+motif_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+region_count_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+lipidation_ml,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+signal_peptide,numeric,True,REVIEW,"Signal-peptide evidence is biologically meaningful, but its availability and derivation must be documented.",False
+sequence_length,numeric,True,LOW,"Sequence-derived length; generally legitimate, but inspect whether it was calculated from the supplied sequence.",False
+molecular_weight,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+isoelectric_point,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aromaticity,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+instability_index,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+gravy,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+helix_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+turn_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+sheet_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_A,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_C,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_D,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_E,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_F,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_G,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_H,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_I,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_K,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_L,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_M,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_N,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_P,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_Q,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_R,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_S,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_T,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_V,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_W,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aa_Y,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+positive_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+negative_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+hydrophobic_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+polar_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+small_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+tiny_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+aliphatic_fraction,numeric,True,REVIEW,Check the source and biological meaning of this input.,False
+tm_ranges,text,True,HIGH,Transmembrane positions may reveal localization-related information directly.,False
+topological_domain,text,True,HIGH,Protein topology annotation may be closely associated with membrane localization.,False
+transit_range,text,True,REVIEW,Check the source and biological meaning of this input.,False
+signal_range,text,True,REVIEW,Signal-peptide coordinates may encode annotated targeting information.,False
+subcellular_location,text,True,HIGH,May directly contain the same or closely related localization annotation as the target.,False
+domain_names,text,True,REVIEW,Check the source and biological meaning of this input.,False
+lipidation_types,text,True,REVIEW,Check the source and biological meaning of this input.,False

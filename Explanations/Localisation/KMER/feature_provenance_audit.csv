@@ -1,0 +1,65 @@
+column,present_in_master_dataset,risk_category,audit_note,used_by_numeric_processor,used_by_text_processor,target_column,split_column
+id,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,False
+sequence,True,LOW,"Primary sequence input; appropriate for sequence-based prediction, subject to split/homology checks.",False,False,False,False
+localization,True,TARGET,Target variable; must never be used as an input feature.,False,False,True,False
+accession,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,False
+split,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,True
+source,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,False
+percent_identity,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,False
+go_terms,True,REVIEW,GO annotations can include cellular-component terms related to localization. Inspect annotation provenance and timing.,False,False,False,False
+signal_peptide,True,REVIEW,"Signal-peptide evidence is biologically meaningful, but its availability and derivation must be documented.",True,False,False,False
+signal_range,True,REVIEW,Signal-peptide coordinates may encode annotated targeting information.,False,True,False,False
+tm_count_ml,True,HIGH,Transmembrane count can be strongly associated with membrane localization. Check how it was obtained.,True,False,False,False
+tm_ranges,True,HIGH,Transmembrane positions may reveal localization-related information directly.,False,True,False,False
+transit_peptide_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+transit_range,True,REVIEW,Inspect source and derivation before making biological claims.,False,True,False,False
+topological_domain,True,HIGH,Protein topology annotation may be closely associated with membrane localization.,False,True,False,False
+subcellular_location,True,HIGH,May directly contain the same or closely related localization annotation as the target.,False,True,False,False
+lipidation_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+lipidation_types,True,REVIEW,Inspect source and derivation before making biological claims.,False,True,False,False
+helix_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+strand_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+turn_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+coiled_coil_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+domain_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+domain_names,True,REVIEW,Inspect source and derivation before making biological claims.,False,True,False,False
+motif_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+region_count_ml,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+fetch_note,True,REVIEW,Inspect source and derivation before making biological claims.,False,False,False,False
+is_membrane,True,HIGH,Derived from transmembrane count in dataset preparation. May closely encode the membrane label.,True,False,False,False
+sequence_length,True,LOW,"Sequence-derived length; generally legitimate, but inspect whether it was calculated from the supplied sequence.",True,False,False,False
+molecular_weight,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+isoelectric_point,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aromaticity,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+instability_index,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+gravy,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+helix_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+turn_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+sheet_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_A,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_C,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_D,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_E,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_F,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_G,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_H,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_I,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_K,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_L,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_M,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_N,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_P,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_Q,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_R,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_S,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_T,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_V,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_W,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aa_Y,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+positive_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+negative_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+hydrophobic_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+polar_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+small_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+tiny_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
+aliphatic_fraction,True,REVIEW,Inspect source and derivation before making biological claims.,True,False,False,False
