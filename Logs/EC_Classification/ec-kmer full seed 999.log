@@ -1427,33 +1427,30 @@
 5640.8s 1425 test_micro_f1       : 20 epochs recorded
 5640.8s 1426 test_hamming_loss   : 20 epochs recorded
 5640.8s 1427 test_loss           : 20 epochs recorded
-5644.6s 1428 Traceback (most recent call last):
-5644.6s 1429 File "<string>", line 1, in <module>
-5644.6s 1430 import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
-5644.6s 1431 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-5644.6s 1432 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
-5644.6s 1433 raise_for_execution_errors(nb, output_path)
-5644.6s 1434 ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-5644.6s 1435 File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
-5644.6s 1436 raise error
-5644.6s 1437 papermill.exceptions.PapermillExecutionError:
-5644.6s 1438 ---------------------------------------------------------------------------
-5644.6s 1439 Exception encountered at "In [42]":
-5644.6s 1440 ---------------------------------------------------------------------------
-5644.6s 1441 TypeError                                 Traceback (most recent call last)
-5644.6s 1442 /tmp/ipykernel_24/688424088.py in <cell line: 0>()
-5644.6s 1443 202     print(
-5644.6s 1444 203         f"{metric_name:<20}: "
-5644.6s 1445 --> 204         f"{len(values)} epochs recorded"
-5644.6s 1446 205     )
-5644.6s 1447 
-5644.6s 1448 TypeError: object of type 'int' has no len()
-5644.6s 1449 
-5646.8s 1450 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
-5646.8s 1451 cells[i][c] = re.sub('\\\\\|', '|', cell)
-5647.0s 1452 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
-5647.0s 1453 text = re.sub(r'_', '\_', text) # Escape underscores in display text
-5647.7s 1454 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
-5647.9s 1455 [NbConvertApp] Writing 586938 bytes to __notebook__.ipynb
-5650.3s 1456 [NbConvertApp] Converting notebook __notebook__.ipynb to html
-5651.9s 1457 [NbConvertApp] Writing 1695941 bytes to __results__.html
+
+===========================================================================
+RESTORING SELECTED CHECKPOINT
+===========================================================================
+Experiment           : kmer_full
+Seed                 : 999
+Checkpoint           : /kaggle/working/checkpoints/kmer_full/seed_999/best_model.pt
+Selected epoch       : 20
+Best validation loss : None
+Checkpoint restored successfully.
+
+
+===========================================================================
+VALIDATION EVALUATION
+===========================================================================
+
+
+===========================================================================
+TEST EVALUATION
+===========================================================================
+
+
+===========================================================================
+Condition: kmer_full
+validation AUPRC=0.0415 | F1@0.30=0.1796 | predicted positives=150
+test       AUPRC=0.0526 | F1@0.30=0.2358 | predicted positives=397
+===========================================================================
