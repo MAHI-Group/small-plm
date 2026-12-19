@@ -1,0 +1,2 @@
+protein,top_k,n_random_controls,top_k_mean_abs_probability_change,random_control_mean,random_control_median,random_control_95th_percentile,top_k_vs_random_median_ratio,empirical_upper_tail_p
+2for-a,10,100,0.0004393240960780531,0.00036530137596855637,0.00031928406679071486,0.0007371546234935518,1.3759662375073116,0.31683168316831684

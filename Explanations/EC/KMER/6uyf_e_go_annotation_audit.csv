@@ -1,0 +1,35 @@
+GO_ID,GO_term
+GO:0044167,C:host cell endoplasmic reticulum membrane
+GO:0044186,C:host cell lipid droplet
+GO:0044191,C:host cell mitochondrial membrane
+GO:0042025,C:host cell nucleus
+GO:0044220,C:host cell perinuclear region of cytoplasm
+GO:0020002,C:host cell plasma membrane
+GO:1990904,C:ribonucleoprotein complex
+GO:0019031,C:viral envelope
+GO:0019013,C:viral nucleocapsid
+GO:0055036,C:virion membrane
+GO:0005524,F:ATP binding
+GO:0015267,F:channel activity
+GO:0004197,F:cysteine-type endopeptidase activity
+GO:0017111,F:ribonucleoside triphosphate phosphatase activity
+GO:0003723,F:RNA binding
+GO:0003724,F:RNA helicase activity
+GO:0003968,F:RNA-directed RNA polymerase activity
+GO:0004252,F:serine-type endopeptidase activity
+GO:0005198,F:structural molecule activity
+GO:0008270,F:zinc ion binding
+GO:0075512,P:clathrin-dependent endocytosis of virus by host cell
+GO:0006351,P:DNA-templated transcription
+GO:0039654,P:fusion of virus membrane with host endosome membrane
+GO:0034220,P:monoatomic ion transmembrane transport
+GO:0006508,P:proteolysis
+GO:0039520,P:symbiont-mediated activation of host autophagy
+GO:0039645,P:symbiont-mediated perturbation of host cell cycle G1/S transition checkpoint
+GO:0039545,P:symbiont-mediated suppression of host cytoplasmic pattern recognition receptor signaling pathway via inhibition of MAVS activity
+GO:0039563,P:symbiont-mediated suppression of host JAK-STAT cascade via inhibition of STAT1 activity
+GO:0039527,P:symbiont-mediated suppression of host TRAF-mediated signal transduction
+GO:0039502,P:symbiont-mediated suppression of host type I interferon-mediated signaling pathway
+GO:0019087,P:symbiont-mediated transformation of host cell
+GO:0039694,P:viral RNA genome replication
+GO:0019062,P:virion attachment to host cell
