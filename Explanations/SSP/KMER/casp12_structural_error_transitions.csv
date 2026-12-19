@@ -1,0 +1,7 @@
+true_ss3,predicted_ss3,error_count,percentage_of_errors
+Coil,Helix,963,32.45702730030334
+Helix,Coil,593,19.986518368722617
+Strand,Coil,504,16.98685540950455
+Strand,Helix,468,15.773508594539939
+Helix,Strand,228,7.684529828109202
+Coil,Strand,211,7.111560498820357
