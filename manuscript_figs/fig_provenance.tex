@@ -1,0 +1,63 @@
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{cseq}{HTML}{0072B2}
+\definecolor{cknow}{HTML}{009E73}
+\definecolor{crule}{HTML}{D55E00}
+\definecolor{cink}{HTML}{222222}
+\definecolor{cmid}{HTML}{6B6B6B}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\footnotesize, text=cink,
+  tip/.style={-{Latex[length=2.0mm,width=1.5mm]}},
+  var/.style={circle, draw=#1, fill=#1!10, line width=0.7pt, minimum size=0.78cm, inner sep=0pt},
+  src/.style={rounded corners=2pt, draw=#1, fill=#1!8, line width=0.7pt,
+              minimum width=1.25cm, minimum height=0.7cm, inner sep=1.5pt, align=center},
+  arr/.style={tip, line width=0.7pt, draw=cink!80, shorten >=1pt},
+  read/.style={tip, line width=0.9pt, draw=crule, shorten >=1pt},
+  weak/.style={tip, line width=0.55pt, draw=cmid!60, dash pattern=on 2pt off 1.5pt, shorten >=1pt},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  ttl/.style={anchor=west, font=\footnotesize\bfseries},
+  note/.style={anchor=north west, font=\scriptsize, text=cmid, align=left, inner sep=0pt},
+]
+
+% Shared layout: X -> protein -> Y on top; the source of K, and K, below.
+\foreach \px/\tag in {0/a, 5.45/b, 10.9/c} {
+  \begin{scope}[shift={(\px,0)}]
+    \node[var=cseq] (X\tag) at (0.45,2.75) {$X$};
+    \node[src=cmid] (P\tag) at (2.35,2.75) {protein\\[-2pt]in the cell};
+    \node[var=cink] (Y\tag) at (4.7,2.75) {$Y$};
+    \node[var=cknow] (K\tag) at (4.7,1.2) {$K$};
+    \draw[arr] (X\tag) -- (P\tag);
+    \draw[arr] (P\tag) -- (Y\tag);
+  \end{scope}
+}
+
+% (a) Derived: K is computed from the sequence.
+\node[ttl] at (0,3.6) {(a) Derived};
+\draw[arr] (Xa.south) |- (Ka.west) node[lbl, pos=0.75, above=1pt] {$\beta$};
+\node[note] at (0,0.15) {$K=\beta(X)$. Computable for any\\protein; adds usable information only.};
+
+% (b) Independent evidence: a separate experiment on the same protein.
+\node[ttl] at (5.45,3.6) {(b) Independent evidence};
+\node[src=cmid, dash pattern=on 1.5pt off 1.2pt] (Eb) at (7.8,1.2) {experiment\\[-2pt]$E$};
+\draw[arr] (Pb) -- (Eb);
+\draw[arr] (Eb) -- (Kb) node[lbl, midway, above=1pt] {$\kappa$};
+\node[note] at (5.45,0.15) {$K=\kappa(X,E)$. Available when $E$\\exists; can add information on $Y$.};
+
+% (c) Shared provenance: label and knowledge read from one source.
+\node[ttl] at (10.9,3.6) {(c) Shared provenance};
+\node[src=crule, dash pattern=on 2.4pt off 1.4pt] (Cc) at (13.25,1.2) {record or\\[-2pt]structure $C$};
+\draw[arr] (Pc) -- (Cc);
+\draw[read] (Cc.north east) -- (Yc.south west) node[lbl, midway, above left=-1pt] {$\lambda$};
+\draw[read] (Cc) -- (Kc) node[lbl, midway, above=1pt] {$\kappa$};
+\node[note] at (10.9,0.15) {$Y=\lambda(C)$, $K=\kappa(X,C)$.\\Available only with the label.};
+
+\end{tikzpicture}
+\end{document}

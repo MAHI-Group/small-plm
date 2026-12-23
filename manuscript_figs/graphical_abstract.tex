@@ -1,0 +1,57 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sfmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{cseq}{HTML}{0072B2}
+\definecolor{ckmer}{HTML}{56B4E9}
+\definecolor{cgo}{HTML}{009E73}
+\definecolor{cbio}{HTML}{CC79A7}
+\definecolor{cuni}{HTML}{E69F00}
+\definecolor{crule}{HTML}{D55E00}
+\definecolor{cink}{HTML}{222222}
+\definecolor{cmid}{HTML}{6B6B6B}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize, text=cink,
+  box/.style={draw=#1, fill=#1!8, line width=0.6pt, rounded corners=2pt, align=center,
+              inner sep=1.5pt, minimum width=2.9cm, minimum height=0.46cm},
+  card/.style={draw=#1, line width=0.7pt, rounded corners=3pt, fill=white,
+               minimum width=2.85cm, minimum height=3.7cm, anchor=north west},
+  flow/.style={-{Latex[length=1.6mm,width=1.2mm]}, line width=0.6pt, draw=cink!75},
+  head/.style={anchor=north west, font=\scriptsize\bfseries, align=left, inner sep=0pt},
+  body/.style={anchor=north west, font=\scriptsize, align=left, inner sep=0pt, text width=2.6cm},
+]
+\useasboundingbox (0,0) rectangle (13,5.2);
+\fill[white] (0,0) rectangle (13,5.2);
+
+\node[anchor=north west, font=\small\bfseries] at (0.2,5.05) {What does domain knowledge add to a small protein language model?};
+
+% Model: one sequence encoder plus three knowledge sources, one model per task.
+\node[box=cseq] (seq) at (1.7,4.0) {ESM-2 (8M) or k-mer encoder};
+\node[box=cgo]  (go)  at (1.7,3.42) {+ GO graph};
+\node[box=cuni] (uni) at (1.7,2.84) {+ UniProt features};
+\node[box=cbio] (bio) at (1.7,2.26) {+ biophysical descriptors};
+\node[box=cmid, minimum height=0.8cm] (tasks) at (1.7,1.15) {4 tasks: localisation,\\[-1pt]EC numbers, abundance,\\[-1pt]secondary structure};
+\draw[flow] (bio.south) -- (tasks.north);
+\draw[flow] (3.22,2.85) -- (3.6,2.85);
+
+% Three findings, one card per kind of knowledge.
+\node[card=cbio] at (3.75,4.45) {};
+\node[head] at (3.9,4.3) {Derived from\\the sequence};
+\node[body] at (3.9,3.55) {Biophysical descriptors.\\[3pt]No gain with ESM-2, as expected for knowledge the encoder can already compute.};
+
+\node[card=cgo] at (6.8,4.45) {};
+\node[head] at (6.95,4.3) {Present, but the\\encoder has it};
+\node[body] at (6.95,3.55) {GO terms.\\[3pt]EC ranking score with ESM-2: 0.624$\to$0.626, no change. The same branch took the k-mer encoder 0.046$\to$0.169.\\[3pt]GO helps only where the sequence model is weak.};
+
+\node[card=crule] at (9.85,4.45) {};
+\node[head, text=crule!85!black] at (10.0,4.3) {Shared provenance\\with the labels};
+\node[body] at (10.0,3.55) {UniProt features, localisation.\\[3pt]F1 92.5$\to$96.9 with ESM-2. Remove the one field the labels came from: 91.8, below sequence-only.\\[3pt]Untrained rule on that field: 91.1.};
+
+\node[anchor=south west, font=\scriptsize] at (3.75,0.22) {Check the provenance of each input, and report knowledge-only baselines.};
+\end{tikzpicture}
+\end{document}
